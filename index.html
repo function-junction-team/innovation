@@ -232,10 +232,10 @@
     }
 
     .tab-btn {
-      min-height: clamp(170px, 19vh, 210px);
+      min-height: clamp(210px, 24vh, 260px);
       padding: clamp(16px, 1.7vw, 22px) clamp(16px, 1.8vw, 24px) clamp(14px, 1.6vw, 20px);
       display: grid;
-      grid-template-rows: auto auto minmax(86px, 1fr);
+      grid-template-rows: auto auto minmax(120px, 1fr);
       align-items: start;
       gap: 12px;
       text-align: left;
@@ -274,8 +274,9 @@
 
     .chapter-title {
       display: block;
-      font-size: clamp(1.08rem, 1.35vw, 1.42rem);
-      line-height: 1.12;
+      font-size: clamp(1.28rem, 1.6vw, 1.7rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
     }
 
     .chapter-icons {
@@ -284,22 +285,29 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       align-self: stretch;
-      min-height: 92px;
+      min-height: 130px;
     }
 
     .chapter-mini {
-      min-height: clamp(82px, 9vh, 104px);
+      min-height: clamp(120px, 13vh, 150px);
       border-radius: 9px;
       display: grid;
       place-items: center;
       position: relative;
       overflow: hidden;
-      background: rgba(239, 251, 248, 0.92);
+      background: #ffffff;
       border: 1px solid rgba(0, 168, 168, 0.16);
       color: #10324a;
       font-family: Georgia, serif;
       font-weight: 900;
       font-size: 0.9rem;
+    }
+
+    .chapter-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .chapter-mini svg {
@@ -1612,15 +1620,15 @@
       }
 
       .chapter-tabs {
-        max-width: 680px;
+        max-width: 780px;
       }
 
       .tab-btn {
-        min-height: 118px;
+        min-height: clamp(190px, 26vh, 230px);
       }
 
       .chapter-mini {
-        min-height: 36px;
+        min-height: clamp(110px, 15vh, 130px);
       }
     }
 
@@ -1798,15 +1806,15 @@
       }
 
       .tab-btn {
-        min-height: clamp(150px, 18vh, 190px);
+        min-height: clamp(185px, 22vh, 230px);
       }
 
       .chapter-icons {
-        min-height: 82px;
+        min-height: 120px;
       }
 
       .chapter-mini {
-        min-height: 76px;
+        min-height: 115px;
       }
 
       .section-head {
@@ -1848,7 +1856,7 @@
       }
 
       .chapter-icons {
-        min-height: 78px;
+        min-height: 100px;
       }
 
       .hero-art {
@@ -1954,7 +1962,7 @@
       }
 
       .chapter-mini {
-        min-height: 96px;
+        min-height: 130px;
       }
 
       .hero-art {
@@ -2048,16 +2056,16 @@
             <span class="chapter-kicker">Chapter</span>
             <span class="chapter-title">Function Graph Types</span>
             <span class="chapter-icons" aria-hidden="true">
-              <span class="chapter-mini"><svg viewBox="0 0 150 86"><path class="mini-axis" d="M18 64H134M74 74V12" /><path class="mini-mark mini-coral" d="M32 26L74 64L116 26" /><circle cx="74" cy="64" r="3.2" class="mini-fill" /><text x="92" y="57">y=|x|</text><text x="127" y="78">x</text><text x="80" y="18">y</text><text x="63" y="78">0</text></svg></span>
-              <span class="chapter-mini"><svg viewBox="0 0 150 86"><path class="mini-axis" d="M18 64H134M52 74V12" /><path class="mini-mark mini-blue" d="M24 61C42 61 57 58 72 50C89 41 102 25 116 12" /><path class="mini-mark mini-coral mini-dash" d="M22 64H130" /><text x="68" y="37">y=e<tspan baseline-shift="super" font-size="8">x</tspan></text><text x="127" y="78">x</text><text x="58" y="18">y</text><text x="41" y="78">0</text></svg></span>
+              <span class="chapter-mini"><img src="assets/tab-functions-1.png" alt=""></span>
+              <span class="chapter-mini"><img src="assets/tab-functions-2.png" alt=""></span>
             </span>
           </button>
           <button class="tab-btn" data-chapter="desmos" aria-label="Open Graph Adjuster">
             <span class="chapter-kicker">Practice</span>
             <span class="chapter-title">Graph Adjuster</span>
             <span class="chapter-icons" aria-hidden="true">
-              <span class="chapter-mini"><svg viewBox="0 0 150 86"><path class="mini-axis" d="M18 45H134M66 74V12" /><path class="mini-mark mini-coral" d="M20 45C33 65 49 65 66 45S100 25 117 45S137 65 146 54" /><text x="92" y="24">y=sin x</text><text x="127" y="59">x</text><text x="72" y="18">y</text><text x="55" y="59">0</text></svg></span>
-              <span class="chapter-mini"><svg viewBox="0 0 150 86"><path class="mini-axis" d="M18 48H134M52 74V12" /><path class="mini-mark mini-teal" d="M57 76C58 62 63 51 72 44C85 34 105 29 128 25" /><path class="mini-mark mini-coral mini-dash" d="M52 74V12" /><text x="96" y="25">y=ln x</text><text x="127" y="62">x</text><text x="58" y="18">y</text><text x="38" y="62">0</text></svg></span>
+              <span class="chapter-mini"><img src="assets/tab-desmos-1.png" alt=""></span>
+              <span class="chapter-mini"><img src="assets/tab-desmos-2.png" alt=""></span>
             </span>
           </button>
         </div>
