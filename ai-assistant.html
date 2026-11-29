@@ -278,6 +278,464 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
     chatLog.appendChild(wrap);
     scrollBottom();
   }
+  
+// ============================================
+// MS. EFFIE AI — AUTOMATIC VISUAL LEARNING
+// ============================================
+
+const EFFIE_FUNCTIONS = {
+  constant:    x => 1,
+  linear:      x => x,
+  absolute:    x => Math.abs(x),
+  quadratic:   x => x ** 2,
+  cubic:       x => x ** 3,
+  sqrt:        x => Math.sqrt(x),
+  cbrt:        x => Math.cbrt(x),
+  exponential: x => Math.exp(x),
+  logarithmic: x => Math.log(x),
+  reciprocal:  x => 1 / x,
+  sine:        x => Math.sin(x),
+  cosine:      x => Math.cos(x),
+  tangent:     x => Math.tan(x)
+};
+
+const EFFIE_LABELS = {
+  constant: "Constant Function",
+  linear: "Linear Function",
+  absolute: "Absolute Value Function",
+  quadratic: "Quadratic Function",
+  cubic: "Cubic Function",
+  sqrt: "Square Root Function",
+  cbrt: "Cube Root Function",
+  exponential: "Exponential Function",
+  logarithmic: "Logarithmic Function",
+  reciprocal: "Reciprocal Function",
+  sine: "Sine Function",
+  cosine: "Cosine Function",
+  tangent: "Tangent Function"
+};
+
+const EFFIE_FORMULAS = {
+  constant: "1",
+  linear: "u",
+  absolute: "|u|",
+  quadratic: "u²",
+  cubic: "u³",
+  sqrt: "√u",
+  cbrt: "∛u",
+  exponential: "exp(u)",
+  logarithmic: "ln(u)",
+  reciprocal: "1/u",
+  sine: "sin(u)",
+  cosine: "cos(u)",
+  tangent: "tan(u)"
+};
+
+
+// Generate a real mathematical PNG image
+
+function createEffieGraph(family, a, b, h, k) {
+
+  if (!Object.prototype.hasOwnProperty.call(
+    EFFIE_FUNCTIONS, family
+  )) return;
+
+  if (![a, b, h, k].every(Number.isFinite)) return;
+
+  if (
+    a === 0 || b === 0 ||
+    Math.abs(a) > 4 ||
+    Math.abs(b) > 4 ||
+    Math.abs(h) > 6 ||
+    Math.abs(k) > 6
+  ) return;
+
+  const fn = EFFIE_FUNCTIONS[family];
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 640;
+  canvas.height = 680;
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  const xmin = -8;
+  const xmax = 8;
+  const ymin = -8;
+  const ymax = 8;
+
+  const left = 64;
+  const top = 76;
+  const plotSize = 512;
+
+  const sx = x =>
+    left + (x - xmin) /
+    (xmax - xmin) * plotSize;
+
+  const sy = y =>
+    top + (ymax - y) /
+    (ymax - ymin) * plotSize;
+
+  // Background
+
+  ctx.fillStyle = "#f5fbff";
+  ctx.fillRect(0, 0, 640, 680);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(left, top, plotSize, plotSize);
+
+  // Heading
+
+  ctx.textAlign = "center";
+  ctx.font = "bold 25px Arial";
+  ctx.fillStyle = "#123852";
+
+  ctx.fillText(
+    EFFIE_LABELS[family],
+    320,
+    32
+  );
+
+  ctx.font = "17px Arial";
+
+  ctx.fillText(
+    "f(u) = " + EFFIE_FORMULAS[family],
+    320,
+    58
+  );
+
+  // Grid lines
+
+  ctx.strokeStyle = "#dce8ef";
+  ctx.lineWidth = 1;
+
+  for (let n = -8; n <= 8; n++) {
+
+    ctx.beginPath();
+    ctx.moveTo(sx(n), top);
+    ctx.lineTo(sx(n), top + plotSize);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(left, sy(n));
+    ctx.lineTo(left + plotSize, sy(n));
+    ctx.stroke();
+
+  }
+
+  // Coordinate axes
+
+  ctx.strokeStyle = "#34495e";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(left, sy(0));
+  ctx.lineTo(left + plotSize, sy(0));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(sx(0), top);
+  ctx.lineTo(sx(0), top + plotSize);
+  ctx.stroke();
+
+  // Coordinate labels
+
+  ctx.fillStyle = "#526779";
+  ctx.font = "13px Arial";
+
+  for (let n = -8; n <= 8; n += 2) {
+
+    if (n === 0) continue;
+
+    ctx.textAlign = "center";
+    ctx.fillText(n, sx(n), sy(0) + 18);
+
+    ctx.textAlign = "right";
+    ctx.fillText(n, sx(0) - 8, sy(n) + 4);
+
+  }
+
+  ctx.textAlign = "left";
+  ctx.fillText("0", sx(0) + 6, sy(0) + 16);
+  ctx.fillText("x", left + plotSize + 9, sy(0));
+  ctx.fillText("y", sx(0) + 9, top - 9);
+
+  // Avoid connecting discontinuous branches
+
+  function branch(u) {
+
+    if (family === "reciprocal") {
+      return Math.sign(u);
+    }
+
+    if (family === "tangent") {
+      return Math.floor(
+        (u + Math.PI / 2) / Math.PI
+      );
+    }
+
+    return 0;
+  }
+
+  // Plot a mathematical function
+
+  function drawCurve(A, B, H, K, colour, dashed) {
+
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.rect(left, top, plotSize, plotSize);
+    ctx.clip();
+
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = dashed ? 2.5 : 4;
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.setLineDash(dashed ? [8, 6] : []);
+
+    ctx.beginPath();
+
+    let previousBranch = null;
+    let connected = false;
+
+    for (let i = 0; i <= 2400; i++) {
+
+      const x = xmin +
+        (xmax - xmin) * i / 2400;
+
+      const u = B * (x - H);
+      const y = A * fn(u) + K;
+
+      if (
+        !Number.isFinite(y) ||
+        Math.abs(y) > 10000
+      ) {
+        connected = false;
+        previousBranch = null;
+        continue;
+      }
+
+      const currentBranch = branch(u);
+
+      if (
+        !connected ||
+        currentBranch !== previousBranch
+      ) {
+        ctx.moveTo(sx(x), sy(y));
+      } else {
+        ctx.lineTo(sx(x), sy(y));
+      }
+
+      connected = true;
+      previousBranch = currentBranch;
+
+    }
+
+    ctx.stroke();
+    ctx.restore();
+
+  }
+
+  const transformed =
+    a !== 1 || b !== 1 || h !== 0 || k !== 0;
+
+  // Parent function comparison
+
+  if (transformed) {
+
+    drawCurve(
+      1, 1, 0, 0,
+      "#94a3b8",
+      true
+    );
+
+  }
+
+  // Main mathematical curve
+
+  drawCurve(
+    a, b, h, k,
+    "#079ca5",
+    false
+  );
+
+  // Graph legend
+
+  ctx.textAlign = "center";
+  ctx.font = "bold 16px Arial";
+
+  ctx.fillStyle = "#079ca5";
+
+  ctx.fillText(
+    transformed
+      ? "— Transformed function"
+      : "— Parent function",
+    320,
+    615
+  );
+
+  ctx.font = "15px Arial";
+  ctx.fillStyle = "#526779";
+
+  if (transformed) {
+
+    ctx.fillText(
+      "y = " + a + " f(" + b +
+      "(x − (" + h + "))) + (" + k + ")",
+      320,
+      639
+    );
+
+    ctx.fillText(
+      "- - - Grey: parent function",
+      320,
+      660
+    );
+
+  } else {
+
+    ctx.fillText(
+      "y = f(x)",
+      320,
+      639
+    );
+
+  }
+
+  // Convert canvas to PNG
+
+  const imageURL = canvas.toDataURL("image/png");
+
+  const wrapper = document.createElement("div");
+
+  wrapper.className = "msg bot";
+
+  wrapper.style.width = "92%";
+  wrapper.style.padding = "10px";
+
+  const image = document.createElement("img");
+
+  image.src = imageURL;
+
+  image.alt = EFFIE_LABELS[family] +
+    (transformed
+      ? " transformed graph and parent function"
+      : " parent function graph");
+
+  image.style.width = "100%";
+  image.style.height = "auto";
+  image.style.display = "block";
+  image.style.borderRadius = "12px";
+
+  wrapper.appendChild(image);
+
+  // Allow the student to save the image
+
+  const download = document.createElement("a");
+
+  download.href = imageURL;
+  download.download = "ms-effie-" + family + ".png";
+
+  download.textContent = "↓ Save graph image";
+
+  download.style.display = "block";
+  download.style.marginTop = "10px";
+  download.style.textAlign = "center";
+  download.style.color = "#078b93";
+  download.style.fontWeight = "700";
+  download.style.fontSize = "13px";
+  download.style.textDecoration = "none";
+
+  wrapper.appendChild(download);
+
+  chatLog.appendChild(wrapper);
+
+  scrollBottom();
+
+}
+
+
+// Detect automatic graph commands in AI replies
+
+function showEffieVisualReply(reply) {
+
+  const graphs = [];
+
+  const cleanText = String(reply).replace(
+
+    /\[\[GRAPH:([^\]\r\n]+)\]\]/gi,
+
+    function(match, data) {
+
+      const values = data.split(",")
+        .map(v => v.trim());
+
+      if (values.length !== 5) return "";
+
+      const family = values[0].toLowerCase();
+
+      if (!values.slice(1).every(
+        v => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v)
+      )) return "";
+
+      const params = values.slice(1).map(Number);
+
+      if (graphs.length < 2) {
+
+        graphs.push({
+          family,
+          params
+        });
+
+      }
+
+      return "";
+
+    }
+
+  ).trim();
+
+  // Display the original text response
+
+  if (cleanText) {
+
+    addBotMessage(renderMarked(cleanText));
+
+    if (ttsEnabled) speakText(cleanText);
+
+  }
+
+  // Display automatically generated images
+
+  graphs.forEach(graph => {
+
+    try {
+
+      createEffieGraph(
+        graph.family,
+        ...graph.params
+      );
+
+    } catch (error) {
+
+      console.warn(
+        "Ms. Effie graph rendering failed.",
+        error
+      );
+
+    }
+
+  });
+
+}
+
+// ============================================
+// END OF AUTOMATIC VISUAL LEARNING
+// ============================================
 
   function addBotMessage(html) {
     var wrap = document.createElement('div');
@@ -554,8 +1012,7 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
         } catch (e) { reply = ''; }
 
         if (reply) {
-          addBotMessage(renderMarked(reply));
-          if (ttsEnabled) speakText(reply);
+          showEffieVisualReply(reply);
           return;
         }
 
