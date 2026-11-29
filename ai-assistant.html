@@ -954,85 +954,388 @@ function showEffieVisualReply(reply) {
     fileInput.value = '';
   });
 
-  // ===== SEND =====
-  function handleSend() {
-    var text = chatInput.value.trim();
-    if (!text && pendingImages.length === 0 && pendingFiles.length === 0) return;
-
-    var snapImages = pendingImages.slice();
-    var snapFiles = pendingFiles.slice();
-
-    addUserMessage(text);
-    chatInput.value = '';
-    pendingImages = [];
-    pendingFiles = [];
-    renderPreview();
-
-    var typing = document.createElement('div');
-    typing.className = 'msg bot';
-    typing.textContent = 'Ms. Effie is checking…';
-    typing.style.opacity = '0.7';
-    chatLog.appendChild(typing);
-    scrollBottom();
-
-    // Build the request parts
-    var parts = [];
-    var textBlock = text ? text : '';
-    if (snapFiles.length) {
-      textBlock += '\n\n[Attached files]\n' + snapFiles.map(function (f) {
-        return f.name + (f.text ? ':\n' + f.text : ' (format not readable as text)');
-      }).join('\n\n');
-    }
-    if (textBlock) parts.push({ text: textBlock });
-
-    snapImages.forEach(function (img) {
-      var b64 = img.dataUrl.split(',')[1];
-      parts.push({ inline_data: { mime_type: img.mime, data: b64 } });
-    });
-
-    fetch(GEMINI_PROXY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ parts: parts }],
-        generationConfig: { maxOutputTokens: 500, temperature: 0.6 }
-      })
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        typing.remove();
-        // Join every text part (some replies are split across parts)
-        var reply = '';
-        try {
-          var partsArr = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts;
-          if (partsArr) {
-            reply = partsArr.map(function (p) { return p && p.text ? p.text : ''; }).join('').trim();
-          }
-        } catch (e) { reply = ''; }
-
-        if (reply) {
-          showEffieVisualReply(reply);
-          return;
-        }
-
-        // No usable reply — surface the real error if the API returned one
-        var errMsg = '';
-        if (json && json.error && (json.error.message || json.error.status)) {
-          errMsg = json.error.message || ('Error ' + json.error.status);
-        } else if (json && json.candidates && json.candidates[0] && json.candidates[0].finishReason === 'SAFETY') {
-          errMsg = 'The answer was blocked by the safety filter. Please rephrase your question.';
-        }
-        addBotMessage('Sorry, I could not reply this time.'
-          + (errMsg ? '<br><small>' + escHtml(errMsg) + '</small>' : '')
-          + '<br><small>Please try again. If it keeps failing, the free AI quota may be used up for the moment.</small>');
-      })
-      .catch(function (err) {
-        typing.remove();
-        addBotMessage('⚠️ Could not reach the AI: ' + escHtml(String(err && err.message ? err.message : err)) +
-          '<br><br>If you are on the live site, make sure the Cloudflare Worker is deployed and GEMINI_PROXY_URL is set to its URL.');
-      });
+  // ============================================
+  // MS. EFFIE AI — CONVERSATION MEMORY
+  // ============================================
+  
+  // Store recent successful conversations in memory
+  
+  var effieHistory = [];
+  var effieIsSending = false;
+  
+  // Maximum number of previous conversation rounds
+  
+  const EFFIE_MEMORY_ROUNDS = 4;
+  
+  
+  // Build compatible API request
+  
+  function buildEffiePayload(contents) {
+  
+    return {
+      systemInstruction: {
+        parts: [{ text: SYSTEM_PROMPT }]
+      },
+  
+      contents: contents,
+  
+      generationConfig: {
+        maxOutputTokens: 500,
+        temperature: 0.6
+      }
+    };
+  
   }
+  
+  
+  // Build recent conversation context
+  
+  function getEffieConversation(currentTurn) {
+  
+    let contents = [currentTurn];
+  
+    for (
+      let i = effieHistory.length - 1;
+      i >= 0;
+      i--
+    ) {
+  
+      const candidate = [
+        ...effieHistory[i],
+        ...contents
+      ];
+  
+      const allParts = candidate.flatMap(
+        turn => turn.parts
+      );
+  
+      const imageCount = allParts.filter(
+        part => part.inline_data || part.inlineData
+      ).length;
+  
+      const textLength = allParts.reduce(
+        (total, part) =>
+          total + (part.text || "").length,
+        0
+      );
+  
+      const bodySize = new TextEncoder().encode(
+        JSON.stringify(
+          buildEffiePayload(candidate)
+        )
+      ).length;
+  
+      // Limit additional history to avoid
+      // oversized requests and excessive API usage
+  
+      if (
+        imageCount > 3 ||
+        textLength > 12000 ||
+        bodySize > 3 * 1024 * 1024
+      ) {
+        break;
+      }
+  
+      contents = candidate;
+  
+    }
+  
+    return contents;
+  
+  }
+  
+  
+  // Save a completed conversation round
+  
+  function rememberEffieConversation(userTurn, reply) {
+  
+    effieHistory.push([
+  
+      userTurn,
+  
+      {
+        role: "model",
+        parts: [
+          { text: reply }
+        ]
+      }
+  
+    ]);
+  
+    // Remove the oldest conversation rounds
+  
+    if (effieHistory.length > EFFIE_MEMORY_ROUNDS) {
+  
+      effieHistory = effieHistory.slice(
+        -EFFIE_MEMORY_ROUNDS
+      );
+  
+    }
+  
+  }
+  
+  
+  // ============================================
+  // SEND MESSAGE
+  // ============================================
+  
+  async function handleSend() {
+  
+    if (effieIsSending) return;
+  
+    var text = chatInput.value.trim();
+  
+    if (
+      !text &&
+      pendingImages.length === 0 &&
+      pendingFiles.length === 0
+    ) return;
+  
+    effieIsSending = true;
+    sendBtn.disabled = true;
+    sendBtn.style.opacity = "0.6";
+  
+    var typing = null;
+  
+    try {
+  
+      var snapImages = pendingImages.slice();
+      var snapFiles = pendingFiles.slice();
+  
+      addUserMessage(text);
+  
+      chatInput.value = "";
+  
+      pendingImages = [];
+      pendingFiles = [];
+  
+      renderPreview();
+  
+      typing = document.createElement("div");
+  
+      typing.className = "msg bot";
+      typing.textContent = "Ms. Effie is thinking…";
+      typing.style.opacity = "0.7";
+  
+      chatLog.appendChild(typing);
+  
+      scrollBottom();
+  
+  
+      // Build the current message
+  
+      var parts = [];
+  
+      var textBlock = text || "";
+  
+  
+      // Preserve attached text files
+  
+      if (snapFiles.length) {
+  
+        textBlock +=
+          "\n\n[Attached files]\n" +
+  
+          snapFiles.map(function (f) {
+  
+            return f.name + (
+              f.text
+                ? ":\n" + f.text
+                : " (format not readable as text)"
+            );
+  
+          }).join("\n\n");
+  
+      }
+  
+  
+      // Support image-only questions
+  
+      if (!textBlock && snapImages.length) {
+  
+        textBlock =
+          "Please examine the attached image and " +
+          "help me understand its mathematical content.";
+  
+      }
+  
+      if (textBlock) {
+  
+        parts.push({
+          text: textBlock
+        });
+  
+      }
+  
+  
+      // Preserve uploaded images
+  
+      snapImages.forEach(function (img) {
+  
+        var b64 = img.dataUrl.split(",")[1];
+  
+        parts.push({
+  
+          inline_data: {
+  
+            mime_type: img.mime,
+  
+            data: b64
+  
+          }
+  
+        });
+  
+      });
+  
+  
+      // Current student message
+  
+      var currentTurn = {
+  
+        role: "user",
+  
+        parts: parts
+  
+      };
+  
+  
+      // Include previous conversation rounds
+  
+      var conversation = getEffieConversation(
+        currentTurn
+      );
+  
+  
+      // Send message and conversation context
+  
+      var res = await fetch(
+  
+        GEMINI_PROXY_URL,
+  
+        {
+  
+          method: "POST",
+  
+          headers: {
+            "Content-Type": "application/json"
+          },
+  
+          body: JSON.stringify(
+            buildEffiePayload(conversation)
+          )
+  
+        }
+  
+      );
+  
+      var json = await res.json();
+  
+      if (typing) typing.remove();
+  
+  
+      // Extract the AI response
+  
+      var reply = "";
+  
+      var partsArr =
+        json?.candidates?.[0]?.content?.parts;
+  
+      if (Array.isArray(partsArr)) {
+  
+        reply = partsArr
+  
+          .filter(p =>
+            p &&
+            !p.thought &&
+            typeof p.text === "string"
+          )
+  
+          .map(p => p.text)
+  
+          .join("")
+  
+          .trim();
+  
+      }
+  
+  
+      // Successful response
+  
+      if (res.ok && reply) {
+  
+        // Preserve automatic graph generation
+        // and existing text-to-speech functionality
+  
+        showEffieVisualReply(reply);
+  
+  
+        // Remember student question and AI response
+  
+        rememberEffieConversation(
+          currentTurn,
+          reply
+        );
+  
+        return;
+  
+      }
+  
+  
+      // Handle unsuccessful API responses
+  
+      if (res.status === 429) {
+  
+        addBotMessage(
+          "The AI usage limit has temporarily been " +
+          "reached. Please try again later."
+        );
+  
+      } else {
+  
+        addBotMessage(
+          "Sorry, I could not reply this time." +
+          "<br><small>The AI service is temporarily " +
+          "unavailable. Please try again. " +
+          "(HTTP " + res.status + ")</small>"
+        );
+  
+      }
+  
+    } catch (err) {
+  
+      console.warn(
+        "Ms. Effie request failed:",
+        err
+      );
+  
+      addBotMessage(
+        "Sorry, I could not connect to the AI. " +
+        "Please try again."
+      );
+  
+    } finally {
+  
+      if (typing) typing.remove();
+  
+      effieIsSending = false;
+  
+      sendBtn.disabled = false;
+  
+      sendBtn.style.opacity = "1";
+  
+      chatInput.focus();
+  
+      scrollBottom();
+  
+    }
+  
+  }
+  
+  // ============================================
+  // END OF CONVERSATION MEMORY
+  // ============================================
+
 
   sendBtn.addEventListener('click', handleSend);
   chatInput.addEventListener('keydown', function (e) {
