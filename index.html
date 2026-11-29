@@ -5863,21 +5863,46 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* Floating popup window */
+  
   #ai-popup-window {
-    display: none;
-    position: fixed;
-    bottom: 90px;
-    right: 24px;
-    width: 450px;
-    height: 750px;
-    max-width: calc(100vw - 32px);
-    max-height: calc(100vh - 110px);
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
-    z-index: 9999;
-    overflow: hidden;
-    flex-direction: column;
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+
+      width: 50vw;
+      height: 85vh;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100vh - 110px);
+
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+      z-index: 9999;
+      overflow: hidden;
+      flex-direction: column;
+  }
+
+  /* Tablet */
+  @media (min-width: 601px) and (max-width: 1023px) {
+      #ai-popup-window {
+          width: 75vw;
+          right: 16px;
+          max-width: calc(100vw - 32px);
+      }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+      #ai-popup-window {
+          width: calc(100vw - 16px);
+          height: 90dvh;
+          right: 8px;
+          bottom: 8px;
+          max-width: calc(100vw - 16px);
+          max-height: calc(100dvh - 16px);
+          border-radius: 14px;
+      }
   }
 
   /* Close button bar */
