@@ -1,4 +1,4 @@
-/* Ms. Effie AI — I-FUNC Learning Studio / visual theme v1.0.
+/* Ms. Effie AI — I-FUNC Learning Studio / visual theme v1.1.
    Load AFTER existing styles. Same file may be used by index.html and ai-assistant.html.
    No JavaScript, no external fonts, no changes to existing IDs or event handlers. */
 
@@ -87,4 +87,29 @@ body.embedded #aiPanel:has(#sendBtn) { border-radius:0; }
 }
 @media(prefers-reduced-motion:reduce){
   #aiPanel:has(#sendBtn),#aiPanel:has(#sendBtn) *,body #ai-popup-close{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+
+/* V1.1 — modal stacking protection (all viewport sizes).
+   Settings: 10000–10002; AI backdrop: 11000; AI window: 11001;
+   User Manual: 2147483000 (unchanged, above both dialogs).
+   The backdrop blocks background pointer input while AI is open.
+   Keep both layers in the same order; do not alter popup geometry. */
+body #ai-popup-overlay {
+  z-index: 11000 !important;
+  pointer-events: auto;
+}
+body #ai-popup-window {
+  z-index: 11001 !important;
+  isolation: isolate;
+  pointer-events: auto;
+}
+/* Prevent background Settings controls from receiving keyboard focus or
+   pointer input through the open modal. Visibility automatically restores
+   when the current popup implementation sets display:none on close.
+   Browsers without :has still benefit from the stacking fix above. */
+body:has(#ai-popup-window[style*="display: flex"]) #fj-settings-btn,
+body:has(#ai-popup-window[style*="display: flex"]) #fj-settings-panel,
+body:has(#ai-popup-window[style*="display: flex"]) #fj-settings-overlay {
+  visibility: hidden;
+  pointer-events: none;
 }
