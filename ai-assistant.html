@@ -380,7 +380,7 @@ const EFFIE_FORMULAS = {
 
 // Generate a real mathematical PNG image
 
-function createEffieGraph(family, a, b, h, k) {
+function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
 
   if (!Object.prototype.hasOwnProperty.call(
     EFFIE_FUNCTIONS, family
@@ -406,6 +406,7 @@ function createEffieGraph(family, a, b, h, k) {
   const ctx = canvas.getContext("2d");
 
   if (!ctx) return;
+  window.IFUNC_CANVAS?.attach(ctx);
 
   const xmin = -8;
   const xmax = 8;
