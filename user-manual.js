@@ -1,4 +1,4 @@
-/* I-FUNC Interactive User Manual v2.2 — independent from website/AI code. */
+/* I-FUNC Interactive User Manual v2.3 — multilingual; independent from website/AI code. */
 (() => {
   'use strict';
   const KEY = 'ifunc_guided_tour_v1';
@@ -12,7 +12,7 @@
     ['home','#home h1','Welcome to I-FUNC!','Explore Matriculation mathematics with <strong>animated graphs</strong>, interactive lessons, quizzes and AI guidance.','f(x)'],
     ['home','[data-chapter="functions"]','Start with Function Graphs','Open <strong>Function Graph Types</strong> to discover different functions, their shapes, domains and ranges.','ƒ'],
     ['home','[data-chapter="desmos"]','Explore Graph Adjuster','Use <strong>Graph Adjuster</strong> to change function parameters and see how the graph responds. We will explore it in detail at the end.','↗'],
-    ['home','#fj-settings-btn','Find Your Settings','The <strong>Settings</strong> button is here. Open it whenever you want to personalise your learning experience.','⚙'],
+    ['home','#fj-settings-btn','Find Your Settings','The <strong>Settings</strong> button is here. Open it whenever you want to personalise your learning experience, including choosing the website language.','⚙'],
     ['home','#ifu-tour-replay','Need a Reminder?','Select <strong>User Manual</strong> whenever you want to revisit this guided tour.','?'],
     ['home','#aiLauncher','Meet Ms. Effie AI!','Select the <strong>AI assistant</strong> whenever you need help understanding a mathematical concept.','✦'],
     ['ai','iframe:.ai-header-text','Your AI Learning Companion','Ms. Effie AI provides <strong>explanations, hints and guidance</strong> to help you learn independently.','AI'],
@@ -38,6 +38,301 @@
     ['graph','.desmos-canvas-wrap','See the Difference!','Observe the graph in real time. Explore <strong>translations, reflections, stretches and compressions</strong> as appropriate for each function.','↗',{graph:true}],
     ['graph','#jumpTop','You’re Ready to Explore!','You have completed the tour! Select <strong>Done</strong> to continue exploring, or return to the homepage whenever you like.','✓']
   ].map(([section,selector,title,body,symbol,opts]) => ({section,selector,title,body,symbol,...opts}));
+
+  // Every tour string is owned by this module, not the generic DOM translator.
+  const manualTranslations = {
+  "ms": [
+    [
+      "Selamat datang ke I-FUNC!",
+      "Terokai matematik Matrikulasi melalui <strong>graf beranimasi</strong>, pelajaran interaktif, kuiz dan bimbingan AI."
+    ],
+    [
+      "Mulakan dengan graf fungsi",
+      "Buka <strong>Jenis Graf Fungsi</strong> untuk mengenali pelbagai fungsi, bentuk graf, domain dan julatnya."
+    ],
+    [
+      "Terokai Pelaras Graf",
+      "Gunakan <strong>Pelaras Graf</strong> untuk mengubah parameter fungsi dan memerhatikan kesannya terhadap graf. Kita akan menerokainya dengan lebih terperinci pada akhir panduan."
+    ],
+    [
+      "Kenali tetapan anda",
+      "Butang <strong>Tetapan</strong> terletak di sini. Bukanya untuk menyesuaikan pengalaman pembelajaran, termasuk memilih bahasa paparan laman web."
+    ],
+    [
+      "Perlukan panduan semula?",
+      "Pilih <strong>Panduan Pengguna</strong> pada bila-bila masa untuk mengikuti panduan ini semula."
+    ],
+    [
+      "Kenali Ms. Effie AI!",
+      "Pilih <strong>pembantu AI</strong> apabila anda memerlukan bantuan untuk memahami konsep matematik."
+    ],
+    [
+      "Rakan pembelajaran AI anda",
+      "Ms. Effie AI memberikan <strong>penerangan, petunjuk dan bimbingan</strong> untuk membantu anda belajar secara kendiri."
+    ],
+    [
+      "Ajukan soalan matematik",
+      "<strong>Taip soalan anda</strong> di sini. Contohnya, tanya cara menentukan domain bagi fungsi kuadratik."
+    ],
+    [
+      "Ambil gambar, muat naik dan belajar",
+      "Pilih <strong>butang lampiran</strong> untuk menambah gambar soalan matematik atau langkah penyelesaian bertulis tangan."
+    ],
+    [
+      "Hantar soalan anda",
+      "Pilih <strong>Hantar</strong> untuk mendapatkan bimbingan. Anda juga boleh meminta Ms. Effie AI menjana graf atau menjelaskan penerangan sebelumnya."
+    ],
+    [
+      "Baca dan terokai",
+      "Jawapan dipaparkan di sini. Jika tersedia, gunakan <strong>Baca dengan lantang</strong> atau simpan graf yang dijana AI untuk ulang kaji. Tiada soalan dihantar semasa panduan ini."
+    ],
+    [
+      "Kembali kepada pembelajaran",
+      "Pilih <strong>Tutup</strong> untuk keluar daripada pembantu AI dan kembali kepada aktiviti pembelajaran."
+    ],
+    [
+      "Kenali jenis fungsi",
+      "Setiap kad mengandungi <strong>pratonton graf</strong> untuk membantu anda mengenal pasti fungsi matematik berdasarkan bentuk grafnya."
+    ],
+    [
+      "Pilih subtopik",
+      "Pilih <strong>Mula Belajar</strong> pada mana-mana kad fungsi. Panduan ini akan membuka satu contoh pelajaran selepas ini."
+    ],
+    [
+      "Fahami konsep",
+      "Baca <strong>definisi dan penerangan</strong> sebelum meneroka graf."
+    ],
+    [
+      "Fokus pada isi penting",
+      "Gunakan <strong>isi penting</strong> ini untuk mengenal pasti ciri utama, termasuk domain, julat dan sifat graf."
+    ],
+    [
+      "Visualisasikan matematik",
+      "Perhatikan <strong>graf beranimasi</strong> dan hubungkaitkan contoh visual dengan nota."
+    ],
+    [
+      "Belajar mengikut kemampuan sendiri",
+      "Pilih <strong>Halaman Seterusnya</strong> untuk meneruskan pelajaran. Pada halaman terakhir, butang ini bertukar kepada <strong>Mula Permainan</strong>."
+    ],
+    [
+      "Ulang kaji halaman sebelumnya",
+      "Gunakan <strong>Halaman Sebelumnya</strong> untuk membaca semula penerangan terdahulu. Butang ini tidak aktif pada halaman pertama."
+    ],
+    [
+      "Pantau kemajuan anda",
+      "Lihat <strong>bilangan halaman dan bar kemajuan</strong> untuk mengetahui kemajuan pembelajaran anda."
+    ],
+    [
+      "Bersedia untuk cabaran?",
+      "Pada akhir pelajaran, pilih <strong>Mula Permainan</strong> untuk berlatih melalui kuiz matematik interaktif. Panduan ini tidak akan memulakan permainan."
+    ],
+    [
+      "Terokai fungsi lain",
+      "Pilih <strong>Semua Subtopik</strong> untuk kembali ke kad fungsi dan memilih pelajaran lain."
+    ],
+    [
+      "Kembali ke laman utama",
+      "Pilih <strong>Kembali</strong> untuk kembali ke laman utama. Bahagian seterusnya memperkenalkan Pelaras Graf."
+    ],
+    [
+      "Pilih graf fungsi",
+      "Pilih <strong>jenis fungsi</strong> daripada senarai. Jika tiada fungsi dipilih, kita akan menggunakan fungsi linear sebagai contoh."
+    ],
+    [
+      "Anda mengawal graf!",
+      "<strong>Gerakkan peluncur</strong> untuk mengubah parameter dan meneroka kesannya.<span class=\"ifu-tip\"><strong>Petua ringkas:</strong> Ubah satu parameter pada satu masa.</span>"
+    ],
+    [
+      "Baca persamaan",
+      "<strong>Persamaan fungsi</strong> dikemas kini apabila anda melaras parameter. Bandingkan persamaan dengan graf."
+    ],
+    [
+      "Perhatikan perbezaannya!",
+      "Perhatikan perubahan graf secara langsung. Terokai <strong>translasi, pantulan, regangan dan mampatan</strong> mengikut jenis fungsi."
+    ],
+    [
+      "Anda bersedia untuk meneroka!",
+      "Anda telah melengkapkan panduan! Pilih <strong>Selesai</strong> untuk terus meneroka, atau kembali ke laman utama pada bila-bila masa."
+    ]
+  ],
+  "zh": [
+    [
+      "欢迎来到 I-FUNC！",
+      "通过<strong>动态图像</strong>、互动课程、测验和 AI 辅导探索大学预科班数学。"
+    ],
+    [
+      "从函数图像开始",
+      "打开<strong>函数图像类型</strong>，认识不同函数及其图像形状、定义域和值域。"
+    ],
+    [
+      "探索图像调节器",
+      "使用<strong>图像调节器</strong>改变函数参数，观察图像如何变化。我们将在指南的最后详细探索这一功能。"
+    ],
+    [
+      "认识设置功能",
+      "<strong>设置</strong>按钮就在这里。打开它即可个性化学习体验，包括选择网站显示语言。"
+    ],
+    [
+      "需要再次查看指南？",
+      "随时选择<strong>用户指南</strong>，即可重新体验本互动导览。"
+    ],
+    [
+      "认识 Ms. Effie AI！",
+      "需要帮助理解数学概念时，选择<strong>AI 助手</strong>。"
+    ],
+    [
+      "你的 AI 学习伙伴",
+      "Ms. Effie AI 提供<strong>解释、提示和学习引导</strong>，帮助你自主学习。"
+    ],
+    [
+      "提出数学问题",
+      "在这里<strong>输入你的问题</strong>。例如，可以询问如何确定二次函数的定义域。"
+    ],
+    [
+      "拍照、上传与学习",
+      "选择<strong>附件按钮</strong>，添加数学题目或手写解题过程的照片。"
+    ],
+    [
+      "发送你的问题",
+      "选择<strong>发送</strong>以获得学习指导。你也可以请 Ms. Effie AI 生成图像，或进一步解释先前的回答。"
+    ],
+    [
+      "阅读与探索",
+      "回答将在这里显示。如果相关功能可用，可使用<strong>朗读</strong>或保存 AI 生成的图像以供复习。本导览不会发送任何问题。"
+    ],
+    [
+      "返回学习",
+      "选择<strong>关闭</strong>，退出 AI 助手并返回学习活动。"
+    ],
+    [
+      "认识函数类型",
+      "每张卡片都包含<strong>图像预览</strong>，帮助你根据图像形状识别数学函数。"
+    ],
+    [
+      "选择子课题",
+      "在任意函数卡片上选择<strong>开始学习</strong>。接下来，导览将打开一节示例课程。"
+    ],
+    [
+      "理解数学概念",
+      "在探索图像之前，先阅读<strong>定义与解释</strong>。"
+    ],
+    [
+      "掌握重点知识",
+      "通过这些<strong>重点知识</strong>了解主要性质，包括定义域、值域和图像特征。"
+    ],
+    [
+      "直观理解数学",
+      "观察<strong>动态图像</strong>，将图示示例与学习笔记联系起来。"
+    ],
+    [
+      "按照自己的节奏学习",
+      "选择<strong>下一页</strong>继续学习。到达最后一页时，此按钮将变为<strong>开始游戏</strong>。"
+    ],
+    [
+      "复习前面的内容",
+      "选择<strong>上一页</strong>，重新查看之前的解释。该按钮在第一页不可用。"
+    ],
+    [
+      "查看学习进度",
+      "查看<strong>页码和进度条</strong>，了解当前的学习进度。"
+    ],
+    [
+      "准备好接受挑战了吗？",
+      "课程结束后，选择<strong>开始游戏</strong>，通过互动数学测验进行练习。本导览不会启动游戏。"
+    ],
+    [
+      "探索其他函数",
+      "选择<strong>所有子课题</strong>，返回函数卡片页面并选择其他课程。"
+    ],
+    [
+      "返回首页",
+      "选择<strong>返回</strong>以回到首页。接下来将介绍图像调节器。"
+    ],
+    [
+      "选择函数图像",
+      "从列表中选择<strong>函数类型</strong>。如果尚未选择函数，我们将以一次函数为例进行演示。"
+    ],
+    [
+      "由你掌控图像变化！",
+      "<strong>移动滑块</strong>以改变参数，并探索其影响。<span class=\"ifu-tip\"><strong>小提示：</strong>每次只改变一个参数。</span>"
+    ],
+    [
+      "阅读函数方程",
+      "调整参数时，<strong>函数方程</strong>会同步更新。将方程与图像进行比较。"
+    ],
+    [
+      "观察图像的变化！",
+      "实时观察图像变化。根据函数类型探索<strong>平移、反射、拉伸和压缩</strong>。"
+    ],
+    [
+      "准备好继续探索了！",
+      "你已完成导览！选择<strong>完成</strong>继续探索，或随时返回首页。"
+    ]
+  ]
+};
+  const manualUI = {
+  "en": {
+    "sections": [
+      "01 / HOME",
+      "02 / AI ASSISTANT",
+      "03 / FUNCTION GRAPH TYPES",
+      "04 / LEARNING",
+      "05 / GRAPH ADJUSTER"
+    ],
+    "step": "STEP",
+    "replay": "User Manual",
+    "back": "← Back",
+    "skip": "Skip tour",
+    "close": "Close tour",
+    "next": "Next →",
+    "done": "Done ✓",
+    "enter": "Press Enter to continue",
+    "finish": "Press Enter to finish",
+    "unavailable": "This control is not available in the current view. Continue with Next."
+  },
+  "ms": {
+    "sections": [
+      "01 / LAMAN UTAMA",
+      "02 / PEMBANTU AI",
+      "03 / JENIS GRAF FUNGSI",
+      "04 / PEMBELAJARAN",
+      "05 / PELARAS GRAF"
+    ],
+    "step": "LANGKAH",
+    "replay": "Panduan Pengguna",
+    "back": "← Kembali",
+    "skip": "Langkau",
+    "close": "Tutup panduan",
+    "next": "Seterusnya →",
+    "done": "Selesai ✓",
+    "enter": "Tekan Enter untuk meneruskan",
+    "finish": "Tekan Enter untuk selesai",
+    "unavailable": "Kawalan ini tidak tersedia dalam paparan semasa. Pilih Seterusnya untuk meneruskan."
+  },
+  "zh": {
+    "sections": [
+      "01 / 首页",
+      "02 / AI 助手",
+      "03 / 函数图像类型",
+      "04 / 学习",
+      "05 / 图像调节器"
+    ],
+    "step": "步骤",
+    "replay": "用户指南",
+    "back": "← 上一步",
+    "skip": "跳过导览",
+    "close": "关闭导览",
+    "next": "下一步 →",
+    "done": "完成 ✓",
+    "enter": "按 Enter 继续",
+    "finish": "按 Enter 完成",
+    "unavailable": "当前视图中无法使用此控件。请选择下一步继续。"
+  }
+};
+  function currentLanguage(){try{const l=window.IFUNC_I18N?.getLanguage() || localStorage.getItem('ifunc_website_language');return manualUI[l]?l:'en';}catch{return 'en';}}
+  const sectionOrder=['home','ai','functions','lesson','graph'];
+  function ui(){return manualUI[currentLanguage()];}
+  function syncLabels(){if(!root||!replay)return;const u=ui();replay.innerHTML='<span aria-hidden="true">ⓘ</span> '+u.replay;$('.ifu-back',root).textContent=u.back;$('.ifu-skip',root).textContent=u.skip;$('.ifu-close',root).setAttribute('aria-label',u.close);root.lang=currentLanguage()==='zh'?'zh-Hans':currentLanguage()==='ms'?'ms-MY':'en-GB';}
   let root,card,shades,ring,shield,arrow,replay,index=0,active=false,busy=false,epoch=0,raf=0,previousFocus=null,openedAI=false,lastSection=null,savedScrollBehavior='',lastGeometry='',lastFallback='';
   let direction=1;
   const aiPopup = () => $('#ai-popup-window');
@@ -67,7 +362,7 @@
   }
   function isFixed(el){for(let e=el;e;e=e.parentElement){if(getComputedStyleFor(e).position==='fixed')return true;}return false;}
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,Math.max(min,max)));
-  function updateText(){const s=steps[index];$('.ifu-eyebrow',root).textContent=sections[s.section];$('.ifu-count',root).textContent=`STEP ${String(index+1).padStart(2,'0')} / ${steps.length}`;$('.ifu-symbol',root).textContent=s.symbol;$('#ifu-tour-title',root).textContent=s.title;$('#ifu-tour-description',root).innerHTML=s.body;$('.ifu-progress i',root).style.width=`${(index+1)/steps.length*100}%`;$('.ifu-back',root).disabled=index===0;$('.ifu-next',root).textContent=index===steps.length-1?'Done ✓':'Next →';$('.ifu-next',root).title=index===steps.length-1?'Press Enter to finish':'Press Enter to continue';$('.ifu-body',root).scrollTop=0;}
+  function updateText(){const s=steps[index],l=currentLanguage(),u=ui(),translated=manualTranslations[l]?.[index]||[s.title,s.body];syncLabels();$('.ifu-eyebrow',root).textContent=u.sections[sectionOrder.indexOf(s.section)];$('.ifu-count',root).textContent=`${u.step} ${String(index+1).padStart(2,'0')} / ${steps.length}`;$('.ifu-symbol',root).textContent=s.symbol;$('#ifu-tour-title',root).textContent=translated[0];$('#ifu-tour-description',root).innerHTML=translated[1];$('.ifu-progress i',root).style.width=`${(index+1)/steps.length*100}%`;$('.ifu-back',root).disabled=index===0;$('.ifu-next',root).textContent=index===steps.length-1?u.done:u.next;$('.ifu-next',root).title=index===steps.length-1?u.finish:u.enter;$('.ifu-body',root).scrollTop=0;}
   const cssNum = (name,fallback) => parseFloat(getComputedStyle(root).getPropertyValue(name))||fallback;
   function arrange(t,step,allowScroll=true){
     const W=innerWidth,H=innerHeight,m=cssNum('--ifu-margin',10),gap=cssNum('--ifu-gap',14);
@@ -105,7 +400,7 @@
     if(a.side==='right'||a.side==='left'){arrow.style.left=(a.side==='right'?x:x+cw)+'px';arrow.style.top=clamp(r.y+r.h/2,y+15,y+ch-15)+'px';}else{arrow.style.left=clamp(r.x+r.w/2,x+15,x+cw-15)+'px';arrow.style.top=(a.side==='bottom'?y:y+ch)+'px';}
     lastGeometry=[r.x,r.y,r.w,r.h,W,H].map(Math.round).join(',');return true;
   }
-  function showUnavailable(step){dimAll();card.classList.remove('ifu-tight');card.style.width=Math.min(cssNum('--ifu-width',350),innerWidth-20)+'px';card.style.maxHeight=(innerHeight-20)+'px';card.style.left=Math.max(10,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(10,(innerHeight-card.offsetHeight)/2)+'px';card.style.visibility='visible'; if(lastFallback!==step.selector){$('#ifu-tour-description',root).insertAdjacentHTML('beforeend','<span class="ifu-tip">This control is not available in the current view. Continue with Next.</span>');lastFallback=step.selector;}}
+  function showUnavailable(step){dimAll();card.classList.remove('ifu-tight');card.style.width=Math.min(cssNum('--ifu-width',350),innerWidth-20)+'px';card.style.maxHeight=(innerHeight-20)+'px';card.style.left=Math.max(10,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(10,(innerHeight-card.offsetHeight)/2)+'px';card.style.visibility='visible'; if(lastFallback!==step.selector){$('#ifu-tour-description',root).insertAdjacentHTML('beforeend','<span class="ifu-tip">'+ui().unavailable+'</span>');lastFallback=step.selector;}}
   async function go(n){if(busy||!active)return;if(n<0){finish();return;}if(n>=steps.length){finish();return;}direction=n<index?-1:1;busy=true;const token=++epoch;index=n;lastGeometry='';lastFallback='';updateText();dimAll();card.style.visibility='hidden';try{const ready=await prepare(steps[index],token);if(!active||token!==epoch)return;const s=steps[index];let t=target(s);if(!t&&s.fallback&&visible($(s.fallback)))t={el:$(s.fallback)};if(!ready||!t){showUnavailable(s);}else if(!arrange(t,s)){busy=false;go(index+direction);return;}card.focus({preventScroll:true});}catch(e){console.warn('[I-FUNC User Manual]',e);if(active&&token===epoch)showUnavailable(steps[index]);}finally{if(token===epoch)busy=false;}}
   function tick(){if(!active)return; if(!busy){const s=steps[index];if(s.section==='ai'){
       aiPopup()?.classList.toggle('ifu-tour-compact',innerWidth<1000);
@@ -113,7 +408,7 @@
       // chat controls, so return focus to the guide for keyboard navigation.
       if(document.activeElement===$('#ai-popup-iframe'))card.focus({preventScroll:true});
     }let t=target(s);if(!t&&s.fallback&&visible($(s.fallback)))t={el:$(s.fallback)};if(t){const r=rect(t),key=[r.x,r.y,r.w,r.h,innerWidth,innerHeight].map(Math.round).join(',');if(key!==lastGeometry){if(!arrange(t,s,false)){if(!arrange(t,s,true)){go(index+direction);return;}}else if(lastFallback){updateText();lastFallback='';arrange(t,s,false);}}}else if(!lastFallback)showUnavailable(s);}raf=requestAnimationFrame(tick);}
-  function start(){if(active)return;active=true;busy=false;lastSection=null;previousFocus=document.activeElement;savedScrollBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';document.body.classList.add('ifu-tour-active');root.hidden=false;go(0);raf=requestAnimationFrame(tick);}
+  function start(){if(active)return;syncLabels();active=true;busy=false;lastSection=null;previousFocus=document.activeElement;savedScrollBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';document.body.classList.add('ifu-tour-active');root.hidden=false;go(0);raf=requestAnimationFrame(tick);}
   function finish(){if(!active)return;active=false;busy=false;++epoch;cancelAnimationFrame(raf);aiPopup()?.classList.remove('ifu-tour-compact');if(openedAI)closeAI();document.body.classList.remove('ifu-tour-active');document.documentElement.style.scrollBehavior=savedScrollBehavior;root.hidden=true;markSeen();if(previousFocus?.isConnected&&visible(previousFocus))previousFocus.focus({preventScroll:true});else replay?.focus({preventScroll:true});}
   function init(){if($('#ifu-tour')||!$('#home'))return;
     replay=document.createElement('button');replay.type='button';replay.id='ifu-tour-replay';replay.innerHTML='<span aria-hidden="true">ⓘ</span> User Manual';const brand=$('.brand-row');(brand||$('#home')).append(replay);replay.addEventListener('click',start);
@@ -132,6 +427,10 @@
         return;
       }
       if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish();return;}if(e.key==='Tab'){const focusable=[...card.querySelectorAll('button:not(:disabled)')];if(!card.contains(document.activeElement)||(!e.shiftKey&&document.activeElement===focusable.at(-1))||(e.shiftKey&&document.activeElement===focusable[0])){e.preventDefault();(e.shiftKey?focusable.at(-1):focusable[0]).focus();}}},true);
+    // Reflow translated navigation buttons on narrow screens without changing the spotlight design.
+    const languageStyle=document.createElement('style');languageStyle.id='ifu-manual-language-style';languageStyle.textContent='#ifu-tour .ifu-actions{flex-wrap:wrap}#ifu-tour .ifu-actions button{white-space:normal;overflow-wrap:anywhere;max-width:100%}#ifu-tour[lang="zh-Hans"] .ifu-card,#ifu-tour[lang="zh-Hans"] .ifu-card h2,#ifu-tour[lang="zh-Hans"] .ifu-card .ifu-body,#ifu-tour[lang="zh-Hans"] .ifu-actions button{font-family:Inter,"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}';document.head.append(languageStyle);
+    syncLabels();updateText();
+    document.addEventListener('ifunc-language-change',()=>{syncLabels();if(active){const fallback=!!lastFallback;lastFallback='';updateText();lastGeometry='';if(fallback&&!busy)showUnavailable(steps[index]);}else updateText();});
     window.IFuncManual={start,stop:finish};if(!seen())setTimeout(()=>{if(!active&&!document.body.classList.contains('content-open')&&!visible(aiPopup())&&!visible($('#fj-settings-panel')))start();},650);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
