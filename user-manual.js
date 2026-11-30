@@ -1,4 +1,4 @@
-/* I-FUNC Interactive User Manual v1.0 — independent from website/AI code. */
+/* I-FUNC Interactive User Manual v2.0 — independent from website/AI code. */
 (() => {
   'use strict';
   const KEY = 'ifunc_guided_tour_v1';
@@ -72,23 +72,30 @@
   function isFixed(el){for(let e=el;e;e=e.parentElement){if(getComputedStyleFor(e).position==='fixed')return true;}return false;}
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,Math.max(min,max)));
   function updateText(){const s=steps[index];$('.ifu-eyebrow',root).textContent=sections[s.section];$('.ifu-count',root).textContent=`STEP ${String(index+1).padStart(2,'0')} / ${steps.length}`;$('.ifu-symbol',root).textContent=s.symbol;$('#ifu-tour-title',root).textContent=s.title;$('#ifu-tour-description',root).innerHTML=s.body;$('.ifu-progress i',root).style.width=`${(index+1)/steps.length*100}%`;$('.ifu-back',root).disabled=index===0;$('.ifu-next',root).textContent=index===steps.length-1?'Done ✓':'Next →';$('.ifu-body',root).scrollTop=0;}
-  function arrange(t,step,allowScroll=true){const W=innerWidth,H=innerHeight,m=10,gap=14;let r=rect(t);card.style.visibility='hidden';card.style.maxHeight='none';card.style.width=Math.min(350,W-2*m)+'px';let cw=card.offsetWidth,ch=card.offsetHeight;const body=$('.ifu-body',root);let minH=card.offsetHeight-body.clientHeight+Math.min(37,body.scrollHeight); // minimum readable content plus controls
-    if(allowScroll&&!t.frame&&!isFixed(t.el)){
-      // If a target spans most of the width, reserve a free band for the tooltip.
-      if(W-r.w< cw+2*m+gap && H-r.h>=minH+2*m+gap){const desired=m+2;const delta=r.y-desired;if(Math.abs(delta)>2)window.scrollBy({top:delta,behavior:'instant'});r=rect(t);}
+  const cssNum = (name,fallback) => parseFloat(getComputedStyle(root).getPropertyValue(name))||fallback;
+  function arrange(t,step,allowScroll=true){
+    const W=innerWidth,H=innerHeight,m=cssNum('--ifu-margin',10),gap=cssNum('--ifu-gap',14);
+    const idealW=Math.min(cssNum('--ifu-width',350),W-2*m), minW=Math.min(cssNum('--ifu-min-width',250),idealW);
+    let r=rect(t);card.style.visibility='hidden';card.classList.remove('ifu-tight');
+    const body=$('.ifu-body',root);
+    function measure(width){card.style.width=Math.floor(width)+'px';card.style.maxHeight='none';const full=card.offsetHeight,line=parseFloat(getComputedStyle(body).lineHeight)||22;return {full,min:full-body.clientHeight+Math.min(body.scrollHeight,Math.ceil(line*2))+2};}
+    function regions(){return [{side:'right',x:r.x+r.w+gap,y:m,w:W-m-r.x-r.w-gap,h:H-2*m},{side:'left',x:m,y:m,w:r.x-gap-m,h:H-2*m},{side:'bottom',x:m,y:r.y+r.h+gap,w:W-2*m,h:H-m-r.y-r.h-gap},{side:'top',x:m,y:m,w:W-2*m,h:r.y-gap-m}];}
+    function choose(){const list=regions().filter(a=>a.w>=minW&&a.h>0).map(a=>{const w=Math.min(idealW,a.w);return {...a,width:w,...measure(w)};}).filter(a=>a.h>=a.min);const full=list.filter(a=>a.h>=a.full);return (full.length?full:list).sort((a,b)=>(Math.min(b.h,b.full)/b.full*1000+b.width/idealW*100)-(Math.min(a.h,a.full)/a.full*1000+a.width/idealW*100))[0];}
+    let a=choose();
+    if(!a&&allowScroll&&!t.frame&&!isFixed(t.el)){
+      for(const desired of [m+2,H-m-r.h-2]){window.scrollBy({top:r.y-desired,behavior:'instant'});r=rect(t);a=choose();if(a)break;}
     }
-    // Never position the card in the target rectangle. In tight spaces shrink the card, not the target overlap.
-    const avail=[{side:'right',x:r.x+r.w+gap,y:m,w:W-m-(r.x+r.w+gap),h:H-2*m},{side:'left',x:m,y:m,w:r.x-gap-m,h:H-2*m},{side:'bottom',x:m,y:r.y+r.h+gap,w:W-2*m,h:H-m-(r.y+r.h+gap)},{side:'top',x:m,y:m,w:W-2*m,h:r.y-gap-m}];
-    const minW=Math.min(250,W-2*m);const viable=avail.filter(a=>a.w>=minW&&a.h>=minH);const full=viable.filter(a=>a.w>=cw&&a.h>=ch);let a=full[0]||viable.sort((a,b)=>Math.min(b.w,cw)*Math.min(b.h,ch)-Math.min(a.w,cw)*Math.min(a.h,ch))[0];
-    if(!a&&allowScroll&&!t.frame&&!isFixed(t.el)){const desired=H-m-r.h;window.scrollBy({top:r.y-desired,behavior:'instant'});return arrange(t,step,false);}
-    if(!a){return false;}
-    card.style.width=Math.min(cw,a.w)+'px';card.style.maxHeight=Math.floor(a.h)+'px';cw=card.offsetWidth;ch=card.offsetHeight;
+    if(!a){card.classList.add('ifu-tight');a=choose();}
+    if(!a)return false;
+    card.style.width=Math.floor(a.width)+'px';card.style.maxHeight=Math.floor(a.h)+'px';
+    const cw=card.offsetWidth,ch=card.offsetHeight;
     let x,y;if(a.side==='right'||a.side==='left'){x=a.side==='right'?a.x:a.x+a.w-cw;y=clamp(r.y+r.h/2-ch/2,m,H-m-ch);}else{x=clamp(r.x+r.w/2-cw/2,m,W-m-cw);y=a.side==='bottom'?a.y:a.y+a.h-ch;}
+    if(x<0||y<0||x+cw>W+1||y+ch>H+1||(Math.min(x+cw,r.x+r.w)>Math.max(x,r.x)&&Math.min(y+ch,r.y+r.h)>Math.max(y,r.y)))return false;
     card.style.left=x+'px';card.style.top=y+'px';card.style.visibility='visible';setRect(r);shield.style.pointerEvents=step.interactive?'none':'auto';arrow.hidden=false;arrow.dataset.side=a.side;
     if(a.side==='right'||a.side==='left'){arrow.style.left=(a.side==='right'?x:x+cw)+'px';arrow.style.top=clamp(r.y+r.h/2,y+15,y+ch-15)+'px';}else{arrow.style.left=clamp(r.x+r.w/2,x+15,x+cw-15)+'px';arrow.style.top=(a.side==='bottom'?y:y+ch)+'px';}
     lastGeometry=[r.x,r.y,r.w,r.h,W,H].map(Math.round).join(',');return true;
   }
-  function showUnavailable(step){dimAll();card.style.width=Math.min(350,innerWidth-20)+'px';card.style.maxHeight=(innerHeight-20)+'px';card.style.left=Math.max(10,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(10,(innerHeight-card.offsetHeight)/2)+'px';card.style.visibility='visible'; if(lastFallback!==step.selector){$('#ifu-tour-description',root).insertAdjacentHTML('beforeend','<span class="ifu-tip">This control is not available in the current view. Continue with Next.</span>');lastFallback=step.selector;}}
+  function showUnavailable(step){dimAll();card.classList.remove('ifu-tight');card.style.width=Math.min(cssNum('--ifu-width',350),innerWidth-20)+'px';card.style.maxHeight=(innerHeight-20)+'px';card.style.left=Math.max(10,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(10,(innerHeight-card.offsetHeight)/2)+'px';card.style.visibility='visible'; if(lastFallback!==step.selector){$('#ifu-tour-description',root).insertAdjacentHTML('beforeend','<span class="ifu-tip">This control is not available in the current view. Continue with Next.</span>');lastFallback=step.selector;}}
   async function go(n){if(busy||!active)return;if(n<0){finish();return;}if(n>=steps.length){finish();return;}direction=n<index?-1:1;busy=true;const token=++epoch;index=n;lastGeometry='';lastFallback='';updateText();dimAll();card.style.visibility='hidden';try{const ready=await prepare(steps[index],token);if(!active||token!==epoch)return;const s=steps[index];let t=target(s);if(!t&&s.fallback&&visible($(s.fallback)))t={el:$(s.fallback)};if(!ready||!t){showUnavailable(s);}else if(!arrange(t,s)){busy=false;go(index+direction);return;}card.focus({preventScroll:true});}catch(e){console.warn('[I-FUNC User Manual]',e);if(active&&token===epoch)showUnavailable(steps[index]);}finally{if(token===epoch)busy=false;}}
   function tick(){if(!active)return; if(!busy){const s=steps[index];if(s.section==='ai')aiPopup()?.classList.toggle('ifu-tour-compact',innerWidth<1000);let t=target(s);if(!t&&s.fallback&&visible($(s.fallback)))t={el:$(s.fallback)};if(t){const r=rect(t),key=[r.x,r.y,r.w,r.h,innerWidth,innerHeight].map(Math.round).join(',');if(key!==lastGeometry){if(!arrange(t,s,false)){if(!arrange(t,s,true)){go(index+direction);return;}}else if(lastFallback){updateText();lastFallback='';arrange(t,s,false);}}}else if(!lastFallback)showUnavailable(s);}raf=requestAnimationFrame(tick);}
   function start(){if(active)return;active=true;busy=false;lastSection=null;previousFocus=document.activeElement;savedScrollBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';document.body.classList.add('ifu-tour-active');root.hidden=false;go(0);raf=requestAnimationFrame(tick);}
