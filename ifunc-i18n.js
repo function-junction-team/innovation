@@ -1,4 +1,4 @@
-/* I-FUNC localisation v1.1 — interface and lesson text */
+/* I-FUNC localisation v1.2 — interface and lesson text */
 (() => {
 "use strict";
 const DICT = {
@@ -1153,6 +1153,38 @@ if(!aiPage&&typeof window.formatMathHTML==='function'){
  window.formatMathHTML=function(value){return originalFormatter.call(this,tr(value));};
 }
 function refreshLessons(){if(aiPage||!originalFormatter)return;try{if(typeof chapters==='undefined'||typeof state==='undefined')return;const put=(id,value)=>{const el=document.getElementById(id);if(el)el.innerHTML=originalFormatter(tr(value));};const c=chapters[state.chapter];if(!c)return;put('chapterTitle',c.title);put('chapterIntro',c.intro);document.querySelectorAll('#topicGrid .topic-card').forEach((card,i)=>{const t=c.topics[i];if(!t)return;const h=card.querySelector('.topic-body h3'),p=card.querySelector('.topic-body p');if(h)h.innerHTML=(i+1)+'. '+originalFormatter(tr(t.title));if(p)p.innerHTML=originalFormatter(tr(t.summary));});if(state.topic){const slide=state.topic.slides[state.slide];if(slide){put('lessonCrumb',c.title+' / Page '+(state.slide+1));put('lessonTitle',state.topic.title);put('slideTitle',slide.title);put('slideText',slide.text);put('visualCaption',slide.caption);const keys=document.getElementById('keyList'), chips=document.getElementById('mathChips');if(keys)keys.innerHTML=slide.keys.map(k=>'<li>'+originalFormatter(tr(k))+'</li>').join('');if(chips)chips.innerHTML=slide.chips.map(k=>'<span class="math-chip">'+originalFormatter(tr(k))+'</span>').join('');}if(state.game?.active)put('gameTitle',state.topic.title+' Challenge');}}catch(e){console.warn('I-FUNC lesson localisation:',e.message);}}
+// Multilingual read-aloud: website lessons follow Settings; AI follows its reply.
+let lastSpeechLanguage='en';
+function detectSpeechLanguage(text,previous='en'){
+ const s=String(text).replace(/\[\[.*?\]\]/g,' ').replace(/\\[a-zA-Z]+/g,' ');
+ const han=(s.match(/\p{Script=Han}/gu)||[]).length;
+ if(han>=2)return 'zh';
+ const words=s.toLowerCase().match(/[a-z]+/g)||[];
+ const malay=new Set('ialah adalah yang dan dengan untuk dalam daripada kepada jika maka graf fungsi julat nombor nyata bucu paksi persamaan menentukan tentukan terangkan nilai semua punca kuasa boleh anda tidak ialah kerana bagi apabila bagaimana bagaimanakah ini itu juga seperti setiap satu dua tiga sama sebagai suatu terima kasih selamat perlu pengiraan contoh'.split(' '));
+ const english=new Set('the is are a an of and to for in with from as when if then this that it you your can could how what why which explain function graph range numbers real vertex axis equation value find given all not because example thank hello hi'.split(' '));
+ let ms=0,en=0;for(const w of words){if(malay.has(w))ms++;if(english.has(w))en++;}
+ if(ms>=2&&ms>en)return 'ms';if(en>=2&&en>=ms)return 'en';
+ if(han===1)return 'zh';if(ms>en)return 'ms';if(en>ms)return 'en';
+ return valid(previous);
+}
+function localiseSpeechSymbols(text,language){
+ const symbols=['∞','π','θ','²','³','ˣ','√','≥','≤','≠','±','×','÷','∕','∪','∩'];
+ const names={en:['infinity','pi','theta','squared','cubed','to the power of x','square root of','greater than or equal to','less than or equal to','not equal to','plus or minus','times','divided by','over','union','intersection'],ms:['infiniti','pi','teta','kuasa dua','kuasa tiga','kuasa x','punca kuasa dua bagi','lebih besar daripada atau sama dengan','lebih kecil daripada atau sama dengan','tidak sama dengan','tambah atau tolak','darab','bahagi','per','kesatuan','persilangan'],zh:['无穷大','圆周率','西塔','的平方','的立方','的 x 次方','平方根','大于或等于','小于或等于','不等于','正负','乘以','除以','除以','并集','交集']};
+ const map=names[valid(language)];let s=String(text);symbols.forEach((symbol,i)=>{s=s.split(symbol).join(' '+map[i]+' ');});return s.replace(/\s+/g,' ').trim();
+}
+function applySpeechVoice(u,mode='ai'){
+ const target=mode==='website'?lang:detectSpeechLanguage(u.text,lastSpeechLanguage);
+ if(mode==='ai')lastSpeechLanguage=target;
+ const locale={en:'en-GB',ms:'ms-MY',zh:'zh-CN'}[target];
+ u.lang=locale;u.text=localiseSpeechSymbols(u.text,target);
+ const voices=window.speechSynthesis?.getVoices()||[];
+ const matches=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===target);
+ const female=/sonia|libby|maisie|hazel|susan|serena|zira|jenny|aria|samantha|natasha|female|xiaoxiao|xiaoyi|huihui|yating|yasmin|yasmine/i;
+ const exact=matches.filter(v=>v.lang.toLowerCase().replace(/_/g,'-')===locale.toLowerCase());
+ const voice=exact.find(v=>female.test(v.name))||exact[0]||matches.find(v=>female.test(v.name))||matches[0];
+ if(voice){u.voice=voice;u.lang=voice.lang;}
+ return target;
+}
 // Use translated slide content for the main-page read-aloud setting.
 if(!aiPage&&typeof window.speakCurrentSlide==='function'){
  const originalSpeak=window.speakCurrentSlide;
@@ -1160,8 +1192,8 @@ if(!aiPage&&typeof window.speakCurrentSlide==='function'){
   if(!state.topic||state.chapter==='desmos'||!('speechSynthesis' in window))return;
   try{if(localStorage.getItem('fj_tts')==='0')return;}catch{}
   const slide=state.topic.slides[state.slide];const text=[slide.title,slide.text,...slide.keys].map(tr).join('. ');
-  const u=new SpeechSynthesisUtterance(typeof plainSpeechText==='function'?plainSpeechText(text):text);
-  u.lang=lang==='ms'?'ms-MY':'zh-CN';const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang));if(voice)u.voice=voice;
+  const box=document.createElement('div');if(originalFormatter)box.innerHTML=originalFormatter(text);else box.textContent=text;
+  const u=new SpeechSynthesisUtterance(box.textContent);applySpeechVoice(u,'website');
   u.rate=.9;u.pitch=1.06;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);
  }catch(e){console.warn('I-FUNC speech:',e.message);}};
 }
@@ -1175,6 +1207,6 @@ function setup(){const panel=document.getElementById('fj-settings-panel');if(pan
  window.addEventListener('storage',e=>{if(e.key===KEY)setLanguage(valid(e.newValue),{persist:false});});
  if(aiPage)window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='ifunc-language'&&langs.includes(e.data.lang))setLanguage(e.data.lang,{persist:false});});
 }
-window.IFUNC_I18N={t:tr,getLanguage:()=>lang,setLanguage};
+window.IFUNC_I18N={t:tr,getLanguage:()=>lang,setLanguage,applySpeechVoice};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
