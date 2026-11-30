@@ -1,0 +1,38 @@
+/* I-FUNC guided tour — scoped styles, no external libraries. */
+#ifu-tour-replay{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;border:1px solid #93d8d2;border-radius:999px;padding:7px 11px;background:#f6fffd;color:#0d6571;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.025em;text-transform:none;box-shadow:0 3px 10px #0d426516;cursor:pointer}
+#ifu-tour-replay:hover{background:#d9f9f2} #ifu-tour-replay:focus-visible,#ifu-tour button:focus-visible{outline:3px solid #f5b642;outline-offset:3px}
+#ifu-tour{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#163b51;isolation:isolate}
+#ifu-tour[hidden]{display:none!important}
+#ifu-tour .ifu-shade{position:absolute;background:rgba(7,20,34,.72);pointer-events:auto;touch-action:none}
+#ifu-tour .ifu-ring{position:absolute;border:2px solid #52e4cb;border-radius:12px;box-shadow:0 0 0 2px #092b3b,0 0 23px #39e6c78a;pointer-events:none;transition:opacity .15s}
+#ifu-tour .ifu-shield{position:absolute;pointer-events:auto;background:transparent;touch-action:none}
+#ifu-tour .ifu-card{position:absolute;box-sizing:border-box;width:350px;max-width:calc(100% - 20px);padding:16px 17px 13px;background:linear-gradient(140deg,#ffffff,#f0fffa 80%,#fff6dd);color:#163b51;border:1px solid #95e3d5;border-radius:18px;box-shadow:0 14px 55px #020e245e;pointer-events:auto;display:flex;flex-direction:column;gap:9px;overflow:hidden;outline:none}
+#ifu-tour .ifu-head{display:flex;align-items:center;gap:9px;flex:none}
+#ifu-tour .ifu-symbol{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#0d4265,#08a99d);color:white;font:900 17px/1 Georgia,serif;box-shadow:0 4px 11px #069aa633}
+#ifu-tour .ifu-eyebrow{font:850 10px/1.25 Inter,system-ui,sans-serif;letter-spacing:.10em;color:#087e85;text-transform:uppercase}
+#ifu-tour .ifu-count{font:700 11px/1.4 Inter,system-ui,sans-serif;color:#597484;letter-spacing:.04em}
+#ifu-tour .ifu-close{margin-left:auto;align-self:flex-start;border:0;background:#e6f3f3;color:#31566a;width:27px;height:27px;border-radius:9px;font:700 19px/1 sans-serif;cursor:pointer}
+#ifu-tour h2{font:900 23px/1.13 var(--font-title,Rockwell),Rockwell,Georgia,serif;margin:0;color:#103b55;letter-spacing:.005em;overflow-wrap:anywhere;flex:none}
+#ifu-tour .ifu-body{font:400 14px/1.55 Inter,system-ui,sans-serif;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;white-space:normal}
+#ifu-tour .ifu-body strong{font-weight:850;color:#075d73}
+#ifu-tour .ifu-tip{display:block;margin-top:8px;padding:7px 9px;background:#e2f5ed;border-left:3px solid #e9b23c;border-radius:7px;font-size:12px}
+#ifu-tour .ifu-progress{height:4px;background:#d7e8e8;border-radius:6px;overflow:hidden;flex:none}
+#ifu-tour .ifu-progress i{display:block;height:100%;background:linear-gradient(90deg,#2077ff,#00a8a8);border-radius:6px;transition:width .2s}
+#ifu-tour .ifu-actions{display:flex;align-items:center;gap:7px;flex:none}
+#ifu-tour .ifu-actions button{font:800 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer;min-height:33px;padding:7px 10px;border:0;border-radius:9px;white-space:nowrap}
+#ifu-tour .ifu-back{color:#1e5269;background:#e6f2f4} #ifu-tour .ifu-back:disabled{opacity:.4;cursor:default}
+#ifu-tour .ifu-skip{margin-left:auto;background:transparent;color:#577181}
+#ifu-tour .ifu-next{background:linear-gradient(135deg,#0d72cf,#079f91);color:white;box-shadow:0 4px 10px #079ca52e}
+#ifu-tour .ifu-arrow{position:absolute;width:0;height:0;border:9px solid transparent;pointer-events:none;filter:drop-shadow(0 1px 1px #79d9c6)}
+#ifu-tour .ifu-arrow[data-side="bottom"]{border-bottom-color:#f9fffc;transform:translate(-50%,-100%)}
+#ifu-tour .ifu-arrow[data-side="top"]{border-top-color:#f9fffc;transform:translate(-50%,0)}
+#ifu-tour .ifu-arrow[data-side="right"]{border-right-color:#f9fffc;transform:translate(-100%,-50%)}
+#ifu-tour .ifu-arrow[data-side="left"]{border-left-color:#f9fffc;transform:translate(0,-50%)}
+/* Temporary mobile/compact tour sizing. Restored automatically on exit. */
+body.ifu-tour-active #ai-popup-window.ifu-tour-compact{top:8px!important;bottom:auto!important;height:46vh!important;max-height:46vh!important;min-height:0!important}
+body.ifu-tour-active .ifu-tour-compact-graph{min-height:0!important;height:var(--ifu-graph-height,270px)!important;max-height:var(--ifu-graph-height,270px)!important;align-self:start!important}
+body.ifu-tour-active .ifu-tour-compact-graph #lessonCanvas,body.ifu-tour-active .ifu-tour-compact-graph #desmosCanvas,body.ifu-tour-active .ifu-tour-compact-graph #desmosCalculator{min-height:0!important;height:100%!important;max-height:100%!important}
+body.ifu-tour-active .visual-card.ifu-tour-compact-graph{grid-template-rows:minmax(0,1fr) auto!important}
+@media(max-width:600px){#ifu-tour .ifu-card{padding:12px 13px 10px;gap:6px}#ifu-tour h2{font-size:19px}#ifu-tour .ifu-body{font-size:13px;line-height:1.4}#ifu-tour .ifu-tip{font-size:11px;padding:5px 7px;margin-top:5px}#ifu-tour .ifu-symbol{flex-basis:30px;height:30px;font-size:14px}#ifu-tour .ifu-actions button{font-size:11px;padding:6px 8px;min-height:30px}#ifu-tour-replay{font-size:11px;padding:5px 8px}}
+@media(max-height:480px){#ifu-tour .ifu-card{gap:5px;padding:9px 11px}#ifu-tour h2{font-size:17px}#ifu-tour .ifu-body{font-size:12px}#ifu-tour .ifu-symbol{display:none}#ifu-tour .ifu-actions button{min-height:27px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){#ifu-tour *,#ifu-tour-replay{transition:none!important;animation:none!important}}
