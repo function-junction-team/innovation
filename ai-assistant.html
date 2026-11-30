@@ -1222,9 +1222,10 @@ function showEffieVisualReply(reply) {
             "Content-Type": "application/json"
           },
   
-          body: JSON.stringify(
-            buildEffiePayload(conversation)
-          )
+          body: JSON.stringify({
+              ...buildEffiePayload(conversation),
+              stream: true
+          })
   
         }
   
