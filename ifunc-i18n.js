@@ -1,4 +1,4 @@
-/* I-FUNC localisation v1.0 — interface and lesson text */
+/* I-FUNC localisation v1.1 — interface and lesson text */
 (() => {
 "use strict";
 const DICT = {
@@ -1141,7 +1141,7 @@ function tr(s){if(typeof s!=='string'||lang==='en')return s;const key=norm(s);le
  return s;
 }
 const attrs=['title','aria-label','placeholder','alt'];
-const excluded='script,style,textarea,code,pre,.katex,[contenteditable],#ifu-language-buttons';
+const excluded='script,style,textarea,code,pre,.katex,[contenteditable],#ifu-language-buttons,#ifu-tour,#ifu-tour-replay';
 function allowed(el){if(!el||el.closest(excluded))return false;if(el.closest('#chatLog'))return aiPage&&!!el.closest('button,a[download]');return true;}
 function applyText(n){const el=n.parentElement;if(!allowed(el))return;const current=n.nodeValue;let r=rawTexts.get(n);if(!r||current!==r.last)r={original:current,last:current};const next=tr(r.original);r.last=next;rawTexts.set(n,r);if(next!==current)n.nodeValue=next;}
 function applyAttrs(el){if(!allowed(el))return;let records=rawAttrs.get(el)||{};for(const a of attrs){if(!el.hasAttribute(a))continue;const current=el.getAttribute(a);let r=records[a];if(!r||current!==r.last)r={original:current,last:current};const next=tr(r.original);r.last=next;records[a]=r;if(next!==current)el.setAttribute(a,next);}rawAttrs.set(el,records);}
