@@ -859,8 +859,12 @@ function showEffieVisualReply(reply) {
         .trim();
       if (!clean) return;
       var u = new SpeechSynthesisUtterance(clean);
-      var voice = cachedVoice || selectFemaleVoice();
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+      if (window.IFUNC_I18N && typeof window.IFUNC_I18N.applySpeechVoice === 'function') {
+        window.IFUNC_I18N.applySpeechVoice(u, 'ai');
+      } else {
+        var voice = cachedVoice || selectFemaleVoice();
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+      }
       u.rate = 0.9;
       u.pitch = 1.06;
       u.volume = 1;
