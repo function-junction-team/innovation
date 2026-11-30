@@ -36,3 +36,46 @@ body.ifu-tour-active .visual-card.ifu-tour-compact-graph{grid-template-rows:minm
 @media(max-width:600px){#ifu-tour .ifu-card{padding:12px 13px 10px;gap:6px}#ifu-tour h2{font-size:19px}#ifu-tour .ifu-body{font-size:13px;line-height:1.4}#ifu-tour .ifu-tip{font-size:11px;padding:5px 7px;margin-top:5px}#ifu-tour .ifu-symbol{flex-basis:30px;height:30px;font-size:14px}#ifu-tour .ifu-actions button{font-size:11px;padding:6px 8px;min-height:30px}#ifu-tour-replay{font-size:11px;padding:5px 8px}}
 @media(max-height:480px){#ifu-tour .ifu-card{gap:5px;padding:9px 11px}#ifu-tour h2{font-size:17px}#ifu-tour .ifu-body{font-size:12px}#ifu-tour .ifu-symbol{display:none}#ifu-tour .ifu-actions button{min-height:27px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){#ifu-tour *,#ifu-tour-replay{transition:none!important;animation:none!important}}
+
+/* V2.0: responsive typography and improved reading comfort. Scoped to the guide. */
+#ifu-tour{--ifu-width:370px;--ifu-min-width:250px;--ifu-gap:16px;--ifu-margin:10px;--ifu-body-size:15px;--ifu-title-size:23px;--ifu-meta-size:12px;--ifu-button-size:14px;--ifu-padding:16px;--ifu-spacing:9px;--ifu-icon-size:38px;--ifu-button-height:40px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+#ifu-tour .ifu-card{width:var(--ifu-width);padding:var(--ifu-padding);gap:var(--ifu-spacing);border-radius:22px;max-width:calc(100% - 2 * var(--ifu-margin));background:linear-gradient(150deg,#fff 25%,#f0fffa 80%,#fff8e7);box-shadow:0 20px 64px #020e2466,0 0 0 1px #ffffff55}
+#ifu-tour .ifu-head{gap:12px}
+#ifu-tour .ifu-head>div{min-width:0;flex:1}
+#ifu-tour .ifu-symbol{flex-basis:var(--ifu-icon-size);height:var(--ifu-icon-size);font-size:calc(var(--ifu-icon-size) * .48);border-radius:13px}
+#ifu-tour .ifu-eyebrow{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:var(--ifu-meta-size);line-height:1.35;letter-spacing:.075em;font-weight:800;overflow-wrap:anywhere}
+#ifu-tour .ifu-count{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:var(--ifu-meta-size);line-height:1.45;color:#435e70;font-weight:700;margin-top:3px}
+#ifu-tour h2{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:var(--ifu-title-size);font-weight:800;line-height:1.16;letter-spacing:-.035em;color:#103b55;text-wrap:balance}
+#ifu-tour .ifu-body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:var(--ifu-body-size);line-height:1.62;font-weight:500;color:#29475b;overflow-wrap:break-word;scrollbar-color:#80bdb7 #e9f5f3}
+#ifu-tour .ifu-body strong{font-weight:800;color:#07566b}
+#ifu-tour .ifu-tip{font-size:calc(var(--ifu-body-size) - 1px);line-height:1.5;margin-top:10px;padding:10px 12px;background:#e5f6ef;border-left-width:4px;border-radius:10px}
+#ifu-tour .ifu-progress{height:6px;margin-top:2px}
+#ifu-tour .ifu-actions{gap:8px}
+#ifu-tour .ifu-actions button{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:var(--ifu-button-size);font-weight:750;min-height:var(--ifu-button-height);padding:8px 12px;border-radius:11px}
+#ifu-tour .ifu-actions .ifu-skip{padding-inline:4px;color:#425d6d}
+#ifu-tour .ifu-next:hover{filter:brightness(1.1)}
+#ifu-tour .ifu-back:not(:disabled):hover,#ifu-tour .ifu-close:hover{background:#d2eae9}
+#ifu-tour .ifu-close{flex:0 0 32px;width:32px;height:32px;font-size:22px}
+#ifu-tour .ifu-ring{border-width:3px;border-radius:14px;box-shadow:0 0 0 2px #092b3b,0 0 24px #39e6c78a}
+#ifu-tour-replay{font-size:14px;padding:9px 13px}
+@media(min-width:900px) and (min-height:550px){
+  #ifu-tour{--ifu-width:440px;--ifu-min-width:300px;--ifu-margin:16px;--ifu-gap:20px;--ifu-body-size:18px;--ifu-title-size:28px;--ifu-meta-size:13px;--ifu-button-size:15px;--ifu-padding:22px;--ifu-spacing:12px;--ifu-icon-size:46px;--ifu-button-height:44px}
+  #ifu-tour .ifu-close{flex-basis:38px;width:38px;height:38px}
+  #ifu-tour-replay{font-size:15px;padding:10px 15px}
+}
+@media(min-width:1400px) and (min-height:700px){
+  #ifu-tour{--ifu-width:490px;--ifu-min-width:330px;--ifu-margin:18px;--ifu-gap:22px;--ifu-body-size:19px;--ifu-title-size:32px;--ifu-meta-size:14px;--ifu-button-size:16px;--ifu-padding:24px;--ifu-spacing:13px;--ifu-icon-size:50px;--ifu-button-height:46px}
+}
+@media(min-width:1800px) and (min-height:900px){
+  #ifu-tour{--ifu-width:550px;--ifu-body-size:21px;--ifu-title-size:35px;--ifu-meta-size:15px;--ifu-button-size:17px;--ifu-padding:26px;--ifu-spacing:14px;--ifu-icon-size:54px;--ifu-button-height:48px}
+}
+@media(max-width:600px){
+  #ifu-tour{--ifu-width:370px;--ifu-body-size:15px;--ifu-title-size:22px;--ifu-meta-size:11px;--ifu-button-size:13px;--ifu-padding:14px;--ifu-spacing:8px;--ifu-icon-size:34px;--ifu-button-height:38px;--ifu-gap:14px}
+  #ifu-tour .ifu-actions{gap:5px}
+  #ifu-tour .ifu-actions button{padding-inline:8px}
+  #ifu-tour-replay{font-size:12px;padding:6px 9px}
+}
+/* Compact padding only when necessary; keep text readable. */
+#ifu-tour .ifu-card.ifu-tight{--ifu-padding:12px;--ifu-spacing:6px;--ifu-title-size:20px;--ifu-icon-size:32px;--ifu-meta-size:11px;--ifu-button-size:13px;--ifu-button-height:35px;border-radius:16px}
+#ifu-tour .ifu-card.ifu-tight .ifu-tip{padding:6px 8px;margin-top:5px}
+@media(max-height:480px){#ifu-tour{--ifu-padding:10px;--ifu-spacing:6px;--ifu-title-size:20px;--ifu-body-size:14px;--ifu-meta-size:11px;--ifu-button-size:13px;--ifu-button-height:32px;--ifu-margin:8px;--ifu-gap:12px}#ifu-tour .ifu-symbol{display:none}}
