@@ -699,9 +699,21 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
 
   wrapper.appendChild(download);
 
-  chatLog.appendChild(wrapper);
+  if (window.IFUNC_CANVAS) {
+  image.alt = window.IFUNC_CANVAS.t(image.alt);
+  download.textContent = window.IFUNC_CANVAS.t(download.textContent);
 
-  scrollBottom();
+  if (refreshTarget) {
+    window.IFUNC_CANVAS.refreshGraph(refreshTarget, wrapper);
+    return;
+  }
+
+  window.IFUNC_CANVAS.registerGraph(wrapper, target =>
+    createEffieGraph(family, a, b, h, k, target));
+}
+
+chatLog.appendChild(wrapper);
+scrollBottom();
 
 }
 
@@ -1403,5 +1415,6 @@ function showEffieVisualReply(reply) {
 </script>
 <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0b6c9eb173d4074a4045e74d04df928"}'></script> -->
 <script src="./ifunc-i18n.js?v=1.2"></script>
+<script src="./ifunc-canvas.js?v=1"></script>
 </body>
 </html>
