@@ -107,6 +107,16 @@ body.embedded .ai-close{display:none}
 body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-radius:0;border:0;box-shadow:none;opacity:1;pointer-events:auto;transform:none}
 </style>
 <script src="./ms-effie-stream.js"></script>
+<!-- Ms. Effie Mathematical Formatting V1.0 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="./ms-effie-math-format.js?v=1"></script>
+<style>
+.msg.bot .effie-math-block {display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:0.25em 0;}
+.msg.bot .effie-math-block .katex-display {margin:0.45em 0;}
+.msg.bot .effie-math-inline {display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;}
+.msg.bot .katex {font-size:1.06em;overflow-wrap:normal;}
+</style>
 </head>
 <body>
 <button class="ai-launcher" id="aiLauncher" aria-label="Open AI math tutor chatbox">
@@ -247,6 +257,10 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 
   // Convert [[OK]] / [[WRONG]] / [[HINT]] markers into styled boxes
   function renderMarked(text) {
+    return window.EffieMath ? window.EffieMath.format(text, renderMarkedPlain) : renderMarkedPlain(text);
+  }
+
+  function renderMarkedPlain(text) {
     var s = escHtml(cleanMath(text));
     s = s.replace(/\[\[OK\]\]([\s\S]*?)\[\[\/OK\]\]/g, '<div class="box-ok">$1</div>');
     s = s.replace(/\[\[WRONG\]\]([\s\S]*?)\[\[\/WRONG\]\]/g, '<div class="box-wrong">$1</div>');
@@ -706,7 +720,7 @@ function showEffieVisualReply(reply) {
 
     addBotMessage(renderMarked(cleanText));
 
-    if (ttsEnabled) speakText(cleanText);
+    if (ttsEnabled) speakText(cleanMath(cleanText));
 
   }
 
@@ -1224,7 +1238,8 @@ function showEffieVisualReply(reply) {
   
           body: JSON.stringify({
               ...buildEffiePayload(conversation),
-              stream: true
+              stream: true,
+              mathFormat: window.EffieMath?.ready() ? "latex-v1" : "plain"
           })
   
         }
@@ -1350,8 +1365,6 @@ function showEffieVisualReply(reply) {
 
 })();
 </script>
-<!--
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0b6c9eb173d4074a4045e74d04df928"}'></script>
--->
+<!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0b6c9eb173d4074a4045e74d04df928"}'></script> -->
 </body>
 </html>
