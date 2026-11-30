@@ -1231,7 +1231,11 @@ function showEffieVisualReply(reply) {
   
       );
   
-      var json = await res.json();
+      var json = await window.readEffieResponse(
+        res,
+        typing,
+        scrollBottom
+      );
   
       if (typing) typing.remove();
   
