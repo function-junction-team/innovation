@@ -117,6 +117,37 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 .msg.bot .effie-math-inline {display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;}
 .msg.bot .katex {font-size:1.06em;overflow-wrap:normal;}
 </style>
+<style id="effie-responsive-typography-v1">
+/* Ms. Effie Responsive Typography V1.0 — scales with existing font settings. */
+#aiPanel {
+  --effie-message-size: 1.0625rem;
+  --effie-input-size: 1.0625rem;
+  --effie-table-size: .97em;
+}
+@media (min-width: 480px) {
+  #aiPanel { --effie-message-size: 1.125rem; --effie-input-size: 1.125rem; }
+}
+@media (min-width: 680px) {
+  #aiPanel { --effie-message-size: 1.1875rem; --effie-input-size: 1.1875rem; }
+}
+@media (min-width: 880px) {
+  #aiPanel { --effie-message-size: 1.25rem; --effie-input-size: 1.1875rem; }
+}
+#aiPanel #chatLog .msg {
+  font-size: var(--effie-message-size);
+  line-height: 1.65;
+}
+#aiPanel #chatLog .msg.bot .effie-rich { line-height: 1.65; }
+#aiPanel #chatLog .msg.bot .effie-rich table {
+  font-size: var(--effie-table-size);
+  line-height: 1.5;
+}
+#aiPanel #chatLog .msg.bot .katex { font-size: 1.06em; }
+#aiPanel #chatInput { font-size: max(16px, var(--effie-input-size)); }
+#aiPanel #chatLog .msg a[download] { font-size: .88em !important; }
+#aiPanel #attachMenu button { font-size: max(14px, .94rem); }
+#aiPanel #attachPreview .attach-chip { font-size: .85rem; }
+</style>
 </head>
 <body>
 <button class="ai-launcher" id="aiLauncher" aria-label="Open AI math tutor chatbox">
