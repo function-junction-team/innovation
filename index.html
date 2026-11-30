@@ -6010,6 +6010,12 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) closePopup();
     });
+
+    // Enable AI launcher after initialization
+    if (launcherBtn) {
+      launcherBtn.classList.remove('hidden');
+      launcherBtn.disabled = false;
+    }
   })();
 </script>
 <!-- ===== End AI Assistant Floating Popup ===== -->
