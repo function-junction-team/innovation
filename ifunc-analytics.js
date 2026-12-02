@@ -1,4 +1,4 @@
-/* I-FUNC Analytics v1.1 — visit lifecycle and feature selection accuracy. */
+/* I-FUNC Analytics v1.2 — v11 event compatibility, marked test sessions. */
 (() => {
   'use strict';
   if (window.IFUNC_ANALYTICS) return;
@@ -8,12 +8,18 @@
   const $ = id => document.getElementById(id);
   const uid = () => typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('');
   let session = uid();
+  let testing = false;
   try {
     const key = 'ifunc_analytics_session_v1';
     const old = sessionStorage.getItem(key);
-    if (valid(old)) session = old;
-    else sessionStorage.setItem(key, session);
-  } catch (_) {}
+    const mode = new URLSearchParams(location.search).get('analytics_test');
+    // Mode is scoped to this browser tab and same-origin frames. A mode change rotates the session.
+    const inherited = valid(old) && old.startsWith('test-');
+    testing = mode === '1' ? true : mode === '0' ? false : inherited;
+    if (valid(old) && inherited === testing) session = old;
+    else session = (testing ? 'test-' : '') + uid();
+    sessionStorage.setItem(key, session);
+  } catch (_) { testing = new URLSearchParams(location.search).get('analytics_test') === '1'; if(testing)session='test-'+uid(); }
   const lang = () => {
     try {
       const v = window.IFUNC_I18N?.getLanguage() || localStorage.getItem('ifunc_website_language') || document.documentElement.lang;
@@ -36,7 +42,7 @@
       return send(event);
     } catch (_) { return Promise.resolve(false); }
   }
-  window.IFUNC_ANALYTICS = {track, version:'1.1'};
+  window.IFUNC_ANALYTICS = {track, version:'1.2', testing};
   function appState() { try { return typeof state === 'object' ? state : null; } catch (_) { return null; } }
   function topicId(s) { const id = typeof s?.topic === 'string' ? s.topic : s?.topic?.id; return valid(id) ? id : null; }
   function visible(e) {
@@ -151,6 +157,6 @@
     window.addEventListener('pageshow',()=>{if(suspended){suspended=false;if(previous==='quiz')quiz=visit('quiz',topicId(appState()));}sync();});
     sync();
   }
-  function init(){const file=location.pathname.split('/').pop();if(file==='game.html')game();else if(file!=='ai-assistant.html')main();}
+  function init(){if(testing&&window.top===window){const mark=document.createElement('div');mark.textContent='ANALYTICS TEST MODE';mark.setAttribute('role','status');mark.style.cssText='position:fixed;bottom:8px;left:8px;z-index:2147483647;background:#78350f;color:white;font:600 11px/1.4 system-ui;padding:5px 8px;border-radius:5px;pointer-events:none';document.body.append(mark);}const file=location.pathname.split('/').pop();if(file==='game.html')game();else if(file!=='ai-assistant.html')main();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
