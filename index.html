@@ -2030,6 +2030,7 @@
   
   <link rel="stylesheet" href="./ms-effie-theme.css">
 
+  <link rel="stylesheet" href="./ifunc-topics.css?v=1">
 </head>
 <body>
   <div class="math-bg" aria-hidden="true">
@@ -2089,11 +2090,19 @@
 
     <section id="subtopics" class="hidden">
       <div class="section-head">
-        <div>
+        <div class="ifunc-topic-intro">
+          <span class="ifunc-topic-kicker" aria-hidden="true">05 &nbsp; / &nbsp; f(x)</span>
           <h2 id="chapterTitle">Function Graph Types</h2>
           <p id="chapterIntro">Recognise each function by its graph shape, then read domain and range from the picture.</p>
         </div>
         <button class="ghost-btn" id="jumpTop">Return</button>
+        <svg class="ifunc-topic-motif" aria-hidden="true" focusable="false" viewBox="0 0 280 180" fill="none">
+          <path d="M20 105H258 M140 164V15" stroke="#1c607f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M248 99L258 105L248 111 M134 25L140 15L146 25" stroke="#1c607f" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M30 32Q140 176 250 32" stroke="#008e91" stroke-width="5" stroke-linecap="round"/>
+          <path d="M28 145C65 145 82 57 140 105S212 28 252 48" stroke="#2877da" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="140" cy="104" r="5" fill="#008e91"/>
+        </svg>
       </div>
       <div class="subtopic-grid" id="topicGrid"></div>
     </section>
@@ -3214,6 +3223,7 @@
     }
 
     function renderTopics() {
+      document.getElementById("subtopics").dataset.catalogue = state.chapter;
       const chapter = chapters[state.chapter];
       el.chapterTitle.innerHTML = formatMathHTML(chapter.title);
       el.chapterIntro.innerHTML = formatMathHTML(chapter.intro);
