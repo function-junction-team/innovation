@@ -8261,6 +8261,7 @@
       if (state.chest) state.chest.open = true;
       state.quiz = sampleQuestions();
       state.quizIndex = 0;
+      state.analyticsQuizAttempt = window.IFUNC_ANALYTICS?.quizStart?.(state.topic, state.quiz.length) || null;
       ui.chestModal.classList.remove("show");
       ui.confirmModal.classList.remove("show");
       ui.quizModal.classList.add("show");
@@ -8291,6 +8292,10 @@
 
     function answer(correct) {
       if (state.mode !== "quiz") return;
+      if (state.analyticsQuizAttempt) {
+        const bankNo = topics[state.topic].questions.indexOf(state.quiz[state.quizIndex]) + 1;
+        window.IFUNC_ANALYTICS?.quizAnswer?.(state.analyticsQuizAttempt, state.topic, state.quiz.length, state.quizIndex + 1, bankNo, correct);
+      }
       if (!correct) {
         ui.quizModal.classList.remove("show");
         endGame(false);
