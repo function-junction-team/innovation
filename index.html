@@ -5131,6 +5131,92 @@
       });
     }
 
+    // Graph Adjuster notation V1.2: draw real fractions, radicals and superscripts.
+    // Layout only; the graph functions and their parameter values are unchanged.
+    function adjusterMathLayout(ctx, value, size = 21, family = "Georgia, serif", weight = "bold") {
+      const text = String(value);
+      const font = n => `${weight} ${n}px ${family}`;
+      const ink = ctx.fillStyle;
+      ctx.save();
+      function plain(raw, n) {
+        const str = raw.replace(/-/g, "−");
+        ctx.font = font(n);
+        const width = ctx.measureText(str).width;
+        return { width, above: n * .58, below: n * .52, paint(x, y) {
+          ctx.font = font(n); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = ink; ctx.fillText(str, x, y);
+        }};
+      }
+      function sequence(parts) {
+        return { width: parts.reduce((sum, p) => sum + p.width, 0),
+          above: Math.max(0, ...parts.map(p => p.above)), below: Math.max(0, ...parts.map(p => p.below)),
+          paint(x, y) { for (const p of parts) { p.paint(x, y); x += p.width; } } };
+      }
+      function line(x1, y1, x2, y2, n) {
+        ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, n * .075); ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      function fraction(num, den, n) {
+        const top = plain(num, n * .77), bottom = plain(den, n * .77);
+        const width = Math.max(top.width, bottom.width) + n * .32;
+        const shift = n * .49;
+        return { width, above: shift + top.above, below: shift + bottom.below, paint(x, y) {
+          top.paint(x + (width - top.width) / 2, y - shift);
+          line(x + n * .04, y, x + width - n * .04, y, n);
+          bottom.paint(x + (width - bottom.width) / 2, y + shift);
+        }};
+      }
+      function radical(body, n) {
+        const inner = plain(body, n), lead = n * .71, end = n * .12, top = n * .64;
+        return { width: lead + inner.width + end, above: top + n * .06, below: inner.below, paint(x, y) {
+          // Connected radical hook and vinculum over the entire radicand.
+          const pts = [[0,.05],[.14,-.04],[.34,.45],[.65,-.64],[.71,-.64]];
+          ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.2, n * .075); ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); pts.forEach(([dx,dy],i) => i ? ctx.lineTo(x+dx*n,y+dy*n) : ctx.moveTo(x+dx*n,y+dy*n));
+          ctx.lineTo(x + lead + inner.width + end, y - top); ctx.stroke();
+          inner.paint(x + lead, y);
+        }};
+      }
+      function superscript(body, n) {
+        const inner = plain(body, n * .69), shift = n * .53;
+        return { width: inner.width + n * .035, above: shift + inner.above, below: 0,
+          paint(x,y) { inner.paint(x+n*.035, y-shift); } };
+      }
+      // Only the syntax produced by Graph Adjuster is parsed; no evaluation.
+      const tokens = /(?:\d+(?:\.\d+)?)\/\([^()]+\)|(?:\d+)?π\/\d+|sqrt\([^()]+\)|\^(?:\{[^{}]+\}|-?\d+(?:\.\d+)?)/g;
+      let pos = 0, m, parts = [];
+      while ((m = tokens.exec(text))) {
+        if (m.index > pos) parts.push(plain(text.slice(pos, m.index), size));
+        const token = m[0];
+        if (token.startsWith("sqrt(")) parts.push(radical(token.slice(5,-1),size));
+        else if (token.startsWith("^")) parts.push(superscript(token[1] === "{" ? token.slice(2,-1) : token.slice(1),size));
+        else {
+          const [num,den] = token.split("/");
+          parts.push(fraction(num,den.startsWith("(") ? den.slice(1,-1) : den,size));
+        }
+        pos = tokens.lastIndex;
+      }
+      if (pos < text.length) parts.push(plain(text.slice(pos),size));
+      const layout = sequence(parts);
+      ctx.restore();
+      return layout;
+    }
+    function paintAdjusterMath(ctx, value, x, y, options = {}) {
+      ctx.save();
+      let size = options.size || 21;
+      const family = options.family || "Georgia, serif";
+      const weight = options.weight || "bold";
+      const maxWidth = options.maxWidth || Infinity;
+      let box = adjusterMathLayout(ctx, value, size, family, weight);
+      if (box.width > maxWidth) {
+        size *= maxWidth / box.width;
+        box = adjusterMathLayout(ctx, value, size, family, weight);
+      }
+      const left = options.align === "center" ? x - box.width / 2 : x;
+      box.paint(left, y + (box.above - box.below) / 2);
+      ctx.restore();
+    }
+
     function drawDesmosAdjuster(lab) {
       const canvas = lab.querySelector("#desmosCanvas");
       const type = lab.querySelector("#desmosType").value;
@@ -5183,7 +5269,6 @@
         }[type];
       }
       const displayEq = simplifyAdjusterSigns(eq);
-      const canvasEq = canvasMathText(displayEq);
       lab.querySelector("#desmosEquation").innerHTML = formatMathHTML(displayEq);
       const isValid = isGraphAdjusterValid(type, a, b, c, d);
       updateDesmosModel(lab, type, desmosLatex(type, a, b, c, d), isValid);
@@ -5191,8 +5276,8 @@
       ctx.clearRect(0, 0, w, h);
       const isTrig = ["sin", "cos", "tan"].includes(type);
       const pad = 54, xMin = isTrig ? -2 * Math.PI : -8, xMax = isTrig ? 2 * Math.PI : 8, yMin = -8, yMax = 8;
-      const piAxisLabel = k => { if (k === 0) return "0"; const s = k < 0 ? "-" : ""; const n = Math.abs(k); if (n === 2) return s + "π"; if (n % 2 === 0) return s + (n / 2) + "π"; return s + n + "π/2"; };
-      const formatPiValue = x => { const r = x / Math.PI; const rnd = Math.round(r * 2) / 2; if (Math.abs(r - rnd) > 0.01) return x.toFixed(2); const num = Math.round(r * 2); if (num === 0) return "0"; const s = num < 0 ? "-" : ""; const n = Math.abs(num); if (n === 2) return s + "π"; if (n % 2 === 0) return s + (n / 2) + "π"; return s + n + "π/2"; };
+      const piAxisLabel = k => { if (k === 0) return "0"; const s = k < 0 ? "-" : ""; const n = Math.abs(k); if (n === 2) return s + "π"; if (n % 2 === 0) return s + (n / 2) + "π"; return s + (n === 1 ? "" : n) + "π/2"; };
+      const formatPiValue = x => { const r = x / Math.PI; const rnd = Math.round(r * 2) / 2; if (Math.abs(r - rnd) > 0.01) return x.toFixed(2); const num = Math.round(r * 2); if (num === 0) return "0"; const s = num < 0 ? "-" : ""; const n = Math.abs(num); if (n === 2) return s + "π"; if (n % 2 === 0) return s + (n / 2) + "π"; return s + (n === 1 ? "" : n) + "π/2"; };
       const sx = (w - pad * 2) / (xMax - xMin), sy = (h - pad * 2) / (yMax - yMin);
       const px = x => pad + (x - xMin) * sx, py = y => h - pad - (y - yMin) * sy;
       const x0 = px(0), y0 = py(0);
@@ -5214,16 +5299,17 @@
       const grad = ctx.createLinearGradient(0, 0, w, h); grad.addColorStop(0, "#fff9db"); grad.addColorStop(0.55, "#effff9"); grad.addColorStop(1, "#eef5ff"); ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = "rgba(16,32,51,0.12)"; ctx.lineWidth = 1; ctx.fillStyle = "rgba(16,32,51,0.72)"; ctx.font = "bold 14px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       if (isTrig) {
-        for (let k = -4; k <= 4; k++) { const x = k * Math.PI / 2; const X = px(x); ctx.beginPath(); ctx.moveTo(X, pad); ctx.lineTo(X, h - pad); ctx.stroke(); if (k !== 0) { ctx.fillText(piAxisLabel(k), X, y0 + 20); ctx.beginPath(); ctx.moveTo(X, y0 - 5); ctx.lineTo(X, y0 + 5); ctx.stroke(); } }
+        for (let k = -4; k <= 4; k++) { const x = k * Math.PI / 2; const X = px(x); ctx.beginPath(); ctx.moveTo(X, pad); ctx.lineTo(X, h - pad); ctx.stroke(); if (k !== 0) { paintAdjusterMath(ctx, piAxisLabel(k), X, y0 + 23, { size: 14, align: "center", maxWidth: Math.max(16, sx * Math.PI / 2 - 8) }); ctx.beginPath(); ctx.moveTo(X, y0 - 5); ctx.lineTo(X, y0 + 5); ctx.stroke(); } }
       } else {
         for (let x = Math.ceil(xMin); x <= xMax; x++) { const X = px(x); ctx.beginPath(); ctx.moveTo(X, pad); ctx.lineTo(X, h - pad); ctx.stroke(); if (x !== 0) { ctx.fillText(String(x), X, y0 + 20); ctx.beginPath(); ctx.moveTo(X, y0 - 5); ctx.lineTo(X, y0 + 5); ctx.stroke(); } }
       }
       ctx.textAlign = "right";
       for (let y = Math.ceil(yMin); y <= yMax; y++) { const Y = py(y); ctx.beginPath(); ctx.moveTo(pad, Y); ctx.lineTo(w - pad, Y); ctx.stroke(); if (y !== 0) { ctx.fillText(String(y), x0 - 12, Y); ctx.beginPath(); ctx.moveTo(x0 - 5, Y); ctx.lineTo(x0 + 5, Y); ctx.stroke(); } }
       const asymptotes = [];
-      if (type === "log") asymptotes.push({ kind: "x", at: b, label: "x = " + b.toFixed(2) });
-      if (type === "exp") asymptotes.push({ kind: "y", at: d, label: "y = " + d.toFixed(2) });
-      if (type === "rational") { if (Math.abs(b) > 0.0001) asymptotes.push({ kind: "x", at: c / b, label: "x = " + (c / b).toFixed(2) }); asymptotes.push({ kind: "y", at: d, label: "y = " + d.toFixed(2) }); }
+      const asymptoteNumber = v => v === 0 ? "0" : v.toFixed(2);
+      if (type === "log") asymptotes.push({ kind: "x", at: b, label: "x = " + asymptoteNumber(b) });
+      if (type === "exp") asymptotes.push({ kind: "y", at: d, label: "y = " + asymptoteNumber(d) });
+      if (type === "rational") { if (Math.abs(b) > 0.0001) asymptotes.push({ kind: "x", at: c / b, label: "x = " + asymptoteNumber(c / b) }); asymptotes.push({ kind: "y", at: d, label: "y = " + asymptoteNumber(d) }); }
       const guides = [];
       if (type === "sqrt" && Math.abs(b) > 0.0001) {
         guides.push({ kind: "x", at: c / b, label: "x = " + (c / b).toFixed(2) });
@@ -5295,7 +5381,7 @@
         ctx.font = "bold 18px Arial";
         ctx.textAlign = "center";
         ctx.fillText("", w / 2, h / 2);
-        ctx.fillStyle = "#0b2d55"; ctx.font = "bold 21px Georgia"; ctx.textAlign = "left"; ctx.fillText(canvasEq, pad + 10, pad - 20);
+        ctx.fillStyle = "#0b2d55"; ctx.font = "bold 21px Georgia"; ctx.textAlign = "left"; paintAdjusterMath(ctx, displayEq, pad + 10, pad / 2, { maxWidth: Math.max(50, x0 - pad - 20) });
         return;
       }
       ctx.save(); ctx.beginPath(); ctx.rect(pad, pad, w - pad * 2, h - pad * 2); ctx.clip(); ctx.strokeStyle = "#2077ff"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); let started = false;
@@ -5354,8 +5440,10 @@
       const overlap = (a, b) => !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
       labels.forEach(l => {
         ctx.font = l.big ? "bold 15px Georgia" : "bold 13px Arial";
-        const tw = ctx.measureText(l.txt).width;
-        const bw = tw + (l.big ? 16 : 12), bh = l.big ? 26 : 21;
+        const fractionLabel = /π\/\d+/.test(l.txt);
+        const mathBox = fractionLabel ? adjusterMathLayout(ctx, l.txt, 13, "Arial", "bold") : null;
+        const tw = mathBox ? mathBox.width : ctx.measureText(l.txt).width;
+        const bw = tw + (l.big ? 16 : 12), bh = mathBox ? Math.max(30, Math.ceil(mathBox.above + mathBox.below + 6)) : l.big ? 26 : 21;
         let bx = l.ax + l.pdx, by = l.ay + l.pdy;
         bx = Math.max(pad, Math.min(w - pad - bw, bx));
         by = Math.max(pad, Math.min(h - pad - bh, by));
@@ -5372,10 +5460,11 @@
         ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.strokeStyle = l.color; ctx.lineWidth = 1.5;
         ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
         ctx.fillStyle = l.tcolor; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText(l.txt, bx + (l.big ? 8 : 6), by + (l.big ? 13 : 11));
+        if (fractionLabel) paintAdjusterMath(ctx, l.txt, bx + 6, by + bh / 2, {size: 13, family: "Arial"});
+        else ctx.fillText(l.txt, bx + (l.big ? 8 : 6), by + (l.big ? 13 : 11));
         placed.push({ x: bx, y: by, w: bw, h: bh });
       });
-      ctx.fillStyle = "#0b2d55"; ctx.font = "bold 21px Georgia"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText(canvasEq, pad + 10, pad - 20);
+      ctx.fillStyle = "#0b2d55"; ctx.font = "bold 21px Georgia"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; paintAdjusterMath(ctx, displayEq, pad + 10, pad / 2, { maxWidth: Math.max(50, x0 - pad - 20) });
     }
     function drawTriangle(ctx, w, h, type, t) {
       ctx.save();
