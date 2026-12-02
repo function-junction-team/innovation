@@ -1,4 +1,4 @@
-/* I-FUNC Analytics v1.2 — v11 event compatibility, marked test sessions. */
+/* I-FUNC Analytics v1.3 — website language tracking; v11 event compatibility. */
 (() => {
   'use strict';
   if (window.IFUNC_ANALYTICS) return;
@@ -20,12 +20,23 @@
     else session = (testing ? 'test-' : '') + uid();
     sessionStorage.setItem(key, session);
   } catch (_) { testing = new URLSearchParams(location.search).get('analytics_test') === '1'; if(testing)session='test-'+uid(); }
+  // Read the actual website UI language, not the language of an AI answer.
+  const normalizeLanguage = value => {
+    if (typeof value !== 'string') return null;
+    const code = value.trim().toLowerCase().split(/[-_]/)[0];
+    return ['en','ms','zh'].includes(code) ? code : null;
+  };
+  const readLanguage = reader => { try { return normalizeLanguage(reader()); } catch (_) { return null; } };
   const lang = () => {
-    try {
-      const v = window.IFUNC_I18N?.getLanguage() || localStorage.getItem('ifunc_website_language') || document.documentElement.lang;
-      const l = String(v || 'en').toLowerCase().split(/[-_]/)[0];
-      return ['en','ms','zh'].includes(l) ? l : 'en';
-    } catch (_) { return 'en'; }
+    // Embedded game and AI frames follow the same-origin parent Settings.
+    const parentLang = readLanguage(() => window.parent !== window && window.parent.location.origin === location.origin
+      ? window.parent.IFUNC_I18N?.getLanguage?.() : null);
+    const localGame = readLanguage(() => window.IFUNC_GAME_I18N?.getLanguage?.());
+    const localUI = readLanguage(() => window.IFUNC_I18N?.getLanguage?.());
+    const stored = readLanguage(() => localStorage.getItem('ifunc_website_language'));
+    const query = readLanguage(() => new URLSearchParams(location.search).get('lang'));
+    const html = readLanguage(() => document.documentElement.lang);
+    return parentLang || localGame || localUI || stored || query || html || 'en';
   };
   async function send(event, retry = true) {
     try {
@@ -42,7 +53,7 @@
       return send(event);
     } catch (_) { return Promise.resolve(false); }
   }
-  window.IFUNC_ANALYTICS = {track, version:'1.2', testing};
+  window.IFUNC_ANALYTICS = {track, version:'1.3', testing, getLanguage:lang};
   function appState() { try { return typeof state === 'object' ? state : null; } catch (_) { return null; } }
   function topicId(s) { const id = typeof s?.topic === 'string' ? s.topic : s?.topic?.id; return valid(id) ? id : null; }
   function visible(e) {
@@ -122,8 +133,8 @@
     document.addEventListener('change',schedule);
     // Capture clicks even when the AI launcher stops bubbling.
     document.addEventListener('click',schedule,true);
-    document.addEventListener('ifunc-language-change',()=>{
-      const next=lang();if(next!==previousLang){previousLang=next;void track('language_change','settings',null,0,next);}schedule();
+    document.addEventListener('ifunc-language-change',event=>{
+      const next=normalizeLanguage(event.detail?.lang)||lang();if(next!==previousLang){previousLang=next;void track('language_change','settings',null,0,next);}schedule();
     });
     document.addEventListener('visibilitychange',sync);
     window.addEventListener('pagehide',()=>{
