@@ -1,0 +1,130 @@
+name: I-FUNC Pages - Automatic Cache Versioning
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare website and automatically version local scripts and styles
+        shell: bash
+        run: |
+          mkdir -p _publish
+          git archive HEAD | tar -x -C _publish
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, urlunsplit, unquote
+          import hashlib, re
+
+          root = Path('_publish').resolve()
+          base = '/innovation/'
+          hashes = {}
+          attr_re = re.compile(r'''(?P<name>[^\s=<>/]+)(?:\s*=\s*(?P<value>"[^"]*"|'[^']*'|[^\s>]+))?''')
+
+          def version_url(value, page):
+              try:
+                  u = urlsplit(value)
+              except ValueError:
+                  return value
+              if u.scheme or u.netloc or not u.path:
+                  return value
+              path = unquote(u.path)
+              if path.startswith(base):
+                  target = root / path[len(base):]
+              elif path.startswith('/'):
+                  return value
+              else:
+                  target = page.parent / path
+              target = target.resolve()
+              if not target.is_relative_to(root) or not target.is_file() or target.suffix.lower() not in ('.js', '.mjs', '.css'):
+                  return value
+              if target not in hashes:
+                  hashes[target] = hashlib.sha256(target.read_bytes()).hexdigest()[:16]
+              # Preserve other query parameters exactly, replacing only v.
+              parts = [p for p in u.query.split('&') if p and unquote(p.split('=', 1)[0]) != 'v']
+              parts.append('v=' + hashes[target])
+              return urlunsplit(('', '', u.path, '&'.join(parts), u.fragment))
+
+          class Rewriter(HTMLParser):
+              def __init__(self, text, page):
+                  super().__init__(convert_charrefs=False)
+                  self.text, self.page, self.edits = text, page, []
+                  self.lines = [0]
+                  self.lines.extend(m.end() for m in re.finditer('\n', text))
+              def handle_starttag(self, tag, attrs):
+                  attr = dict(attrs)
+                  wanted = 'src' if tag == 'script' else 'href' if tag == 'link' and ('stylesheet' in (attr.get('rel') or '').lower().split() or 'modulepreload' in (attr.get('rel') or '').lower().split() or ('preload' in (attr.get('rel') or '').lower().split() and (attr.get('as') or '').lower() in ('script', 'style'))) else None
+                  if not wanted:
+                      return
+                  raw = self.get_starttag_text()
+                  for m in attr_re.finditer(raw, 1):
+                      if m.group('name').lower() != wanted or not m.group('value'):
+                          continue
+                      val = m.group('value')
+                      quote = val[0] if val[0] in ('"', "'") else ''
+                      old = val[1:-1] if quote else val
+                      new = version_url(old, self.page)
+                      if old != new:
+                          line, col = self.getpos()
+                          start = self.lines[line-1] + col + m.start('value')
+                          self.edits.append((start, start+len(val), quote+new+quote))
+                      break
+              handle_startendtag = handle_starttag
+
+          assert (root / 'index.html').is_file(), 'Expected index.html at repository root'
+          changes = 0
+          for page in sorted(root.rglob('*.html')):
+              if any(p.startswith('.') for p in page.relative_to(root).parts):
+                  continue
+              with page.open(encoding='utf-8', newline='') as f:
+                  original = f.read()
+              parser = Rewriter(original, page)
+              parser.feed(original)
+              parser.close()
+              updated = original
+              for a,b,new in reversed(parser.edits):
+                  updated = updated[:a] + new + updated[b:]
+              if updated != original:
+                  with page.open('w', encoding='utf-8', newline='') as f:
+                      f.write(updated)
+                  changes += len(parser.edits)
+                  print(f'{page.relative_to(root)}: {len(parser.edits)} updated references')
+          assert changes > 0 or hashes, 'No local JavaScript/CSS references found; check website structure'
+          for file, digest in sorted(hashes.items()):
+              print(f'{file.relative_to(root)}: v={digest}')
+          print(f'Finished: {changes} references changed, {len(hashes)} assets versioned.')
+          PY
+          # Keep deployment-only configuration and non-site tooling out of the artifact.
+          rm -rf _publish/.github
+          touch _publish/.nojekyll
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _publish
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
