@@ -329,58 +329,55 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 // MS. EFFIE AI — AUTOMATIC VISUAL LEARNING
 // ============================================
 
-const EFFIE_FUNCTIONS = {
-  constant:    x => 1,
-  linear:      x => x,
-  absolute:    x => Math.abs(x),
-  quadratic:   x => x ** 2,
-  cubic:       x => x ** 3,
-  sqrt:        x => Math.sqrt(x),
-  cbrt:        x => Math.cbrt(x),
-  exponential: x => Math.exp(x),
-  logarithmic: x => Math.log(x),
-  reciprocal:  x => 1 / x,
-  sine:        x => Math.sin(x),
-  cosine:      x => Math.cos(x),
-  tangent:     x => Math.tan(x)
-};
-
-const EFFIE_LABELS = {
-  constant: "Constant Function",
-  linear: "Linear Function",
-  absolute: "Absolute Value Function",
-  quadratic: "Quadratic Function",
-  cubic: "Cubic Function",
-  sqrt: "Square Root Function",
-  cbrt: "Cube Root Function",
-  exponential: "Exponential Function",
-  logarithmic: "Logarithmic Function",
-  reciprocal: "Reciprocal Function",
-  sine: "Sine Function",
-  cosine: "Cosine Function",
-  tangent: "Tangent Function"
-};
-
 const EFFIE_FORMULAS = {
   constant: "1",
-  linear: "u",
-  absolute: "|u|",
-  quadratic: "u²",
-  cubic: "u³",
-  sqrt: "√u",
-  cbrt: "∛u",
-  exponential: "exp(u)",
-  logarithmic: "ln(u)",
-  reciprocal: "1/u",
-  sine: "sin(u)",
-  cosine: "cos(u)",
-  tangent: "tan(u)"
+  linear: "x",
+  absolute: "|x|",
+  quadratic: "x²",
+  cubic: "x³",
+  sqrt: "√x",
+  cbrt: "∛x",
+  exponential: "exp(x)",
+  logarithmic: "ln(x)",
+  reciprocal: "1/x",
+  sine: "sin(x)",
+  cosine: "cos(x)",
+  tangent: "tan(x)"
 };
+
+// Display-only helpers. The original graph calculation is unchanged.
+function effieNumber(n) {
+  return String(n).replace(/-/g, "−");
+}
+
+function effieTransformedLabel(family, a, b, h, k) {
+  const shift = (v) => v === 0 ? "" :
+    (v < 0 ? " − " : " + ") + effieNumber(Math.abs(v));
+  // Simplify linear functions when integer arithmetic is exact.
+  if (family === "linear" && [a,b,h,k].every(Number.isSafeInteger)) {
+    const m = a*b, c = k-m*h;
+    return "y = " + (m === 1 ? "x" : m === -1 ? "−x" : effieNumber(m)+"x") + shift(c);
+  }
+  const xh = "x" + shift(-h);
+  const base = h === 0 ? "x" : "(" + xh + ")";
+  const input = b === 1 ? xh : b === -1 ? "−" + base : effieNumber(b) + base;
+  const grouped = input === "x" ? "x" : "(" + input + ")";
+  const expressions = {
+    constant: "1", linear: input, absolute: "|"+input+"|",
+    quadratic: grouped+"²", cubic: grouped+"³", sqrt: "√"+grouped,
+    cbrt: "∛"+grouped, exponential: "exp("+input+")",
+    logarithmic: "ln("+input+")", reciprocal: "1/"+grouped,
+    sine: "sin("+input+")", cosine: "cos("+input+")", tangent: "tan("+input+")"
+  };
+  const expr = expressions[family];
+  const scaled = a === 1 ? expr : a === -1 ? "−("+expr+")" : effieNumber(a)+"·("+expr+")";
+  return "y = " + scaled + shift(k);
+}
 
 
 // Generate a real mathematical PNG image
 
-function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
+function createEffieGraph(family, a, b, h, k) {
 
   if (!Object.prototype.hasOwnProperty.call(
     EFFIE_FUNCTIONS, family
@@ -397,16 +394,17 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
   ) return;
 
   const fn = EFFIE_FUNCTIONS[family];
+  const transformed = a !== 1 || b !== 1 || h !== 0 || k !== 0;
+  const extraTop = transformed ? 32 : 0;
 
   const canvas = document.createElement("canvas");
 
   canvas.width = 640;
-  canvas.height = 680;
+  canvas.height = 680 + extraTop;
 
   const ctx = canvas.getContext("2d");
 
   if (!ctx) return;
-  window.IFUNC_CANVAS?.attach(ctx);
 
   const xmin = -8;
   const xmax = 8;
@@ -414,7 +412,7 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
   const ymax = 8;
 
   const left = 64;
-  const top = 76;
+  const top = 76 + extraTop;
   const plotSize = 512;
 
   const sx = x =>
@@ -428,7 +426,7 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
   // Background
 
   ctx.fillStyle = "#f5fbff";
-  ctx.fillRect(0, 0, 640, 680);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(left, top, plotSize, plotSize);
@@ -445,13 +443,14 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
     32
   );
 
-  ctx.font = "17px Arial";
+  ctx.font = "bold 17px Arial";
+  ctx.fillStyle = transformed ? "#526779" : "#079ca5";
+  ctx.fillText("Parent: f(x) = " + EFFIE_FORMULAS[family], 320, 58, 600);
 
-  ctx.fillText(
-    "f(u) = " + EFFIE_FORMULAS[family],
-    320,
-    58
-  );
+  if (transformed) {
+    ctx.fillStyle = "#087f86";
+    ctx.fillText("Transformed: " + effieTransformedLabel(family, a, b, h, k), 320, 82, 600);
+  }
 
   // Grid lines
 
@@ -587,9 +586,6 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
 
   }
 
-  const transformed =
-    a !== 1 || b !== 1 || h !== 0 || k !== 0;
-
   // Parent function comparison
 
   if (transformed) {
@@ -610,47 +606,23 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
     false
   );
 
-  // Graph legend
-
-  ctx.textAlign = "center";
+  // Graph legend (actual line styles and colours)
+  ctx.textAlign = "left";
   ctx.font = "bold 16px Arial";
-
-  ctx.fillStyle = "#079ca5";
-
-  ctx.fillText(
-    transformed
-      ? "— Transformed function"
-      : "— Parent function",
-    320,
-    615
-  );
-
-  ctx.font = "15px Arial";
-  ctx.fillStyle = "#526779";
-
+  function legendLine(y, colour, dashed, label) {
+    ctx.save();
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = dashed ? 2.5 : 4;
+    ctx.setLineDash(dashed ? [8, 6] : []);
+    ctx.beginPath(); ctx.moveTo(108, y - 5); ctx.lineTo(155, y - 5); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#123852";
+    ctx.fillText(label, 169, y, 420);
+  }
+  legendLine(618 + extraTop, "#079ca5", false,
+    transformed ? "Transformed function" : "Parent function");
   if (transformed) {
-
-    ctx.fillText(
-      "y = " + a + " f(" + b +
-      "(x − (" + h + "))) + (" + k + ")",
-      320,
-      639
-    );
-
-    ctx.fillText(
-      "- - - Grey: parent function",
-      320,
-      660
-    );
-
-  } else {
-
-    ctx.fillText(
-      "y = f(x)",
-      320,
-      639
-    );
-
+    legendLine(643 + extraTop, "#94a3b8", true, "Parent function (reference)");
   }
 
   // Convert canvas to PNG
@@ -699,24 +671,11 @@ function createEffieGraph(family, a, b, h, k, refreshTarget = null) {
 
   wrapper.appendChild(download);
 
-  if (window.IFUNC_CANVAS) {
-  image.alt = window.IFUNC_CANVAS.t(image.alt);
-  download.textContent = window.IFUNC_CANVAS.t(download.textContent);
+  chatLog.appendChild(wrapper);
 
-  if (refreshTarget) {
-    window.IFUNC_CANVAS.refreshGraph(refreshTarget, wrapper);
-    return;
-  }
-
-  window.IFUNC_CANVAS.registerGraph(wrapper, target =>
-    createEffieGraph(family, a, b, h, k, target));
-}
-
-chatLog.appendChild(wrapper);
-scrollBottom();
+  scrollBottom();
 
 }
-
 
 // Detect automatic graph commands in AI replies
 
