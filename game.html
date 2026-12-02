@@ -1753,6 +1753,57 @@
     html[lang="ms-MY"] .guide-actions button, html[lang="zh-Hans"] .guide-actions button {white-space:normal;overflow-wrap:anywhere;}
     html[lang="ms-MY"] .quiz h2, html[lang="zh-Hans"] .quiz h2 {overflow-wrap:anywhere;}
     html[lang="ms-MY"] .choice, html[lang="zh-Hans"] .choice {overflow-wrap:anywhere;}
+
+    /* I-FUNC Pixel Quiz typography — scoped to quiz only. */
+    #quizModal { --quiz-font: "Pixelify Sans", "Silkscreen", "Cambria Math", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace; }
+    #quizModal .quiz-math,
+    #quizModal .quiz-math .ifu-m-frac,
+    #quizModal .quiz-math .ifu-m-root,
+    #quizModal .quiz-math .ifu-m-sup,
+    #quizModal .quiz-math .math-e,
+    #quizModal .quiz-math .math-frac,
+    #quizModal .quiz-math sup {
+      font-family: var(--quiz-font, var(--font-pixel)) !important;
+      font-weight: inherit;
+    }
+    #quizModal .quiz-math .ifu-m-num,
+    #quizModal .quiz-math .ifu-m-den,
+    #quizModal .quiz-math .math-num,
+    #quizModal .quiz-math .math-den { padding-inline: .15em; }
+    #quizModal .quiz-math .ifu-m-num,
+    #quizModal .quiz-math .math-num { border-bottom-width: .085em; }
+    #quizModal .quiz-math .ifu-m-radicand { border-top-width: .085em; }
+    #quizModal .quiz-math sup {
+      position: static; top: auto; vertical-align: super;
+      font-size: .74em; line-height: 0; margin-left: .025em;
+    }
+    #quizModal .quiz-math .ifu-m-frac,
+    #quizModal .quiz-math .math-frac { line-height: 1.1; }
+    #quizModal .quiz h2 { line-height: 1.48; text-shadow: 2px 2px 0 #000 !important; }
+    #quizModal .choice { line-height: 1.48; }
+    #quizModal .pixel-glyph {
+      display: inline-block; position: relative; vertical-align: -.035em;
+      height: .78em; width: var(--glyph-width, .56em); margin-inline: .025em;
+      white-space: nowrap; overflow: visible; flex: none;
+    }
+    #quizModal .pixel-glyph > svg {
+      display: block; width: 100%; height: 100%; overflow: visible;
+      background: none; shape-rendering: crispEdges;
+      fill: currentColor; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.2));
+    }
+    #quizModal .pixel-glyph-source {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    #quizModal .ifu-m-root > span:first-child { font-size: 1em; line-height: 1; }
+    #quizModal .ifu-m-root > span:first-child .pixel-glyph {
+      height: 1.12em; margin: 0; vertical-align: top;
+    }
+    #quizModal .ifu-m-radicand { padding-left: .1em; }
+    @media (max-width: 760px) {
+      #quizModal .quiz h2 { font-size: clamp(19px, 5vw, 27px) !important; }
+      #quizModal .choice { font-size: clamp(16px, 4.2vw, 20px) !important; }
+    }
   </style>
 <script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
@@ -7299,6 +7350,55 @@
       soundToggle: document.getElementById("soundToggle")
     };
 
+    // Crisp, local pixel glyphs. Real characters remain in accessible text;
+    // no downloaded font file, external glyph URL or question-bank mutation.
+    const quizPixelGlyphs = Object.freeze({
+      "5": ["11111","10000","10000","11110","00001","00001","11110"],
+      "π": ["0000000","1111111","0100100","0100100","0100100","0100101","0100010"],
+      "∞": ["000000000","011000110","100101001","100010001","100101001","011000110","000000000"],
+      "−": ["00000","00000","00000","11111","00000","00000","00000"],
+      "≥": ["10000","01100","00010","01100","10000","00000","11111"],
+      "≤": ["00001","00110","01000","00110","00001","00000","11111"],
+      "≠": ["00001","00010","11111","00100","11111","01000","10000"],
+      "±": ["00100","00100","11111","00100","00100","00000","11111"],
+      "√": ["000001","000010","000010","000100","100100","010100","001000"]
+    });
+
+    function applyQuizPixelGlyphs(root) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement?.closest('.pixel-glyph')) continue;
+        if (node.parentElement?.namespaceURI === 'http://www.w3.org/2000/svg') continue;
+        if (/[5π∞−≥≤≠±√]/u.test(node.nodeValue)) nodes.push(node);
+      }
+      for (const node of nodes) {
+        const fragment = document.createDocumentFragment();
+        for (const part of node.nodeValue.split(/([5π∞−≥≤≠±√])/u)) {
+          const rows = quizPixelGlyphs[part];
+          if (!rows) { if (part) fragment.append(document.createTextNode(part)); continue; }
+          const span = document.createElement('span');
+          span.className = 'pixel-glyph';
+          span.style.setProperty('--glyph-width', (rows[0].length * .112) + 'em');
+          const source = document.createElement('span');
+          source.className = 'pixel-glyph-source';
+          source.textContent = part;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+          svg.setAttribute('viewBox', `0 0 ${rows[0].length} ${rows.length}`);
+          svg.setAttribute('aria-hidden','true');
+          svg.setAttribute('focusable','false');
+          const path = document.createElementNS(svg.namespaceURI,'path');
+          let d = '';
+          rows.forEach((row,y)=>[...row].forEach((on,x)=>{if(on==='1') d += `M${x} ${y}h1v1h-1z`;}));
+          path.setAttribute('d',d);
+          svg.append(path); span.append(source,svg); fragment.append(span);
+        }
+        node.replaceWith(fragment);
+      }
+    }
+
     function setPixelText(el, text) {
       if (!el) return;
       const value = String(text);
@@ -7306,6 +7406,7 @@
       el.dataset.pixelText = value;
       el.setAttribute("aria-label", value);
       el.textContent = value;
+      if (el === ui.quizCount) applyQuizPixelGlyphs(el);
     }
 
     function escapeHTML(text) {
@@ -7349,6 +7450,7 @@
       el.classList.add("quiz-math");
       el.setAttribute("aria-label", value);
       el.innerHTML = formatQuizMath(value);
+      applyQuizPixelGlyphs(el);
     }
 
     function graphY(spec, x) {
@@ -7438,6 +7540,7 @@
             <div xmlns="http://www.w3.org/1999/xhtml" class="quiz-math svg-math-label">${labelMath}</div>
           </foreignObject>
         </svg>`;
+      applyQuizPixelGlyphs(ui.quizVisual.querySelector(".svg-math-label"));
       ui.quizVisual.classList.add("show");
     }
 
