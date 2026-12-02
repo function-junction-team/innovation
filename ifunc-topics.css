@@ -1,0 +1,237 @@
+/* I-FUNC Interactive Kit — Function Graph Types visual refresh.
+   Scoped to the learning catalogue; no changes to lessons or Graph Adjuster. */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@800&family=Roboto+Slab:wght@800&display=swap');
+
+#subtopics[data-catalogue="functions"] {
+  --catalogue-heading: 'Outfit', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --catalogue-topic-heading: 'Roboto Slab', Georgia, 'Noto Serif SC', 'Microsoft YaHei', serif;
+  --catalogue-button: 'Montserrat', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --catalogue-body: 'Nunito', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --catalogue-ink: #13334b;
+  --catalogue-muted: #486477;
+  --catalogue-accent: #087f86;
+  font-family: var(--catalogue-body);
+  padding-bottom: 112px;
+}
+
+/* A generous header, with a decorative mathematical motif. */
+#subtopics[data-catalogue="functions"] > .section-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(16px, 3vw, 46px);
+  margin: 8px 0 30px;
+  padding: clamp(24px, 3.3vw, 56px);
+  border: 1px solid rgba(21, 71, 96, .13);
+  border-radius: 24px;
+  background: linear-gradient(112deg, #fffdf3 0%, #f7fffd 54%, #e0f3ff 100%);
+  box-shadow: 0 15px 38px rgba(20, 38, 65, .09);
+}
+#subtopics[data-catalogue="functions"] > .section-head::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 56%;
+  pointer-events: none;
+  opacity: .6;
+  background-image: linear-gradient(90deg, #19778913 1px, transparent 1px), linear-gradient(#19778913 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+#subtopics[data-catalogue="functions"] .ifunc-topic-intro { min-width: 0; }
+#subtopics .ifunc-topic-kicker,
+#subtopics .ifunc-topic-motif { display: none; }
+#subtopics[data-catalogue="functions"] .ifunc-topic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #08616a;
+  font-size: .88rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  line-height: 1.3;
+}
+#subtopics[data-catalogue="functions"] .ifunc-topic-kicker::before {
+  content: '';
+  width: 28px;
+  height: 4px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#2878f6,#00a8a8);
+}
+#subtopics[data-catalogue="functions"] #chapterTitle {
+  font-family: var(--catalogue-heading);
+  font-size: clamp(2rem, 1.25rem + 2.4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  color: var(--catalogue-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#subtopics[data-catalogue="functions"] #chapterIntro {
+  max-width: 49em;
+  margin-top: 15px;
+  color: var(--catalogue-muted);
+  font-family: var(--catalogue-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+#subtopics[data-catalogue="functions"] .ifunc-topic-motif {
+  display: block;
+  position: absolute;
+  right: 5%;
+  top: 7%;
+  width: min(25%, 280px);
+  height: auto;
+  z-index: -1;
+  opacity: .15;
+  pointer-events: none;
+}
+#subtopics[data-catalogue="functions"] #jumpTop {
+  min-height: 48px;
+  padding: 13px 20px;
+  gap: 12px;
+  border: 1px solid #bfd6db;
+  border-radius: 14px;
+  background: #fff;
+  color: #154257;
+  box-shadow: 0 4px 0 #d3e5e8;
+  font: 800 .98rem/1.3 var(--catalogue-button);
+  white-space: normal;
+}
+#subtopics[data-catalogue="functions"] #jumpTop::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Two spacious columns on desktop, one on narrow screens. */
+#subtopics[data-catalogue="functions"] #topicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(18px, 2.2vw, 32px);
+  align-items: stretch;
+  counter-reset: ifunc-topic;
+}
+#subtopics[data-catalogue="functions"] #topicGrid > .topic-card {
+  counter-increment: ifunc-topic;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(19, 66, 87, .13);
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 9px 26px rgba(26, 60, 83, .09);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  --topic-stripe: #1786bb;
+}
+#subtopics[data-catalogue="functions"] #topicGrid > .topic-card:nth-child(4n+2) { --topic-stripe: #0d8a86; }
+#subtopics[data-catalogue="functions"] #topicGrid > .topic-card:nth-child(4n+3) { --topic-stripe: #8066ba; }
+#subtopics[data-catalogue="functions"] #topicGrid > .topic-card:nth-child(4n+4) { --topic-stripe: #cc7b32; }
+#subtopics[data-catalogue="functions"] .topic-visual {
+  position: relative;
+  height: clamp(210px, 17vw, 300px);
+  flex-shrink: 0;
+  margin: 12px 12px 0;
+  border: 1px solid rgba(16,32,51,.08);
+  border-radius: 15px;
+  background: linear-gradient(125deg, #ffffff45, transparent), var(--card-bg, linear-gradient(135deg,#e2fff6,#fff5cb));
+  overflow: hidden;
+}
+#subtopics[data-catalogue="functions"] .topic-visual canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#subtopics[data-catalogue="functions"] .topic-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 1.9vw, 30px);
+  gap: 12px;
+}
+#subtopics[data-catalogue="functions"] .topic-body h3 {
+  display: block;
+  margin: 0;
+  padding-left: 13px;
+  border-left: 4px solid var(--topic-stripe);
+  color: var(--catalogue-ink);
+  font: 800 clamp(1.35rem, 1.1rem + .6vw, 2rem)/1.25 var(--catalogue-topic-heading);
+  overflow-wrap: anywhere;
+}
+#subtopics[data-catalogue="functions"] .topic-body p {
+  color: var(--catalogue-muted);
+  font: 600 1rem/1.6 var(--catalogue-body);
+  margin: 0 0 5px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#subtopics[data-catalogue="functions"] .topic-body .primary-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(110deg,#155bc8,#057782);
+  font: 800 1.02rem/1.35 var(--catalogue-button);
+  box-shadow: 0 5px 0 #164d77, 0 9px 18px #1762b326;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+#subtopics[data-catalogue="functions"] .topic-body .primary-btn::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+#subtopics[data-catalogue="functions"] .topic-body .primary-btn:active,
+#subtopics[data-catalogue="functions"] #jumpTop:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #164d77;
+}
+#subtopics[data-catalogue="functions"] button:focus-visible {
+  outline: 3px solid #086f86;
+  outline-offset: 4px;
+}
+@media (hover:hover) and (pointer:fine) {
+  #subtopics[data-catalogue="functions"] #topicGrid > .topic-card:hover {
+    transform: translateY(-4px);
+    border-color: #80bdc5;
+    box-shadow: 0 16px 36px rgba(26,60,83,.15);
+  }
+  #subtopics[data-catalogue="functions"] .topic-body .primary-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  #subtopics[data-catalogue="functions"] #jumpTop:hover { background: #eefbfa; }
+}
+@media (max-width: 760px) {
+  #subtopics[data-catalogue="functions"] > .section-head { grid-template-columns: minmax(0,1fr); align-items: start; padding: 22px; margin-bottom: 20px; gap: 18px; border-radius: 20px; }
+  #subtopics[data-catalogue="functions"] #jumpTop { justify-self: start; }
+  #subtopics[data-catalogue="functions"] .ifunc-topic-motif { width: 38%; right: 3%; top: 4%; opacity: .1; }
+  #subtopics[data-catalogue="functions"] #topicGrid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  #subtopics[data-catalogue="functions"] .topic-visual { height: clamp(180px, 43vw, 260px); margin: 10px 10px 0; }
+  #subtopics[data-catalogue="functions"] .topic-body { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #subtopics[data-catalogue="functions"] #topicGrid > .topic-card,
+  #subtopics[data-catalogue="functions"] .topic-body .primary-btn,
+  #subtopics[data-catalogue="functions"] #jumpTop { transition: none; }
+  #subtopics[data-catalogue="functions"] #topicGrid > .topic-card:hover { transform: none; }
+}
