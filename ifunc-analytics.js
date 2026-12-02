@@ -1,4 +1,4 @@
-/* I-FUNC Analytics v1.3 — website language tracking; v11 event compatibility. */
+/* I-FUNC Analytics v1.4 — website language tracking; v11 event compatibility. */
 (() => {
   'use strict';
   if (window.IFUNC_ANALYTICS) return;
@@ -53,7 +53,28 @@
       return send(event);
     } catch (_) { return Promise.resolve(false); }
   }
-  window.IFUNC_ANALYTICS = {track, version:'1.3', testing, getLanguage:lang};
+  // V2.3: independent quiz events, using the same marked-test session as existing analytics.
+  function quizStart(topic,total){
+    if(!valid(topic)||total!==5)return null;
+    const attempt='q23-'+uid();
+    void send({event_type:'quiz_start',attempt_id:attempt,session_id:session,topic,language:lang(),total});
+    return attempt;
+  }
+  function quizAnswer(attempt,topic,total,position,bank_no,correct){
+    if(!valid(attempt)||!valid(topic)||!Number.isInteger(bank_no)||bank_no<1)return;
+    void send({event_type:'quiz_answer',attempt_id:attempt,session_id:session,topic,language:lang(),total,position,bank_no,correct:!!correct});
+  }
+  function visitorDay(){
+    // Browser ID is pseudonymous and separated from quiz/session records in the database.
+    if(window.top!==window)return;
+    try{
+      const storageKey='ifunc_visitor_v23_'+(testing?'test':'normal');
+      let visitor=localStorage.getItem(storageKey);
+      if(!valid(visitor)){visitor='b23-'+uid();localStorage.setItem(storageKey,visitor);}
+      void send({event_type:'visitor_day',visitor_id:visitor,session_id:session});
+    }catch(_){/* No local storage: do not count this browser as a persistent visitor. */}
+  }
+  window.IFUNC_ANALYTICS = {track, version:'1.4', testing, getLanguage:lang,quizStart,quizAnswer};
   function appState() { try { return typeof state === 'object' ? state : null; } catch (_) { return null; } }
   function topicId(s) { const id = typeof s?.topic === 'string' ? s.topic : s?.topic?.id; return valid(id) ? id : null; }
   function visible(e) {
@@ -168,6 +189,6 @@
     window.addEventListener('pageshow',()=>{if(suspended){suspended=false;if(previous==='quiz')quiz=visit('quiz',topicId(appState()));}sync();});
     sync();
   }
-  function init(){if(testing&&window.top===window){const mark=document.createElement('div');mark.textContent='ANALYTICS TEST MODE';mark.setAttribute('role','status');mark.style.cssText='position:fixed;bottom:8px;left:8px;z-index:2147483647;background:#78350f;color:white;font:600 11px/1.4 system-ui;padding:5px 8px;border-radius:5px;pointer-events:none';document.body.append(mark);}const file=location.pathname.split('/').pop();if(file==='game.html')game();else if(file!=='ai-assistant.html')main();}
+  function init(){visitorDay();if(testing&&window.top===window){const mark=document.createElement('div');mark.textContent='ANALYTICS TEST MODE';mark.setAttribute('role','status');mark.style.cssText='position:fixed;bottom:8px;left:8px;z-index:2147483647;background:#78350f;color:white;font:600 11px/1.4 system-ui;padding:5px 8px;border-radius:5px;pointer-events:none';document.body.append(mark);}const file=location.pathname.split('/').pop();if(file==='game.html')game();else if(file!=='ai-assistant.html')main();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
