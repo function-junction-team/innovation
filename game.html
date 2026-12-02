@@ -1754,6 +1754,7 @@
     html[lang="ms-MY"] .quiz h2, html[lang="zh-Hans"] .quiz h2 {overflow-wrap:anywhere;}
     html[lang="ms-MY"] .choice, html[lang="zh-Hans"] .choice {overflow-wrap:anywhere;}
   </style>
+<script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
 <body>
   <div class="shell">
@@ -7330,6 +7331,7 @@
     }
 
     function formatQuizMath(text) {
+      if (window.IFUNC_MATH) return window.IFUNC_MATH.html(text);
       return formatMathFractions(escapeHTML(text)
         .replace(/(?<![A-Za-z])pi(?![A-Za-z])/g, "&pi;")
         .replace(/infinity/g, "&infin;"))
@@ -8772,4 +8774,3 @@
 <script src="./ifunc-analytics.js?v=1.3"></script>
 </body>
 </html>
-

@@ -63,7 +63,7 @@
     }
 
     body::after {
-      content: "f(x)   y=sin x   Df   Rf   y=x   ln x   e^{x}   x^{2}   tan x   π   Σ";
+      content: "f(x)   y=sin x   Df   Rf   y=x   ln x   eˣ   x²   tan x   π   Σ";
       position: fixed;
       top: 18%;
       left: -4%;
@@ -954,7 +954,7 @@
     }
 
     .ai-panel::before {
-      content: "y=e^{x}   f(x)   sin x   log_a x   x^{2}";
+      content: "y=eˣ   f(x)   sin x   logₐ x   x²";
       position: absolute;
       inset: 102px 0 auto;
       height: 64px;
@@ -2031,6 +2031,7 @@
   <link rel="stylesheet" href="./ms-effie-theme.css">
 
   <link rel="stylesheet" href="./ifunc-topics.css?v=1">
+<script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
 <body>
   <div class="math-bg" aria-hidden="true">
@@ -2455,6 +2456,7 @@
     }
 
     function canvasMathText(text) {
+      if (window.IFUNC_MATH) return window.IFUNC_MATH.canvas(text);
       return String(text)
         .replace(/sqrt\(([^)]+)\)/g, "\u221a$1")
         .replace(/e\^\{x\}/g, "e\u02e3")
@@ -3322,8 +3324,8 @@
               <option value="linear">Linear: y = ax + b</option>
               <option value="quadratic">Quadratic</option>
               <option value="cubic">Cubic: y = a(x − b)³ + c</option>
-              <option value="exp">Exponential: y = a·e^(bx + c) + d</option>
-              <option value="power">Power: y = a·x^b + c</option>
+              <option value="exp">Exponential: y = a·eᵇˣ⁺ᶜ + d</option>
+              <option value="power">Power: y = a·xᵇ + c</option>
               <option value="log">Logarithm: y = a·ln(x − b) + c</option>
               <option value="sqrt">Square root: y = a·√(bx − c) + d</option>
               <option value="rational">Rational: y = a/(bx − c) + d</option>
@@ -5181,7 +5183,7 @@
         }[type];
       }
       const displayEq = simplifyAdjusterSigns(eq);
-      const canvasEq = displayEq.replace(/sqrt\(/g, "√(").replace(/\^\{/g, "^").replace(/\}/g, "").replace(/\^2(?![0-9])/g, "²").replace(/\^3(?![0-9])/g, "³");
+      const canvasEq = canvasMathText(displayEq);
       lab.querySelector("#desmosEquation").innerHTML = formatMathHTML(displayEq);
       const isValid = isGraphAdjusterValid(type, a, b, c, d);
       updateDesmosModel(lab, type, desmosLatex(type, a, b, c, d), isValid);
@@ -5454,6 +5456,7 @@
     }
 
     function formatMathHTML(value) {
+      if (window.IFUNC_MATH) return window.IFUNC_MATH.html(value);
       let text = escapeHTML(value);
       text = text.replace(/!=/g, "≠").replace(/&gt;=/g, "≥").replace(/&lt;=/g, "≤");
       text = text.replace(/\b([0-9A-Za-z]+)pi\b/g, "$1π");
@@ -5472,6 +5475,7 @@
     }
 
     function formatMathHTML(value) {
+      if (window.IFUNC_MATH) return window.IFUNC_MATH.html(value);
       let text = escapeHTML(value);
       text = text.replace(/!=/g, "&ne;").replace(/&gt;=/g, "&ge;").replace(/&lt;=/g, "&le;");
       text = text.replace(/\binfinity\b/gi, "&infin;");

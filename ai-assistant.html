@@ -110,7 +110,7 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 <!-- Ms. Effie Mathematical Formatting V1.0 -->
 <link rel="stylesheet" href="./katex/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 <script defer src="./katex/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<script defer src="./ms-effie-rich-format.js?v=1.1"></script>
+<script defer src="./ms-effie-rich-format.js?v=1.2"></script>
 <style>
 .msg.bot .effie-math-block {display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:0.25em 0;}
 .msg.bot .effie-math-block .katex-display {margin:0.45em 0;}
@@ -148,6 +148,7 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 #aiPanel #attachMenu button { font-size: max(14px, .94rem); }
 #aiPanel #attachPreview .attach-chip { font-size: .85rem; }
 </style>
+<script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
 <body>
 <button class="ai-launcher" id="aiLauncher" aria-label="Open AI math tutor chatbox">
@@ -329,6 +330,38 @@ body.embedded .ai-panel{position:absolute;inset:0;width:100%;height:100%;border-
 // MS. EFFIE AI — AUTOMATIC VISUAL LEARNING
 // ============================================
 
+const EFFIE_FUNCTIONS = {
+  constant:    x => 1,
+  linear:      x => x,
+  absolute:    x => Math.abs(x),
+  quadratic:   x => x ** 2,
+  cubic:       x => x ** 3,
+  sqrt:        x => Math.sqrt(x),
+  cbrt:        x => Math.cbrt(x),
+  exponential: x => Math.exp(x),
+  logarithmic: x => Math.log(x),
+  reciprocal:  x => 1 / x,
+  sine:        x => Math.sin(x),
+  cosine:      x => Math.cos(x),
+  tangent:     x => Math.tan(x)
+};
+
+const EFFIE_LABELS = {
+  constant: "Constant Function",
+  linear: "Linear Function",
+  absolute: "Absolute Value Function",
+  quadratic: "Quadratic Function",
+  cubic: "Cubic Function",
+  sqrt: "Square Root Function",
+  cbrt: "Cube Root Function",
+  exponential: "Exponential Function",
+  logarithmic: "Logarithmic Function",
+  reciprocal: "Reciprocal Function",
+  sine: "Sine Function",
+  cosine: "Cosine Function",
+  tangent: "Tangent Function"
+};
+
 const EFFIE_FORMULAS = {
   constant: "1",
   linear: "x",
@@ -337,7 +370,7 @@ const EFFIE_FORMULAS = {
   cubic: "x³",
   sqrt: "√x",
   cbrt: "∛x",
-  exponential: "exp(x)",
+  exponential: "eˣ",
   logarithmic: "ln(x)",
   reciprocal: "1/x",
   sine: "sin(x)",

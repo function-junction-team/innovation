@@ -51,10 +51,11 @@
       const slots=[];
       const slot=(html,block=false)=>{const key=prefix+slots.length+'END';slots.push({html,block});return key;};
       // Protect code and complete maths first, so their pipes, stars and newlines cannot become Markdown.
-      const masked=text.replace(/```[^\n`]*\n([\s\S]*?)```|`([^`\n]+)`|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g,(whole,fenced,code,inline,block,dollars)=>{
+      const masked=text.replace(/```[^\n`]*\n([\s\S]*?)```|`([^`\n]+)`|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g,(whole,fenced,code,inline,block,dollars,single)=>{
         if(fenced!==undefined) return slot('<pre><code>'+esc(fenced.replace(/\n$/,''))+'</code></pre>',true);
         if(code!==undefined) return slot('<code>'+esc(code)+'</code>');
-        const tex=(inline??block??dollars).trim(), display=inline===undefined;
+        if(single!==undefined && !/[a-zA-Z=^_\\√π]/.test(single)) return slot(esc(whole));
+        const tex=(inline??block??dollars??single).trim(), display=inline===undefined && single===undefined;
         let html;
         if(ready() && tex && tex.length<=2000 && slots.length<120){
           try {html=global.katex.renderToString(tex,{displayMode:display,throwOnError:true,trust:false,maxExpand:100,maxSize:12,strict:'error',output:'htmlAndMathml'});} catch(_){}
@@ -64,7 +65,7 @@
       });
       const tokenRE=new RegExp(prefix+'(\\d+)END','g');
       const restore=s=>s.replace(tokenRE,(key,i)=>slots[Number(i)]?.html??key);
-      const inline=s=>esc(s).replace(/\\\|/g,'|').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(\S(?:[^*\n]*?\S)?)\*(?!\*)/g,'$1<em>$2</em>');
+      const inline=s=>(global.IFUNC_MATH?global.IFUNC_MATH.html(s):esc(s)).replace(/\\\|/g,'|').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(\S(?:[^*\n]*?\S)?)\*(?!\*)/g,'$1<em>$2</em>');
       const splitRow=line=>{
         let t=line.trim(), cells=[], current='', pipes=0;
         if(t.startsWith('|')) t=t.slice(1);
@@ -139,6 +140,6 @@
       return '<div class="effie-rich">'+restore(html)+'</div>';
     } catch (_) {return typeof originalRenderer==='function'?originalRenderer(text):esc(text);}
   }
-  global.EffieMath=Object.freeze({ready,format,version:'rich-v1.1'});
+  global.EffieMath=Object.freeze({ready,format,version:'rich-v1.2'});
   installStyles();
 })(globalThis);
