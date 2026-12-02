@@ -1,0 +1,131 @@
+/* Ms. Effie — Composer UI V1.0. Only the bottom input area. */
+#aiPanel:has(#sendBtn) .chat-controls {
+  --composer-size: 56px;
+  --composer-icon: 27px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 15px 18px max(15px, env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid #8fcfc9;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 88% 0%, #37c8b54d, transparent 50%),
+    repeating-linear-gradient(135deg, #ffffff06 0 1px, transparent 1px 14px),
+    linear-gradient(115deg, #133550 0%, #115b76 52%, #087e81 100%);
+  box-shadow: inset 0 1px 0 #ffffff25, 0 -5px 18px #12385212;
+}
+#aiPanel .chat-controls #chatInput {
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  height: var(--composer-size);
+  padding: 0 17px;
+  color: #123852;
+  background: linear-gradient(180deg, #fff, #f8fcfd);
+  border: 1px solid #d7e9ec;
+  border-radius: 17px;
+  box-shadow: inset 0 2px 4px #12385208, 0 4px 10px #092c4a1a;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+#aiPanel .chat-controls #chatInput::placeholder { color: #657e8d; opacity: 1; }
+#aiPanel .chat-controls #chatInput:focus {
+  border-color: #74e4de;
+  box-shadow: 0 0 0 3px #8eeae44a, 0 4px 10px #092c4a1a;
+}
+#aiPanel .chat-controls #attachBtn,
+#aiPanel .chat-controls #sendBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--composer-size);
+  height: var(--composer-size);
+  min-width: var(--composer-size);
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+#aiPanel .chat-controls #attachBtn {
+  color: #12536a;
+  font-size: 1.9rem;
+  background: linear-gradient(145deg, #ffffff 0%, #dcf5f2 100%);
+  border: 1px solid #f3ffff;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 #a5d1d0, 0 7px 14px #08293a30;
+}
+#aiPanel .chat-controls #sendBtn {
+  color: #ffffff;
+  background: linear-gradient(145deg, #2477ed 0%, #087f99 60%, #067e78 100%);
+  border: 1px solid #ffffff42;
+  box-shadow: inset 0 1px 0 #ffffff50, 0 3px 0 #064b60, 0 7px 14px #08293a38;
+}
+#aiPanel .chat-controls #sendBtn svg { width: var(--composer-icon); height: var(--composer-icon); }
+/* Crisp vector icons, with original icons as fallback if CSS masks are unavailable. */
+@supports ((mask-image: url("data:image/svg+xml,%3Csvg/%3E")) or (-webkit-mask-image: url("data:image/svg+xml,%3Csvg/%3E"))) {
+  #aiPanel .chat-controls #attachBtn { font-size: 0; }
+  #aiPanel .chat-controls #sendBtn svg { display: none; }
+  #aiPanel .chat-controls #attachBtn::before,
+  #aiPanel .chat-controls #sendBtn::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: var(--composer-icon); height: var(--composer-icon);
+    transform: translate(-50%, -50%);
+    background: currentColor;
+    -webkit-mask: var(--composer-icon-shape) center / contain no-repeat;
+    mask: var(--composer-icon-shape) center / contain no-repeat;
+    pointer-events: none;
+  }
+  #aiPanel .chat-controls #attachBtn {
+    --composer-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.5v15M4.5 12h15' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  #aiPanel .chat-controls #sendBtn {
+    --composer-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 2 9.5 14.5M22 2l-6.4 20-6.1-7.5L2 8.4 22 2Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+@media (hover: hover) {
+  #aiPanel .chat-controls #attachBtn:not(:disabled):hover,
+  #aiPanel .chat-controls #sendBtn:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+}
+#aiPanel .chat-controls #attachBtn:not(:disabled):active,
+#aiPanel .chat-controls #sendBtn:not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 2px 5px #08293a26; }
+#aiPanel .chat-controls #attachBtn:focus-visible,
+#aiPanel .chat-controls #sendBtn:focus-visible { outline: 3px solid #b5ffff; outline-offset: 3px; }
+#aiPanel .chat-controls #sendBtn:disabled { cursor: wait; filter: saturate(.45); transform: none; }
+#aiPanel .chat-controls #attachMenu {
+  bottom: calc(100% + 12px);
+  min-width: 170px;
+  max-width: calc(100vw - 38px);
+  padding: 5px;
+  border: 1px solid #d4e6e8;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 12px 28px #08293a33;
+}
+#aiPanel .chat-controls #attachMenu button { border-radius: 10px; }
+#aiPanel .chat-controls #attachMenu button:hover { background: #e5f7f5; }
+@media (max-width: 480px) {
+  #aiPanel:has(#sendBtn) .chat-controls { --composer-size: 48px; --composer-icon: 24px; gap: 8px; padding: 11px 10px max(12px, env(safe-area-inset-bottom)); }
+  #aiPanel .chat-controls #chatInput { padding: 0 10px; border-radius: 14px; }
+  #aiPanel .chat-controls #attachBtn,
+  #aiPanel .chat-controls #sendBtn { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aiPanel .chat-controls #attachBtn,
+  #aiPanel .chat-controls #sendBtn,
+  #aiPanel .chat-controls #chatInput { transition: none; }
+  #aiPanel .chat-controls #attachBtn:hover,
+  #aiPanel .chat-controls #sendBtn:hover { transform: none; }
+}
