@@ -1379,6 +1379,144 @@
       padding-right: 16px !important;
     }
 
+
+    .end-panel {
+      overflow: hidden !important;
+    }
+
+    .end-subtitle {
+      margin: -2px auto 12px;
+      max-width: 430px;
+      padding: 7px 14px 8px;
+      background: linear-gradient(180deg, rgba(23, 27, 53, 0.95), rgba(10, 13, 28, 0.95));
+      border: 3px solid #f3c662;
+      border-radius: 6px;
+      color: #fff5cb;
+      font-family: var(--font-pixel);
+      font-size: clamp(13px, 1.6vw, 17px);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      text-shadow: 2px 2px 0 #000;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.52), inset 0 2px 0 rgba(255,255,255,0.14);
+    }
+
+    .end-summary {
+      width: min(100%, 455px);
+      margin: 14px auto 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .end-stat-card {
+      position: relative;
+      min-height: 84px;
+      padding: 12px 12px 10px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0) 32%),
+        linear-gradient(180deg, #25305e 0%, #1a2142 52%, #101630 100%);
+      border: 4px solid #f3c662;
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 3px #4d3015,
+        0 5px 0 rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .end-stat-card::before,
+    .end-stat-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffe8a1;
+      box-shadow: 0 0 0 2px #b9862f;
+      top: 7px;
+    }
+
+    .end-stat-card::before { left: 7px; }
+    .end-stat-card::after { right: 7px; }
+
+    .end-stat-label {
+      color: #ffe7a2;
+      font-size: clamp(10px, 1.2vw, 12px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 8px;
+    }
+
+    .end-stat-value {
+      color: #fff9ea;
+      font-size: clamp(20px, 2.7vw, 29px);
+      font-weight: 800;
+      line-height: 1;
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    #endModal.win-result .celebrate-row::before,
+    #endModal.win-result .celebrate-row::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 98px;
+      height: 146px;
+      background:
+        repeating-linear-gradient(135deg, #ff5b7b 0 10px, #ffe06f 10px 20px, #57d3ff 20px 30px, #7eff9e 30px 40px);
+      opacity: 0.92;
+      z-index: 1;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.22);
+      clip-path: polygon(0 0, 100% 0, 68% 18%, 92% 40%, 52% 62%, 78% 100%, 28% 80%, 0 100%, 16% 54%, 0 26%);
+    }
+
+    #endModal.win-result .celebrate-row::before {
+      left: -14px;
+      transform: rotate(-10deg);
+    }
+
+    #endModal.win-result .celebrate-row::after {
+      right: -14px;
+      transform: scaleX(-1) rotate(-10deg);
+    }
+
+    #endModal.win-result .celebrate-row .victory-art {
+      position: relative;
+      z-index: 2;
+    }
+
+    #endModal.win-result .party-bit {
+      z-index: 3 !important;
+      border-radius: 1px !important;
+      opacity: 0.98 !important;
+    }
+
+    @media (max-width: 760px) {
+      .end-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .end-subtitle {
+        margin-bottom: 10px;
+        font-size: clamp(12px, 3vw, 15px);
+      }
+
+      .end-stat-card {
+        min-height: 76px;
+      }
+
+      .end-stat-value {
+        font-size: clamp(19px, 5vw, 25px);
+      }
+    }
+
     #killText {
       color: #fffbe8;
       white-space: nowrap;
@@ -2017,9 +2155,28 @@ html, body, .shell { touch-action: auto; }
     </div>
 
     <div id="endModal" class="modal">
-      <div class="panel">
+      <div class="panel end-panel">
         <div id="endTitle" class="end-title"></div>
+        <div id="endSubtitle" class="end-subtitle"></div>
         <div id="celebrate" class="celebrate-row"></div>
+        <div id="endSummary" class="end-summary" hidden>
+          <div class="end-stat-card">
+            <div class="end-stat-label" id="endKillsLabel">MONSTERS DEFEATED</div>
+            <div class="end-stat-value" id="endKillsValue">20 / 20</div>
+          </div>
+          <div class="end-stat-card">
+            <div class="end-stat-label" id="endCorrectLabel">CORRECT ANSWERS</div>
+            <div class="end-stat-value" id="endCorrectValue">5 / 5</div>
+          </div>
+          <div class="end-stat-card">
+            <div class="end-stat-label" id="endAccuracyLabel">ACCURACY</div>
+            <div class="end-stat-value" id="endAccuracyValue">100%</div>
+          </div>
+          <div class="end-stat-card">
+            <div class="end-stat-label" id="endTimeLabel">COMPLETION TIME</div>
+            <div class="end-stat-value" id="endTimeValue">00:00</div>
+          </div>
+        </div>
         <div id="endActions">
           <button id="playAgainBtn">PLAY AGAIN</button>
           <button id="returnBackBtn">RETURN BACK</button>
@@ -3079,6 +3236,34 @@ html, body, .shell { touch-action: auto; }
  "PLAY AGAIN": [
   "MAIN SEMULA",
   "再玩一次"
+ ],
+ "VICTORY!": [
+  "KEMENANGAN!",
+  "胜利！"
+ ],
+ "CHALLENGE COMPLETED": [
+  "CABARAN SELESAI",
+  "挑战完成"
+ ],
+ "Perfect run, adventurer!": [
+  "Larian sempurna, pengembara!",
+  "完美通关，冒险者！"
+ ],
+ "MONSTERS DEFEATED": [
+  "MONSTER DIKALAHKAN",
+  "击败怪物"
+ ],
+ "CORRECT ANSWERS": [
+  "JAWAPAN BETUL",
+  "答对题数"
+ ],
+ "ACCURACY": [
+  "KETEPATAN",
+  "正确率"
+ ],
+ "COMPLETION TIME": [
+  "MASA SELESAI",
+  "完成时间"
  ],
  "Treasure Found!": [
   "Harta Karun Ditemui!",
@@ -8081,7 +8266,17 @@ html, body, .shell { touch-action: auto; }
       choices: document.getElementById("choices"),
       endModal: document.getElementById("endModal"),
       endTitle: document.getElementById("endTitle"),
+      endSubtitle: document.getElementById("endSubtitle"),
       celebrate: document.getElementById("celebrate"),
+      endSummary: document.getElementById("endSummary"),
+      endKillsLabel: document.getElementById("endKillsLabel"),
+      endKillsValue: document.getElementById("endKillsValue"),
+      endCorrectLabel: document.getElementById("endCorrectLabel"),
+      endCorrectValue: document.getElementById("endCorrectValue"),
+      endAccuracyLabel: document.getElementById("endAccuracyLabel"),
+      endAccuracyValue: document.getElementById("endAccuracyValue"),
+      endTimeLabel: document.getElementById("endTimeLabel"),
+      endTimeValue: document.getElementById("endTimeValue"),
       endActions: document.getElementById("endActions"),
       playAgainBtn: document.getElementById("playAgainBtn"),
       returnBackBtn: document.getElementById("returnBackBtn"),
@@ -8490,6 +8685,8 @@ html, body, .shell { touch-action: auto; }
       targetKills: 20,
       quiz: [],
       quizIndex: 0,
+      quizCorrect: 0,
+      quizAnswered: 0,
       confetti: []
     };
     state.pointer = { active: false, x: 480, y: 270 };
@@ -8550,6 +8747,8 @@ html, body, .shell { touch-action: auto; }
       state.kills = 0;
       state.quiz = [];
       state.quizIndex = 0;
+      state.quizCorrect = 0;
+      state.quizAnswered = 0;
       state.quizReview = null;
       state.analyticsQuizAttempt = null;
       renderQuizReview();
@@ -9165,6 +9364,8 @@ html, body, .shell { touch-action: auto; }
       renderQuizReview();
       state.quiz = sampleQuestions();
       state.quizIndex = 0;
+      state.quizCorrect = 0;
+      state.quizAnswered = 0;
       state.analyticsQuizAttempt = window.IFUNC_ANALYTICS?.quizStart?.(state.topic, state.quiz.length) || null;
       ui.chestModal.classList.remove("show");
       ui.confirmModal.classList.remove("show");
@@ -9209,8 +9410,43 @@ html, body, .shell { touch-action: auto; }
       }
     }
 
+    function formatClock(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds || 0));
+      return String(Math.floor(safe / 60)).padStart(2, "0") + ":" + String(safe % 60).padStart(2, "0");
+    }
+
+    function updateEndSummary() {
+      const answered = Math.max(state.quizAnswered, state.quizCorrect);
+      const accuracy = answered ? Math.round((state.quizCorrect / answered) * 100) : 0;
+      ui.endKillsLabel.textContent = gameT("MONSTERS DEFEATED");
+      ui.endCorrectLabel.textContent = gameT("CORRECT ANSWERS");
+      ui.endAccuracyLabel.textContent = gameT("ACCURACY");
+      ui.endTimeLabel.textContent = gameT("COMPLETION TIME");
+      setPixelText(ui.endKillsValue, state.kills + " / " + state.targetKills);
+      setPixelText(ui.endCorrectValue, state.quizCorrect + " / 5");
+      setPixelText(ui.endAccuracyValue, accuracy + "%");
+      setPixelText(ui.endTimeValue, formatClock(state.time));
+    }
+
+    function createVictoryBits() {
+      const colors = ["#ff4f6d", "#ffe65b", "#4df2ff", "#65ff7c", "#b16dff", "#ff9a43"];
+      const bits = [];
+      for (let i = 0; i < 28; i++) {
+        const bit = document.createElement("span");
+        bit.className = "party-bit";
+        bit.style.setProperty("--x", rand(10, 430) + "px");
+        bit.style.setProperty("--y", rand(6, 190) + "px");
+        bit.style.setProperty("--c", colors[i % colors.length]);
+        bit.style.setProperty("--d", rand(1.6, 2.8).toFixed(2) + "s");
+        bits.push(bit);
+      }
+      return bits;
+    }
+
     function answer(correct, selected) {
       if (state.mode !== "quiz") return;
+      state.quizAnswered++;
+      if (correct) state.quizCorrect++;
       if (state.analyticsQuizAttempt) {
         const bankNo = topics[state.topic].questions.indexOf(state.quiz[state.quizIndex]) + 1;
         window.IFUNC_ANALYTICS?.quizAnswer?.(state.analyticsQuizAttempt, state.topic, state.quiz.length, state.quizIndex + 1, bankNo, correct);
@@ -9249,11 +9485,14 @@ html, body, .shell { touch-action: auto; }
       ui.endModal.classList.add("show");
       ui.endModal.classList.toggle("win-result", win);
       ui.endModal.classList.toggle("lose-result", !win);
-      ui.endTitle.textContent = gameT(win ? "YOU ARE WIN" : "YOU ARE LOSE");
+      ui.endTitle.textContent = gameT(win ? "VICTORY!" : "YOU ARE LOSE");
       ui.endTitle.className = "end-title " + (win ? "win" : "lose");
-      ui.endActions.classList.toggle("two-actions", !win);
-      ui.playAgainBtn.style.display = win ? "none" : "";
-      ui.playAgainBtn.textContent = gameT("AGAIN");
+      ui.endSubtitle.textContent = gameT(win ? "Perfect run, adventurer!" : "Do you want to play again?");
+      ui.endSummary.hidden = !win;
+      if (win) updateEndSummary();
+      ui.endActions.classList.toggle("two-actions", true);
+      ui.playAgainBtn.style.display = "";
+      ui.playAgainBtn.textContent = gameT(win ? "PLAY AGAIN" : "AGAIN");
       ui.returnBackBtn.style.display = "";
       ui.celebrate.innerHTML = "";
       if (win) {
@@ -9262,6 +9501,7 @@ html, body, .shell { touch-action: auto; }
         art.src = VICTORY_CELEBRATION_IMAGE;
         art.alt = gameT("Three fantasy characters celebrating");
         ui.celebrate.appendChild(art);
+        for (const bit of createVictoryBits()) ui.celebrate.appendChild(bit);
         makeConfetti();
       }
     }
@@ -9688,8 +9928,12 @@ html, body, .shell { touch-action: auto; }
         }
       }
       if(state.mode==='win'||state.mode==='lose'){
-        ui.endTitle.textContent=gameT(state.mode==='win'?'YOU ARE WIN':'YOU ARE LOSE');
-        ui.playAgainBtn.textContent=gameT('AGAIN');
+        const win = state.mode==='win';
+        ui.endTitle.textContent=gameT(win?'VICTORY!':'YOU ARE LOSE');
+        ui.endSubtitle.textContent=gameT(win?'Perfect run, adventurer!':'Do you want to play again?');
+        ui.endSummary.hidden = !win;
+        if (win) updateEndSummary();
+        ui.playAgainBtn.textContent=gameT(win?'PLAY AGAIN':'AGAIN');
         const art=ui.celebrate.querySelector('img');if(art)art.alt=gameT('Three fantasy characters celebrating');
       }
     }
