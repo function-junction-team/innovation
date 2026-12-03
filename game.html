@@ -1956,22 +1956,22 @@
 #quizModal .quiz-visual .v3-graph-formula {text-align:center;color:#fff5d9;font-size:clamp(15px,2.5vw,20px);padding:4px 4px 8px;line-height:1.25;}
 #quizModal .quiz-visual svg {height:auto;max-height:230px;}
 #quizModal .quiz-visual .v3-axis-label {font-family:monospace;font-size:10px;stroke-width:2px;}
-#quizReview {margin:0 0 18px;display:grid;gap:10px;color:#fff7e0;}
-#quizReview[hidden] {display:none!important;}
-#quizReview .review-kicker {letter-spacing:1px;color:#ffe28a;font-size:15px;font-weight:700;}
-#quizReview .review-card {padding:10px 12px;border:2px solid #9bafd4;background:#1b243b;line-height:1.45;overflow-wrap:anywhere;}
-#quizReview .review-card.wrong {border-color:#f09696;background:#442b40;}
-#quizReview .review-card.right {border-color:#7bd8ac;background:#21463e;}
-#quizReview .review-label {display:block;font-weight:700;font-size:14px;color:#ffdbaa;margin-bottom:5px;}
-#quizReview .review-card.right .review-label {color:#baf4cf;}
-#quizReview .quiz-math {font-size:clamp(16px,2vw,21px);line-height:1.48;}
-#quizReview .quiz-math, #quizReview .quiz-math .ifu-m-frac,#quizReview .quiz-math .ifu-m-root,#quizReview .quiz-math sup {font-family: "Pixelify Sans", "Microsoft YaHei", "Noto Sans CJK SC", monospace!important;}
-#quizReview .pixel-glyph {display:inline-block;position:relative;vertical-align:-.035em;height:.78em;width:var(--glyph-width,.56em);margin-inline:.025em;white-space:nowrap;}
-#quizReview .pixel-glyph > svg {display:block;width:100%;height:100%;fill:currentColor;shape-rendering:crispEdges;}
-#quizReview .pixel-glyph-source {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+:is(#quizReview,#endReviewContent) {margin:0 0 18px;display:grid;gap:10px;color:#fff7e0;}
+:is(#quizReview,#endReviewContent)[hidden] {display:none!important;}
+:is(#quizReview,#endReviewContent) .review-kicker {letter-spacing:1px;color:#ffe28a;font-size:15px;font-weight:700;}
+:is(#quizReview,#endReviewContent) .review-card {padding:10px 12px;border:2px solid #9bafd4;background:#1b243b;line-height:1.45;overflow-wrap:anywhere;}
+:is(#quizReview,#endReviewContent) .review-card.wrong {border-color:#f09696;background:#442b40;}
+:is(#quizReview,#endReviewContent) .review-card.right {border-color:#7bd8ac;background:#21463e;}
+:is(#quizReview,#endReviewContent) .review-label {display:block;font-weight:700;font-size:14px;color:#ffdbaa;margin-bottom:5px;}
+:is(#quizReview,#endReviewContent) .review-card.right .review-label {color:#baf4cf;}
+:is(#quizReview,#endReviewContent) .quiz-math {font-size:clamp(16px,2vw,21px);line-height:1.48;}
+:is(#quizReview,#endReviewContent) .quiz-math, :is(#quizReview,#endReviewContent) .quiz-math .ifu-m-frac,:is(#quizReview,#endReviewContent) .quiz-math .ifu-m-root,:is(#quizReview,#endReviewContent) .quiz-math sup {font-family: "Pixelify Sans", "Microsoft YaHei", "Noto Sans CJK SC", monospace!important;}
+:is(#quizReview,#endReviewContent) .pixel-glyph {display:inline-block;position:relative;vertical-align:-.035em;height:.78em;width:var(--glyph-width,.56em);margin-inline:.025em;white-space:nowrap;}
+:is(#quizReview,#endReviewContent) .pixel-glyph > svg {display:block;width:100%;height:100%;fill:currentColor;shape-rendering:crispEdges;}
+:is(#quizReview,#endReviewContent) .pixel-glyph-source {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 #confirmModal.has-review .panel {max-height:90vh!important;overflow:auto!important;scrollbar-width:thin!important;}
 #confirmModal.has-review .guide-actions button {min-width:min(100%,190px)!important;}
-@media(max-width:760px){#quizModal .quiz-visual svg{max-height:172px;}#quizReview .review-card{padding:8px;}}
+@media(max-width:760px){#quizModal .quiz-visual svg{max-height:172px;}:is(#quizReview,#endReviewContent) .review-card{padding:8px;}}
 
 /* V3.1 Graph & Responsive UI — final scoped overrides; battle art and mechanics retained. */
 html, body, .shell { touch-action: auto; }
@@ -2039,13 +2039,13 @@ html, body, .shell { touch-action: auto; }
 #quizModal .choices.graph-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1/-1;}
 #quizModal .graph-choice {display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px!important;min-width:0;min-height:0;text-align:left;touch-action:manipulation;}
 #quizModal .graph-choice-letter {align-self:flex-start;display:inline-grid;place-items:center;min-width:27px;min-height:23px;padding:0 6px;background:#eac76a;color:#1b1b1b;border:1px solid #fff0ad;text-shadow:none;font-weight:700;line-height:1.15;}
-#quizModal .graph-choice .quiz-visual.show, #quizReview .graph-review-visual.show {display:block;width:100%;max-width:100%;height:auto;min-height:0;padding:0;margin:0;border:1px solid #657e89;border-radius:4px;background:#050505;box-shadow:none;}
+#quizModal .graph-choice .quiz-visual.show, :is(#quizReview,#endReviewContent) .graph-review-visual.show {display:block;width:100%;max-width:100%;height:auto;min-height:0;padding:0;margin:0;border:1px solid #657e89;border-radius:4px;background:#050505;box-shadow:none;}
 #quizModal .graph-choice .quiz-visual.show {max-width:310px;align-self:center;}
-#quizModal .graph-choice .quiz-visual > svg,#quizReview .graph-review-visual > svg {display:block;width:100%;height:auto;max-height:none!important;image-rendering:auto;}
-#quizModal .graph-choice .v3-axis-label,#quizReview .graph-review-visual .v3-axis-label {font:500 17px Arial,sans-serif;fill:#edf3f6;stroke:#050505;stroke-width:3px;paint-order:stroke fill;}
-#quizModal .graph-choice .v3-axis-name,#quizReview .graph-review-visual .v3-axis-name {font:italic 700 19px Georgia,serif;fill:#fff;stroke:#050505;stroke-width:3px;paint-order:stroke fill;}
+#quizModal .graph-choice .quiz-visual > svg,:is(#quizReview,#endReviewContent) .graph-review-visual > svg {display:block;width:100%;height:auto;max-height:none!important;image-rendering:auto;}
+#quizModal .graph-choice .v3-axis-label,:is(#quizReview,#endReviewContent) .graph-review-visual .v3-axis-label {font:500 17px Arial,sans-serif;fill:#edf3f6;stroke:#050505;stroke-width:3px;paint-order:stroke fill;}
+#quizModal .graph-choice .v3-axis-name,:is(#quizReview,#endReviewContent) .graph-review-visual .v3-axis-name {font:italic 700 19px Georgia,serif;fill:#fff;stroke:#050505;stroke-width:3px;paint-order:stroke fill;}
 #quizModal .graph-choice:hover,#quizModal .graph-choice:active {transform:none;}
-#quizReview .graph-review-visual.show {max-width:330px;margin:8px auto 0;}
+:is(#quizReview,#endReviewContent) .graph-review-visual.show {max-width:330px;margin:8px auto 0;}
 @container (max-width: 490px) {
   #quizModal .choices.graph-choices {grid-template-columns:minmax(0,1fr);gap:9px;}
   #quizModal .graph-choice {padding:6px!important;}
@@ -2056,7 +2056,67 @@ html, body, .shell { touch-action: auto; }
   #quizModal .graph-choice .quiz-visual {max-width:310px;align-self:center;}
 }
 
-  </style>
+/* V3.1.3 — centered treasure frames and optional quiz-only replay */
+#chestModal .panel {width:min(100%,560px)!important;display:grid;justify-items:center;align-content:center;gap:clamp(8px,2cqh,18px);padding:clamp(16px,4cqh,32px)!important;text-align:center!important;}
+#chestModal .panel h1 {margin:0!important;font-size:clamp(24px,4.5cqw,43px)!important;line-height:1.15;}
+#chestModal .chest-stage {width:min(100%,240px)!important;height:auto!important;aspect-ratio:220/174;margin:0 auto!important;filter:none!important;display:block;position:relative!important;}
+#chestModal .chest-stage::before,#chestModal .chest-stage::after {content:none!important;display:none!important;}
+#chestFrames {display:block;width:100%;height:100%;background:transparent;image-rendering:pixelated;pointer-events:none;}
+#chestModal #openChestBtn {margin:0!important;justify-self:center;min-width:min(100%,190px)!important;min-height:48px!important;font-size:clamp(21px,3.5cqw,32px)!important;}
+#chestModal #openChestBtn:disabled {opacity:.72;cursor:default;transform:none;}
+#endModal .panel {width:min(100%,570px)!important;padding:clamp(12px,2.6cqw,25px)!important;}
+#endModal .end-title {margin:0 0 7px!important;font-size:clamp(30px,5.2cqw,50px)!important;line-height:1.08;}
+#endModal .end-summary {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px auto 12px;}
+#endModal .end-summary[hidden] {display:none!important;}
+#endModal .end-stat-card {min-height:62px;padding:8px 6px;}
+#endModal .end-stat-card::before,#endModal .end-stat-card::after {width:5px;height:5px;top:4px;}
+#endModal .end-stat-label {font-size:clamp(10px,1.5cqw,12px);letter-spacing:0;overflow-wrap:anywhere;margin-bottom:5px;}
+#endModal .end-stat-value {font-size:clamp(18px,3.2cqw,27px);overflow-wrap:anywhere;}
+#endModal .celebrate-row {min-height:0!important;max-height:none!important;margin:8px auto 12px!important;}
+#endModal .victory-art {width:100%!important;height:auto!important;max-height:34cqh;object-fit:contain!important;}
+#endModal #endActions.two-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;width:min(100%,455px)!important;}
+#endModal #endActions > button {width:100%;min-width:0!important;min-height:44px!important;margin:0!important;padding:9px 6px!important;font-size:clamp(15px,2.5cqw,22px)!important;line-height:1.15!important;}
+#endModal #returnBackBtn {grid-column:1/-1;background:linear-gradient(#42496d,#252b48)!important;}
+#endModal #endSkipQuizBtn,#guideSkipQuizBtn {background:linear-gradient(#287950,#174d3a)!important;border-color:#c7e5a3!important;}
+#guideModal .guide-actions {display:flex;flex-wrap:wrap;gap:10px;}
+#guideModal .guide-actions button {min-width:0!important;max-width:100%!important;flex:1 1 170px;font-size:clamp(16px,2.5cqw,23px)!important;}
+#endModal .party-bit {pointer-events:none;}
+@container (max-height:480px) {#chestModal .chest-stage {width:min(100%,160px)!important;} #endModal .victory-art {max-height:28cqh;} #endModal .end-stat-card {min-height:52px;} }
+@media (prefers-reduced-motion:reduce) {#endModal .party-bit {animation:none!important;} #chestModal .panel {animation:none!important;}}
+  
+/* V3.1.4 — five-question completion, pixel star ranks and review. */
+#endModal .end-stars {display:flex;justify-content:center;align-items:center;gap:clamp(7px,1.8cqw,15px);margin:8px auto 12px;}
+#endModal .end-stars svg {width:clamp(34px,7cqw,59px);height:auto;display:block;filter:drop-shadow(0 3px 0 #261b33);}
+#endModal .end-stars .earned {animation:rankStarIn .36s steps(5,end) both;animation-delay:calc(var(--i)*90ms);}
+@keyframes rankStarIn {from{transform:scale(.65) translateY(6px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+#endModal[data-rank="3"] .end-title {color:#ffe080!important;}
+#endModal[data-rank="2"] .end-title {color:#ffe6a1!important;}
+#endModal[data-rank="1"] .end-title {color:#bdf5cb!important;}
+#endModal[data-rank="0"] .end-title {color:#ffcf9a!important;}
+#endModal .end-title {overflow-wrap:anywhere;font-family:var(--font-pixel)!important;font-size:clamp(25px,4cqw,39px)!important;letter-spacing:1px!important;-webkit-text-stroke:1px #24162a;line-height:1.12!important;}
+#endModal .end-stars svg {width:clamp(31px,6cqw,46px);}
+#endModal .end-stars {margin:4px auto 8px;}
+#endModal .end-subtitle {margin:4px auto 8px;padding:5px 9px;}
+#endModal .victory-art {max-height:min(28cqh,200px)!important;}
+#endModal .end-stat-card {min-height:56px;padding:7px 5px;}
+#endModal .end-stat-value {font-size:clamp(16px,2.4cqw,23px);}
+#endModal .end-stat-label {margin-bottom:3px;}
+#endModal .end-summary {margin:8px auto 10px;}
+#endModal .end-review {margin:8px auto 10px;}
+@container(min-width:541px) and (max-height:480px) {#endModal .victory-art {max-height:105px!important;}}
+
+#endModal #celebrate[hidden],#endModal #endReview[hidden] {display:none!important;}
+#endModal .end-review {width:min(100%,455px);margin:10px auto 14px;text-align:left;border:3px solid #d8b364;background:#252c49;box-shadow:0 3px 0 #201727;}
+#endModal .end-review summary {padding:11px 12px;color:#fff0bd;font-size:clamp(14px,2.4cqw,19px);cursor:pointer;touch-action:manipulation;font-weight:700;overflow-wrap:anywhere;}
+#endReviewContent {padding:0 10px 10px;gap:12px;text-align:left;}
+#endReviewContent .review-group {display:grid;gap:7px;border-top:2px solid #797d9b;padding-top:10px;}
+#endReviewContent .review-group:first-child {border-top:0;}
+#endModal .end-panel {min-width:0;}
+#endModal .end-review,#endModal .end-review * {touch-action:pan-y;}
+@container (max-height:480px) {#endModal .end-stars {margin:4px auto 6px;} #endModal .end-stars svg {width:36px;}}
+@media(prefers-reduced-motion:reduce){#endModal .end-stars .earned {animation:none;}}
+
+</style>
 <script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
 <body>
@@ -2083,7 +2143,7 @@ html, body, .shell { touch-action: auto; }
       <button id="restartBtn">START</button>
     </div>
 
-    <div class="help">Goal: defeat 20 monsters, open the treasure chest, then answer 5 quiz questions correctly. Computer: WASD / Arrow keys and click / Enter / Space. Phone or tablet: joystick and tap.</div>
+    <div class="help">Goal: defeat 20 monsters, open the treasure chest, and answer 5 questions. Get 3 or more correct to win. Computer: WASD / Arrow keys and click / Enter / Space. Phone or tablet: joystick and tap.</div>
 
     <div id="confirmModal" class="modal">
       <div class="panel guide">
@@ -2121,17 +2181,18 @@ html, body, .shell { touch-action: auto; }
           </div>
           <div class="guide-card">
             <h2>Winning Condition</h2>
-            <p>Defeat 20 monsters, open the chest, and answer all 5 quiz questions correctly.</p>
+            <p>Defeat 20 monsters, open the chest, then answer all 5 questions. Get at least 3 correct to win.</p>
           </div>
           <div class="guide-card">
             <h2>Learning Goal</h2>
             <p>Practise function topics whilst testing your understanding through a battle-and-quiz challenge.</p>
           </div>
         </div>
-        <p class="guide-rule">Be careful: one wrong quiz answer ends the round.</p>
+        <p class="guide-rule">Earn 3 stars for 5/5, 2 for 4/5, or 1 for 3/5. Review mistakes after the quiz.</p>
         <p id="guideLoadingText" class="guide-loading">Please wait while the game loads. It will be ready shortly.</p>
         <div class="guide-actions">
           <button id="startGuideBtn" type="button" disabled aria-busy="true">LOADING...</button>
+          <button id="guideSkipQuizBtn" type="button">SKIP TO QUIZ</button>
         </div>
       </div>
     </div>
@@ -2139,7 +2200,7 @@ html, body, .shell { touch-action: auto; }
     <div id="chestModal" class="modal">
       <div class="panel">
         <h1>Treasure Found!</h1>
-        <div class="chest"><div class="lid"></div><div class="box"></div><div class="lock"></div></div>
+        <div class="chest chest-stage"><canvas id="chestFrames" width="220" height="174" aria-hidden="true"></canvas></div>
         <button id="openChestBtn">OPEN</button>
       </div>
     </div>
@@ -2157,6 +2218,7 @@ html, body, .shell { touch-action: auto; }
     <div id="endModal" class="modal">
       <div class="panel end-panel">
         <div id="endTitle" class="end-title"></div>
+        <div id="endStars" class="end-stars" role="img"></div>
         <div id="endSubtitle" class="end-subtitle"></div>
         <div id="celebrate" class="celebrate-row"></div>
         <div id="endSummary" class="end-summary" hidden>
@@ -2177,8 +2239,13 @@ html, body, .shell { touch-action: auto; }
             <div class="end-stat-value" id="endTimeValue">00:00</div>
           </div>
         </div>
+        <details id="endReview" class="end-review" hidden>
+          <summary id="endReviewToggle">REVIEW MISTAKES</summary>
+          <section id="endReviewContent"></section>
+        </details>
         <div id="endActions">
-          <button id="playAgainBtn">PLAY AGAIN</button>
+          <button id="playAgainBtn" type="button">PLAY AGAIN</button>
+          <button id="endSkipQuizBtn" type="button">SKIP TO QUIZ</button>
           <button id="returnBackBtn">RETURN BACK</button>
         </div>
       </div>
@@ -2190,6 +2257,18 @@ html, body, .shell { touch-action: auto; }
 (() => {
   'use strict';
   const dict = {
+"PERFECT VICTORY!": ["KEMENANGAN SEMPURNA!", "完美胜利！"],
+"GREAT VICTORY!": ["KEMENANGAN HEBAT!", "精彩胜利！"],
+"TRY AGAIN!": ["CUBA LAGI!", "再接再厉！"],
+"All five answers correct!": ["Kesemua lima jawapan betul!", "五题全部答对！"],
+"Great work! Review your mistakes.": ["Syabas! Semak kesilapan anda.", "表现很棒！复习一下错题吧。"],
+"You passed! Keep practising.": ["Anda lulus! Teruskan latihan.", "挑战成功！继续练习。"],
+"Keep practising and try again.": ["Teruskan latihan dan cuba lagi.", "继续练习，再挑战一次吧。"],
+"Stars earned": ["Bintang diperoleh", "获得星级"],
+"REVIEW MISTAKES": ["SEMAK KESILAPAN", "复习错题"],
+"No mistakes this round.": ["Tiada kesilapan dalam pusingan ini.", "本轮没有错题。"],
+"Quiz results": ["Keputusan kuiz", "测验结果"],
+
 "Which graph represents y = 2?": ["Graf manakah yang mewakili y = 2?", "哪个图像表示 y = 2？"],
 "Which graph represents y = -2x + 2?": ["Graf manakah yang mewakili y = -2x + 2?", "哪个图像表示 y = -2x + 2？"],
 "Which graph represents y = -(x - 2)^2 + 2?": ["Graf manakah yang mewakili y = -(x - 2)^2 + 2?", "哪个图像表示 y = -(x - 2)^2 + 2？"],
@@ -3129,6 +3208,8 @@ html, body, .shell { touch-action: auto; }
   "MAIN",
   "开始游戏"
  ],
+ "BATTLE SKIPPED": ["PERTEMPURAN DILANGKAU", "已跳过战斗"],
+ "Quiz completed!": ["Kuiz selesai!", "测验完成！"],
  "SKIP TO QUIZ": [
   "LANGKAU KE KUIZ",
   "跳至测验"
@@ -3181,10 +3262,7 @@ html, body, .shell { touch-action: auto; }
   "Syarat Kemenangan",
   "获胜条件"
  ],
- "Defeat 20 monsters, open the chest, and answer all 5 quiz questions correctly.": [
-  "Kalahkan 20 raksasa, buka peti harta karun dan jawab kesemua 5 soalan kuiz dengan betul.",
-  "击败 20 只怪物、打开宝箱并正确回答全部 5 道测验题。"
- ],
+ "Defeat 20 monsters, open the chest, then answer all 5 questions. Get at least 3 correct to win.": ["Kalahkan 20 raksasa, buka peti harta karun, kemudian jawab kesemua 5 soalan. Jawab sekurang-kurangnya 3 dengan betul untuk menang.", "击败20只怪物，打开宝箱，再完成全部5道题。至少答对3题即可获胜。"],
  "Learning Goal": [
   "Matlamat Pembelajaran",
   "学习目标"
@@ -3193,10 +3271,7 @@ html, body, .shell { touch-action: auto; }
   "Latih topik fungsi sambil menguji pemahaman melalui cabaran pertempuran dan kuiz.",
   "通过战斗与测验挑战练习函数知识并检验理解程度。"
  ],
- "Be careful: one wrong quiz answer ends the round.": [
-  "Berhati-hati: satu jawapan kuiz yang salah menamatkan pusingan.",
-  "请注意：答错一道测验题即结束本轮游戏。"
- ],
+ "Earn 3 stars for 5/5, 2 for 4/5, or 1 for 3/5. Review mistakes after the quiz.": ["Raih 3 bintang untuk 5/5, 2 untuk 4/5 atau 1 untuk 3/5. Semak kesilapan selepas kuiz.", "5/5 获得3颗星，4/5 获得2颗星，3/5 获得1颗星。测验结束后复习错题。"],
  "Please wait while the game loads. It will be ready shortly.": [
   "Sila tunggu sementara permainan dimuatkan.",
   "游戏正在加载，请稍候。"
@@ -3293,10 +3368,7 @@ html, body, .shell { touch-action: auto; }
   "Tiga watak fantasi meraikan kemenangan",
   "三个奇幻角色庆祝胜利"
  ],
- "Goal: defeat 20 monsters, open the treasure chest, then answer 5 quiz questions correctly. Computer: WASD / Arrow keys and click / Enter / Space. Phone or tablet: joystick and tap.": [
-  "Matlamat: kalahkan 20 raksasa, buka peti harta karun, kemudian jawab 5 soalan kuiz dengan betul. Komputer: WASD / kekunci anak panah dan klik / Enter / kekunci ruang. Telefon atau tablet: kayu bedik dan ketik.",
-  "目标：击败 20 只怪物，打开宝箱，然后正确回答 5 道测验题。电脑：WASD / 方向键移动，鼠标点击 / Enter / 空格键攻击。手机或平板：摇杆移动，轻触屏幕攻击。"
- ],
+ "Goal: defeat 20 monsters, open the treasure chest, and answer 5 questions. Get 3 or more correct to win. Computer: WASD / Arrow keys and click / Enter / Space. Phone or tablet: joystick and tap.": ["Matlamat: kalahkan 20 raksasa, buka peti harta karun dan jawab 5 soalan. Jawab sekurang-kurangnya 3 dengan betul untuk menang. Komputer: WASD / kekunci anak panah dan klik / Enter / kekunci ruang. Telefon atau tablet: kayu bedik dan ketik.", "目标：击败20只怪物，打开宝箱并完成5道题。至少答对3题获胜。电脑：WASD / 方向键移动，鼠标点击 / Enter / 空格键攻击。手机或平板：摇杆移动，轻触屏幕攻击。"],
  "Left 5 and up 2": [
   "ke kiri 5 unit dan ke atas 2 unit",
   "向左 5 个单位、向上 2 个单位"
@@ -8687,6 +8759,8 @@ html, body, .shell { touch-action: auto; }
       quizIndex: 0,
       quizCorrect: 0,
       quizAnswered: 0,
+      quizMistakes: [],
+      quizOnly: false,
       confetti: []
     };
     state.pointer = { active: false, x: 480, y: 270 };
@@ -8709,9 +8783,12 @@ html, body, .shell { touch-action: auto; }
 
     let chestTimer = null;
     let quizTimer = null;
+    let chestFrameRAF = 0;
     function clearTransitionTimers() {
       clearTimeout(chestTimer);
       clearTimeout(quizTimer);
+      cancelAnimationFrame(chestFrameRAF);
+      chestFrameRAF = 0;
       chestTimer = quizTimer = null;
     }
 
@@ -8743,12 +8820,15 @@ html, body, .shell { touch-action: auto; }
       state.chest = null;
       const chestArt = ui.chestModal.querySelector(".chest");
       if (chestArt) chestArt.classList.remove("open");
-      if (ui.openChestBtn) ui.openChestBtn.dataset.opened = "";
+      if (ui.openChestBtn) {ui.openChestBtn.dataset.opened = ""; ui.openChestBtn.disabled = false;}
+      renderChestFrame(0);
       state.kills = 0;
       state.quiz = [];
       state.quizIndex = 0;
       state.quizCorrect = 0;
       state.quizAnswered = 0;
+      state.quizMistakes = [];
+      state.quizOnly = false;
       state.quizReview = null;
       state.analyticsQuizAttempt = null;
       renderQuizReview();
@@ -8834,6 +8914,7 @@ html, body, .shell { touch-action: auto; }
     function update(dt) {
       if (state.mode !== "playing") {
         if (state.mode === "win") updateConfetti(dt);
+        if (state.mode === "quiz") { state.time += dt; updateHud(); }
         return;
       }
       state.time += dt;
@@ -8954,7 +9035,7 @@ html, body, .shell { touch-action: auto; }
         state.mode = "chest";
         chestTimer = setTimeout(() => {
           chestTimer = null;
-          if (state.mode === "chest") ui.chestModal.classList.add("show");
+          if (state.mode === "chest") { renderChestFrame(0); ui.chestModal.classList.add("show"); }
         }, 600);
       }
     }
@@ -9227,6 +9308,80 @@ html, body, .shell { touch-action: auto; }
       }
     }
 
+    const chestTrimCache = new WeakMap();
+    function chestBounds(img) {
+      if (!img.complete || !img.naturalWidth) return null;
+      if (chestTrimCache.has(img)) return chestTrimCache.get(img);
+      let result = [0,0,img.naturalWidth,img.naturalHeight];
+      try {
+        const temp = document.createElement("canvas");
+        temp.width=img.naturalWidth; temp.height=img.naturalHeight;
+        const c=temp.getContext("2d",{willReadFrequently:true}); c.drawImage(img,0,0);
+        const a=c.getImageData(0,0,temp.width,temp.height).data;
+        let l=temp.width,r=-1,t=temp.height,b=-1;
+        for(let y=0;y<temp.height;y++)for(let x=0;x<temp.width;x++)if(a[(y*temp.width+x)*4+3]>80){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+        if(r>=l&&b>=t) result=[l,t,r-l+1,b-t+1];
+      }catch(_){} // same-origin assets normally allow alpha trimming
+      chestTrimCache.set(img,result);return result;
+    }
+    function renderChestFrame(frame) {
+      const cv=document.getElementById("chestFrames"), c=cv.getContext("2d");
+      c.clearRect(0,0,220,174);c.imageSmoothingEnabled=false;
+      const f=Math.max(0,Math.min(11,frame)), base=139;
+      const hop=[0,2,5,8,5,1,0,0,0,0,0,0][f];
+      const openProgress=[0,0,0,0,.18,.38,.62,.82,1,1,1,1][f];
+      const closed=chestBounds(chestClosedImg),opened=chestBounds(chestOpenImg);
+      c.fillStyle="rgba(18,18,36,.35)";c.fillRect(54,base+3,112,5);c.fillRect(62,base+8,96,3);
+      function art(img,rect) {
+        const scale=Math.min(136/rect[2],112/rect[3]);
+        const w=Math.round(rect[2]*scale),h=Math.round(rect[3]*scale);
+        c.drawImage(img,...rect,Math.round((220-w)/2),base-h-hop,w,h);
+      }
+      if(closed&&opened){
+        if(openProgress===0) art(chestClosedImg,closed);
+        else if(openProgress===1) art(chestOpenImg,opened);
+        else {
+          // Discrete reveal of the existing open sprite, preserving its pixel artwork.
+          const cutoff=Math.round(27+openProgress*112);
+          c.save();c.beginPath();c.rect(0,cutoff,220,174-cutoff);c.clip();art(chestClosedImg,closed);c.restore();
+          c.save();c.beginPath();c.rect(0,0,220,cutoff);c.clip();art(chestOpenImg,opened);c.restore();
+        }
+      } else if(fxImg.complete&&fxImg.naturalWidth){
+        const rect=ATLAS.fx.chestOpen[Math.min(3,Math.floor(openProgress*4))];art(fxImg,rect);
+      } else if(closed||opened){art(closed?chestClosedImg:chestOpenImg,closed||opened);}
+      else { // fallback for a missing asset folder
+        c.fillStyle="#4c2617";c.fillRect(45,72-hop,130,67);c.fillStyle="#b92e2c";c.fillRect(51,78-hop,118,55);
+        c.fillStyle="#f1c45c";c.fillRect(51,101-hop,118,7);c.fillRect(63,78-hop,8,55);c.fillRect(149,78-hop,8,55);c.fillRect(100,94-hop,20,23);
+        c.fillStyle="#41250f";c.fillRect(107,101-hop,6,9);
+        if(openProgress>0){c.fillStyle="#341d21";c.fillRect(53,70-hop,114,27);c.fillStyle="#ffc95c";c.fillRect(53,70-hop,114,5);}
+      }
+      if(f>=4){
+        const age=f-4;
+        const colors=["#fff5b0","#ffda67","#ffab3f"];
+        for(let i=0;i<8;i++){
+          const a=(i/8)*Math.PI*2, d=12+age*6;
+          const x=Math.round(110+Math.cos(a)*d),y=Math.round(80+Math.sin(a)*d*.65-age*2);
+          c.fillStyle=colors[i%3];c.fillRect(x-1,y-4,3,9);c.fillRect(x-4,y-1,9,3);
+        }
+      }
+    }
+    function openTreasure(){
+      if(state.mode!=="chest"||!ui.chestModal.classList.contains("show")||ui.openChestBtn.dataset.opened)return;
+      ui.openChestBtn.dataset.opened="1";ui.openChestBtn.disabled=true;
+      unlockAudio();sfxOpenChest();
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduced){renderChestFrame(11);quizTimer=setTimeout(()=>{quizTimer=null;if(state.mode==="chest")startQuiz();},220);return;}
+      const started=performance.now();let previous=-1;
+      function tick(now){
+        if(state.mode!=="chest")return;
+        const frame=Math.min(11,Math.floor((now-started)/90));
+        if(frame!==previous){renderChestFrame(frame);previous=frame;}
+        if(now-started<1250)chestFrameRAF=requestAnimationFrame(tick);
+        else{chestFrameRAF=0;startQuiz();}
+      }
+      chestFrameRAF=requestAnimationFrame(tick);
+    }
+
     function drawChest(x, y, opened) {
       px(x - 34, y + 28, 70, 7, "#060606");
       const img = opened ? chestOpenImg : chestClosedImg;
@@ -9328,14 +9483,22 @@ html, body, .shell { touch-action: auto; }
       root.replaceChildren(); root.hidden = !r;
       ui.confirmModal.classList.toggle('has-review', !!r);
       if (!r) return;
+      appendQuestionReview(root,r);
+      ui.confirmBackBtn.textContent = gameT('Review Topic');
+    }
+
+    function appendQuestionReview(root,r) {
       const heading = document.createElement('div');
-      heading.className = 'review-kicker'; heading.textContent = gameT('QUESTION REVIEW'); root.append(heading);
+      heading.className = 'review-kicker'; heading.textContent = gameT('Question') + ' ' + (r.number || '') ; root.append(heading);
       const add = (label, content, kind='') => {
         const card = document.createElement('div'); card.className = 'review-card '+kind;
         if(label){const name=document.createElement('span');name.className='review-label';name.textContent=gameT(label);card.append(name);}
         const body=document.createElement('div');setQuizMathText(body,gameT(content));card.append(body);root.append(card);
       };
       add('', r.q[0]);
+      if(r.q[3]) {
+        const graph=document.createElement('div');graph.className='quiz-visual graph-review-visual';root.lastElementChild.append(graph);renderQuizVisual(r.q[3],graph,true);
+      }
       if (r.q[4]) {
         const addGraph = (label,index,kind) => {
           add(label,r.q[1][index],kind);
@@ -9348,14 +9511,22 @@ html, body, .shell { touch-action: auto; }
       if (r.q[3]?.label && r.q[0] !== 'Which function matches the graph shown?') add('Graph equation',r.q[3].label);
       const key=quizV3QuestionRules[quizV3Key(r.topic)][r.bankNo-1];
       add('Why?',quizV3Rules[key]);
-      ui.confirmBackBtn.textContent = gameT('Review Topic');
     }
 
-    function startQuiz() {
-      const canSkip = ui.confirmModal.classList.contains("show") &&
-        (state.mode === "guide" || state.mode === "lose");
-      if (state.mode !== "chest" && !canSkip) return;
+    function startQuiz(skipBattle = false) {
+      const canSkip = (state.mode === "guide" && (ui.confirmModal.classList.contains("show") || ui.guideModal.classList.contains("show"))) ||
+        (state.mode === "lose" && ui.confirmModal.classList.contains("show")) ||
+        ((state.mode === "win" || state.mode === "lose") && ui.endModal.classList.contains("show"));
+      if (skipBattle ? !canSkip : state.mode !== "chest") return;
+      if (skipBattle) {
+        const topic = state.topic;
+        resetGame();
+        state.topic = topic;
+        state.quizOnly = true;
+      }
       clearTransitionTimers();
+      hideAllModals();
+      clearGameInput();
       unlockAudio();
       sfxCollect();
       state.mode = "quiz";
@@ -9366,6 +9537,7 @@ html, body, .shell { touch-action: auto; }
       state.quizIndex = 0;
       state.quizCorrect = 0;
       state.quizAnswered = 0;
+      state.quizMistakes = [];
       state.analyticsQuizAttempt = window.IFUNC_ANALYTICS?.quizStart?.(state.topic, state.quiz.length) || null;
       ui.chestModal.classList.remove("show");
       ui.confirmModal.classList.remove("show");
@@ -9422,7 +9594,8 @@ html, body, .shell { touch-action: auto; }
       ui.endCorrectLabel.textContent = gameT("CORRECT ANSWERS");
       ui.endAccuracyLabel.textContent = gameT("ACCURACY");
       ui.endTimeLabel.textContent = gameT("COMPLETION TIME");
-      setPixelText(ui.endKillsValue, state.kills + " / " + state.targetKills);
+      if (state.quizOnly) setPixelText(ui.endKillsValue, gameT("BATTLE SKIPPED"));
+      else setPixelText(ui.endKillsValue, state.kills + " / " + state.targetKills);
       setPixelText(ui.endCorrectValue, state.quizCorrect + " / 5");
       setPixelText(ui.endAccuracyValue, accuracy + "%");
       setPixelText(ui.endTimeValue, formatClock(state.time));
@@ -9434,8 +9607,8 @@ html, body, .shell { touch-action: auto; }
       for (let i = 0; i < 28; i++) {
         const bit = document.createElement("span");
         bit.className = "party-bit";
-        bit.style.setProperty("--x", rand(10, 430) + "px");
-        bit.style.setProperty("--y", rand(6, 190) + "px");
+        bit.style.setProperty("--x", rand(2, 96) + "%");
+        bit.style.setProperty("--y", rand(2, 94) + "%");
         bit.style.setProperty("--c", colors[i % colors.length]);
         bit.style.setProperty("--d", rand(1.6, 2.8).toFixed(2) + "s");
         bits.push(bit);
@@ -9444,66 +9617,85 @@ html, body, .shell { touch-action: auto; }
     }
 
     function answer(correct, selected) {
-      if (state.mode !== "quiz") return;
+      if (state.mode !== "quiz" || state.quizIndex >= state.quiz.length) return;
+      const q=state.quiz[state.quizIndex];
+      const bankNo=topics[state.topic].questions.indexOf(q)+1;
       state.quizAnswered++;
       if (correct) state.quizCorrect++;
+      else state.quizMistakes.push({q,selected,topic:state.topic,bankNo,number:state.quizIndex+1});
       if (state.analyticsQuizAttempt) {
-        const bankNo = topics[state.topic].questions.indexOf(state.quiz[state.quizIndex]) + 1;
-        window.IFUNC_ANALYTICS?.quizAnswer?.(state.analyticsQuizAttempt, state.topic, state.quiz.length, state.quizIndex + 1, bankNo, correct);
-      }
-      if (!correct) {
-        const q=state.quiz[state.quizIndex];
-        state.quizReview={q,selected,topic:state.topic,bankNo:topics[state.topic].questions.indexOf(q)+1};
-        ui.quizModal.classList.remove("show");
-        endGame(false);
-        return;
+        window.IFUNC_ANALYTICS?.quizAnswer?.(state.analyticsQuizAttempt,state.topic,state.quiz.length,state.quizIndex+1,bankNo,correct);
       }
       state.quizIndex++;
-      if (state.quizIndex >= 5) {
+      if (state.quizIndex >= state.quiz.length) {
         ui.quizModal.classList.remove("show");
-        endGame(true);
+        endGame(state.quizCorrect >= 3);
       } else {
         sfxCollect();
         showQuestion();
       }
     }
 
+    function quizRank() {return Math.max(0, state.quizCorrect - 2);}
+    function refreshEndResult() {
+      const rank=quizRank();
+      const titles=["TRY AGAIN!","VICTORY!","GREAT VICTORY!","PERFECT VICTORY!"];
+      const subtitles=["Keep practising and try again.","You passed! Keep practising.","Great work! Review your mistakes.","All five answers correct!"];
+      ui.endTitle.textContent=gameT(titles[rank]);
+      ui.endSubtitle.textContent=gameT(subtitles[rank]);
+      ui.endModal.dataset.rank=String(rank);
+      const stars=document.getElementById('endStars');
+      stars.setAttribute('aria-label',gameT('Stars earned')+' '+rank+' / 3');
+      ui.endSummary.hidden=false;
+      updateEndSummary();
+      ui.playAgainBtn.textContent=gameT('PLAY AGAIN');
+      const review=document.getElementById('endReview');
+      review.hidden=!state.quizMistakes.length;
+      document.getElementById('endReviewToggle').textContent=gameT('REVIEW MISTAKES')+' ('+state.quizMistakes.length+')';
+      const content=document.getElementById('endReviewContent');
+      content.replaceChildren();
+      for(const mistake of state.quizMistakes){
+        const group=document.createElement('div');group.className='review-group';content.append(group);appendQuestionReview(group,mistake);
+      }
+      const art=ui.celebrate.querySelector('img');if(art)art.alt=gameT('Three fantasy characters celebrating');
+    }
+    function renderRankStars(rank) {
+      const stars=document.getElementById('endStars');
+      stars.innerHTML=Array.from({length:3},(_,i)=>`<svg viewBox="0 0 36 36" aria-hidden="true" class="${i<rank?'earned':'unearned'}" style="--i:${i}"><path d="M16 2H20V7H23V12H34V17H30V21H26V25H28V33H23V30H18V27H14V30H9V33H5V25H8V21H4V17H1V12H13V7H16Z" fill="${i<rank?'#ffcb4d':'#34394e'}" stroke="${i<rank?'#89501d':'#9399b2'}" stroke-width="2" stroke-linejoin="miter" shape-rendering="crispEdges"/>${i<rank?'<path d="M17 5H19V13H25V15H15V19H10V16H14V12H17Z" fill="#fff4a6" shape-rendering="crispEdges"/>':''}</svg>`).join('');
+    }
     function endGame(win) {
-      const wasEnded = state.mode === "win" || state.mode === "lose";
-      if (wasEnded) return;
+      if (state.mode === "win" || state.mode === "lose") return;
+      const completed=state.mode === 'quiz' && state.quiz.length===5 && state.quizAnswered===5;
       clearTransitionTimers();
-      state.mode = win ? "win" : "lose";
+      state.mode=win?'win':'lose';
       stopMusic();
-      if (!wasEnded) {
-        if (win) sfxWin();
-        else sfxWrong();
+      if(win) sfxWin(); else sfxWrong();
+      if(!completed){showConfirm('lose');return;}
+      hideAllModals();
+      ui.endModal.classList.add('show');
+      ui.endModal.classList.toggle('win-result',win);
+      ui.endModal.classList.toggle('lose-result',!win);
+      ui.endTitle.className='end-title '+(win?'win':'lose');
+      ui.endActions.classList.add('two-actions');
+      ui.playAgainBtn.style.display='';
+      ui.returnBackBtn.style.display='';
+      const rank=quizRank();
+      ui.celebrate.replaceChildren();
+      ui.celebrate.hidden=rank!==3;
+      state.confetti=[];
+      if(rank===3){
+        const art=document.createElement('img');art.className='victory-art';art.src=VICTORY_CELEBRATION_IMAGE;art.alt=gameT('Three fantasy characters celebrating');
+        ui.celebrate.append(art);
+        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          for(const bit of createVictoryBits())ui.celebrate.append(bit);
+          makeConfetti();
+        }
       }
-      if (!win) {
-        showConfirm("lose");
-        return;
-      }
-      ui.endModal.classList.add("show");
-      ui.endModal.classList.toggle("win-result", win);
-      ui.endModal.classList.toggle("lose-result", !win);
-      ui.endTitle.textContent = gameT(win ? "VICTORY!" : "YOU ARE LOSE");
-      ui.endTitle.className = "end-title " + (win ? "win" : "lose");
-      ui.endSubtitle.textContent = gameT(win ? "Perfect run, adventurer!" : "Do you want to play again?");
-      ui.endSummary.hidden = !win;
-      if (win) updateEndSummary();
-      ui.endActions.classList.toggle("two-actions", true);
-      ui.playAgainBtn.style.display = "";
-      ui.playAgainBtn.textContent = gameT(win ? "PLAY AGAIN" : "AGAIN");
-      ui.returnBackBtn.style.display = "";
-      ui.celebrate.innerHTML = "";
-      if (win) {
-        const art = document.createElement("img");
-        art.className = "victory-art";
-        art.src = VICTORY_CELEBRATION_IMAGE;
-        art.alt = gameT("Three fantasy characters celebrating");
-        ui.celebrate.appendChild(art);
-        for (const bit of createVictoryBits()) ui.celebrate.appendChild(bit);
-        makeConfetti();
-      }
+      document.getElementById('endReview').open=false;
+      renderRankStars(rank);
+      refreshEndResult();
+      ui.endModal.scrollTop=0;
+      ui.endModal.querySelector('.panel').scrollTop=0;
     }
 
     function victoryHeroSprite(role) {
@@ -9731,7 +9923,7 @@ html, body, .shell { touch-action: auto; }
       }
       keys.add(normalKey);
       if ((normalKey === " " || normalKey === "Enter") && state.mode === "guide") beginGame();
-      else if ((normalKey === " " || normalKey === "Enter") && state.mode === "chest") startQuiz();
+      else if ((normalKey === " " || normalKey === "Enter") && state.mode === "chest" && ui.chestModal.classList.contains("show")) openTreasure();
       else if ((normalKey === " " || normalKey === "Enter") && state.mode === "playing") performAttack();
     }
 
@@ -9756,6 +9948,7 @@ html, body, .shell { touch-action: auto; }
     }
 
     addEventListener("keydown", e => {
+      if (e.target instanceof Element && e.target.closest("button,select,input,a") && state.mode !== "playing") return;
       unlockAudio();
       const key = controlKey(e);
       handleGameKey(key, true);
@@ -9863,10 +10056,9 @@ html, body, .shell { touch-action: auto; }
       unlockAudio();
       resetGame();
     });
-    ui.confirmExitBtn.addEventListener("click", () => {
-      unlockAudio();
-      startQuiz();
-    });
+    ui.confirmExitBtn.addEventListener("click", () => { unlockAudio(); startQuiz(true); });
+    document.getElementById("endSkipQuizBtn").addEventListener("click", () => { unlockAudio(); startQuiz(true); });
+    document.getElementById("guideSkipQuizBtn").addEventListener("click", () => { unlockAudio(); startQuiz(true); });
     if (ui.confirmBackBtn) ui.confirmBackBtn.addEventListener("click", () => {
       unlockAudio();
       returnBackToLesson();
@@ -9875,18 +10067,7 @@ html, body, .shell { touch-action: auto; }
       unlockAudio();
       returnBackToLesson();
     });
-    ui.openChestBtn.addEventListener("click", () => {
-      if (state.mode !== "chest" || ui.openChestBtn.dataset.opened) return;
-      ui.openChestBtn.dataset.opened = "1";
-      unlockAudio();
-      sfxOpenChest();
-      const chestArt = ui.chestModal.querySelector(".chest");
-      if (chestArt) chestArt.classList.add("open");
-      quizTimer = setTimeout(() => {
-        quizTimer = null;
-        if (state.mode === "chest") startQuiz();
-      }, 800);
-    });
+    ui.openChestBtn.addEventListener("click", openTreasure);
     if (ui.soundToggle) {
       ui.soundToggle.addEventListener("pointerdown", e => {
         e.preventDefault();
@@ -9900,7 +10081,7 @@ html, body, .shell { touch-action: auto; }
       updateHud();
     });
 
-    const staticGameText = [...document.querySelectorAll('#guideModal h1, #guideModal .guide-intro, #guideModal .guide-card h2, #guideModal .guide-card p, #guideModal .guide-rule, #chestModal h1, #openChestBtn, #confirmExitBtn, #confirmBackBtn, #returnBackBtn, #restartBtn, #topicPicker label, .help')].map(el=>[el,el.textContent.trim()]);
+    const staticGameText = [...document.querySelectorAll('#guideModal h1, #guideModal .guide-intro, #guideModal .guide-card h2, #guideModal .guide-card p, #guideModal .guide-rule, #chestModal h1, #openChestBtn, #confirmExitBtn, #confirmBackBtn, #returnBackBtn, #endSkipQuizBtn, #guideSkipQuizBtn, #restartBtn, #topicPicker label, .help')].map(el=>[el,el.textContent.trim()]);
     function refreshGameLanguage(){
       for(const [el,original] of staticGameText){el.textContent=gameT(original);if(el===ui.help)el.setAttribute('aria-label',gameT(original));}
       canvas.setAttribute('aria-label',gameT('Pixel monster quiz game'));
@@ -9927,15 +10108,7 @@ html, body, .shell { touch-action: auto; }
           } else setQuizMathText(btn,gameT(btn.dataset.gameOriginal));
         }
       }
-      if(state.mode==='win'||state.mode==='lose'){
-        const win = state.mode==='win';
-        ui.endTitle.textContent=gameT(win?'VICTORY!':'YOU ARE LOSE');
-        ui.endSubtitle.textContent=gameT(win?'Perfect run, adventurer!':'Do you want to play again?');
-        ui.endSummary.hidden = !win;
-        if (win) updateEndSummary();
-        ui.playAgainBtn.textContent=gameT(win?'PLAY AGAIN':'AGAIN');
-        const art=ui.celebrate.querySelector('img');if(art)art.alt=gameT('Three fantasy characters celebrating');
-      }
+      if(ui.endModal.classList.contains('show')) refreshEndResult();
     }
     document.addEventListener('ifunc-game-language-change',refreshGameLanguage);
     window.addEventListener('pageshow',()=>{if(window.IFUNC_GAME_I18N)window.IFUNC_GAME_I18N.refresh();refreshGameLanguage();});
