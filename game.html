@@ -5,6 +5,7 @@
   <meta name="ifunc-game-version" content="3.1" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <title>Function Junction Pixel Quiz Battle</title>
+  <meta name="ifunc-game-version" content="3.2">
   <link rel="preload" as="image" href="game-assets/hero.png">
   <link rel="preload" as="image" href="game-assets/tiles.png">
   <link rel="preload" as="image" href="game-assets/effects.png">
@@ -2116,6 +2117,44 @@ html, body, .shell { touch-action: auto; }
 @container (max-height:480px) {#endModal .end-stars {margin:4px auto 6px;} #endModal .end-stars svg {width:36px;}}
 @media(prefers-reduced-motion:reduce){#endModal .end-stars .earned {animation:none;}}
 
+/* V3.2 — local learning records and pixel achievements */
+#progressModal {z-index:25;background:rgba(3,10,12,.84)!important;grid-template-rows:minmax(0,1fr);}
+#progressModal .progress-panel {width:min(100%,760px)!important;padding:clamp(14px,2.4cqw,26px)!important;text-align:left!important;}
+#progressModal h1 {font-size:clamp(23px,4cqw,36px)!important;text-align:center;margin:0 0 6px!important;color:#ffe19a!important;letter-spacing:1px!important;}
+.progress-note {font-size:clamp(13px,1.6cqw,17px);line-height:1.4;color:#fff3d4;text-align:center;margin:0 0 12px;overflow-wrap:anywhere;}
+.progress-head {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;}
+.progress-metric {background:#20263e;border:2px solid #d9ac58;box-shadow:0 3px 0 #352514;padding:8px 4px;text-align:center;min-width:0;}
+.progress-metric strong {display:block;color:#ffe18b;font-size:clamp(20px,3.3cqw,30px);line-height:1.1;}
+.progress-metric span {display:block;font-size:clamp(11px,1.5cqw,14px);color:#f1e9d0;overflow-wrap:anywhere;margin-top:4px;}
+.progress-meter {height:14px;background:#14192b;border:2px solid #d9ac58;padding:2px;box-shadow:0 2px 0 #352514;margin-bottom:14px;}
+.progress-meter > span {display:block;height:100%;background:repeating-linear-gradient(90deg,#ffd65d 0 9px,#e2a840 9px 11px);}
+.progress-section-title {font-size:clamp(18px,2.6cqw,24px);color:#ffe19a;text-shadow:2px 2px #272039;margin:15px 0 7px;}
+.progress-topics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.progress-topic {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 6px;background:#272d49;border:2px solid #838caf;padding:9px 8px;min-width:0;}
+.progress-topic.current {border-color:#ffe19a;background:#303a50;box-shadow:inset 3px 0 #f5c459;}
+.progress-topic-name {font-size:clamp(14px,1.8cqw,18px);font-weight:700;overflow-wrap:anywhere;}
+.progress-topic-meta {grid-column:1/-1;color:#e0e4f5;font-size:clamp(12px,1.4cqw,14px);line-height:1.3;overflow-wrap:anywhere;}
+.progress-stars {display:flex;gap:2px;align-items:center;}
+.progress-stars svg {width:20px;height:20px;display:block;flex:none;}
+.progress-achievements {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.progress-badge {display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;background:#252b43;border:2px solid #7f88a5;padding:8px;min-width:0;}
+.progress-badge.unlocked {border-color:#e1b75f;background:#36364a;}
+.progress-badge svg {width:40px;height:40px;background:#181e32;border:2px solid #696f88;}
+.progress-badge.unlocked svg {border-color:#e5b962;}
+.progress-badge strong {display:block;color:#e6e9f6;font-size:clamp(14px,1.8cqw,18px);overflow-wrap:anywhere;}
+.progress-badge.unlocked strong {color:#ffe19a;}
+.progress-badge small {display:block;color:#d2daeb;font-size:clamp(12px,1.4cqw,14px);line-height:1.3;margin-top:3px;overflow-wrap:anywhere;}
+.progress-badge-status {color:#c1cbe1!important;} .unlocked .progress-badge-status {color:#aef1bd!important;}
+#progressClose,.progress-open {background:linear-gradient(#76603c,#4d3b26)!important;border-color:#f1cb79!important;color:#fff1ca!important;text-shadow:2px 2px #302015!important;}
+#progressClose {width:100%;margin-top:14px!important;min-height:44px;}
+#progressClose::before,#progressClose::after {display:none!important;content:none!important;}
+#guideModal .progress-open,#confirmModal .progress-open {min-width:0!important;flex:1 1 170px;max-width:100%;}
+#endModal #endActions .progress-open {grid-column:1/-1;}
+#endProgressNote {width:min(100%,455px);margin:8px auto;padding:7px 9px;border:2px solid #d9ac58;background:#252d43;color:#fff1bd;font-size:clamp(13px,1.7cqw,16px);line-height:1.35;overflow-wrap:anywhere;}
+#endProgressNote[hidden] {display:none!important;}
+@container(max-width:560px){.progress-topics,.progress-achievements{grid-template-columns:1fr;}.progress-head{gap:5px;}.progress-stars svg{width:22px;height:22px;}}
+@media(prefers-reduced-motion:reduce){#progressModal .panel{animation:none!important;}}
+
 </style>
 <script src="./ifunc-math-notation.js?v=1.1"></script>
 </head>
@@ -2153,6 +2192,7 @@ html, body, .shell { touch-action: auto; }
         <div class="guide-actions">
           <button id="confirmPlayBtn" type="button">PLAY</button>
           <button id="confirmExitBtn" type="button" class="confirm-exit">SKIP TO QUIZ</button>
+          <button type="button" class="progress-open">LEARNING PROGRESS</button>
           <button id="confirmBackBtn" type="button" class="confirm-exit confirm-back" style="display:none">RETURN BACK</button>
         </div>
       </div>
@@ -2193,6 +2233,7 @@ html, body, .shell { touch-action: auto; }
         <div class="guide-actions">
           <button id="startGuideBtn" type="button" disabled aria-busy="true">LOADING...</button>
           <button id="guideSkipQuizBtn" type="button">SKIP TO QUIZ</button>
+          <button type="button" class="progress-open">LEARNING PROGRESS</button>
         </div>
       </div>
     </div>
@@ -2239,6 +2280,7 @@ html, body, .shell { touch-action: auto; }
             <div class="end-stat-value" id="endTimeValue">00:00</div>
           </div>
         </div>
+        <div id="endProgressNote" hidden role="status"></div>
         <details id="endReview" class="end-review" hidden>
           <summary id="endReviewToggle">REVIEW MISTAKES</summary>
           <section id="endReviewContent"></section>
@@ -2246,8 +2288,22 @@ html, body, .shell { touch-action: auto; }
         <div id="endActions">
           <button id="playAgainBtn" type="button">PLAY AGAIN</button>
           <button id="endSkipQuizBtn" type="button">SKIP TO QUIZ</button>
+          <button type="button" class="progress-open">LEARNING PROGRESS</button>
           <button id="returnBackBtn">RETURN BACK</button>
         </div>
+      </div>
+    </div>
+    <div id="progressModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+      <div class="panel progress-panel">
+        <h1 id="progressTitle">TOPIC MASTERY</h1>
+        <p class="progress-note" id="progressNote"></p>
+        <div class="progress-head" id="progressMetrics"></div>
+        <div class="progress-meter" role="progressbar" id="progressMeter" aria-valuemin="0"><span></span></div>
+        <h2 class="progress-section-title" id="progressTopicsTitle"></h2>
+        <div class="progress-topics" id="progressTopics"></div>
+        <h2 class="progress-section-title" id="progressBadgesTitle"></h2>
+        <div class="progress-achievements" id="progressBadges"></div>
+        <button type="button" id="progressClose">BACK</button>
       </div>
     </div>
   </div>
@@ -2257,6 +2313,38 @@ html, body, .shell { touch-action: auto; }
 (() => {
   'use strict';
   const dict = {
+"LEARNING PROGRESS": ["KEMAJUAN PEMBELAJARAN", "学习进度"],
+"TOPIC MASTERY": ["PENGUASAAN TOPIK", "主题学习进度"],
+"ACHIEVEMENTS": ["PENCAPAIAN", "成就徽章"],
+"Total Stars": ["Jumlah Bintang", "总星数"],
+"Rounds Completed": ["Pusingan Selesai", "完成局数"],
+"Perfect Topics": ["Topik Sempurna", "满星主题"],
+"Topic Records": ["Rekod Topik", "主题记录"],
+"Best Score": ["Skor Terbaik", "最佳成绩"],
+"Attempts": ["Percubaan", "挑战次数"],
+"Not yet attempted": ["Belum dicuba", "尚未挑战"],
+"Current topic": ["Topik semasa", "当前主题"],
+"Unlocked": ["Dibuka", "已解锁"],
+"Locked": ["Terkunci", "未解锁"],
+"BACK": ["KEMBALI", "返回"],
+"First Step": ["Langkah Pertama", "冒险启程"],
+"Complete your first quiz.": ["Selesaikan kuiz pertama anda.", "完成首次测验。"],
+"First Victory": ["Kemenangan Pertama", "初次胜利"],
+"Win a quiz with at least 3 correct answers.": ["Menangi kuiz dengan sekurang-kurangnya 3 jawapan betul.", "首次答对至少 3 题。"],
+"Perfect Adventurer": ["Pengembara Sempurna", "完美冒险者"],
+"Answer all five questions correctly.": ["Jawab kelima-lima soalan dengan betul.", "五题全部答对。"],
+"Winning Streak": ["Siri Kemenangan", "连胜达人"],
+"Win three consecutive quizzes.": ["Menangi tiga kuiz berturut-turut.", "连续三次测验通关。"],
+"Star Collector": ["Pengumpul Bintang", "星星收藏家"],
+"Collect 10 best-score stars across topics.": ["Kumpul 10 bintang skor terbaik merentas topik.", "累计收集 10 颗主题最佳星星。"],
+"Function Champion": ["Juara Fungsi", "函数挑战冠军"],
+"Earn three stars in every topic.": ["Peroleh tiga bintang dalam setiap topik.", "所有函数主题均获得三颗星。"],
+"New achievement!": ["Pencapaian baharu!", "新成就解锁！"],
+"New personal best!": ["Rekod peribadi baharu!", "刷新个人最佳成绩！"],
+"Progress updated": ["Kemajuan dikemas kini", "学习进度已更新"],
+"Saved on this browser only. Stars reflect quiz results, not full mastery.": ["Disimpan dalam pelayar ini sahaja. Bintang mencerminkan keputusan kuiz, bukan penguasaan penuh.", "仅保存在当前浏览器。星级反映测验成绩，不代表完全掌握。"],
+"Storage unavailable. Progress is kept for this session only.": ["Storan tidak tersedia. Kemajuan disimpan untuk sesi ini sahaja.", "无法使用本地存储，进度仅在本次页面会话中保留。"],
+
 "PERFECT VICTORY!": ["KEMENANGAN SEMPURNA!", "完美胜利！"],
 "GREAT VICTORY!": ["KEMENANGAN HEBAT!", "精彩胜利！"],
 "TRY AGAIN!": ["CUBA LAGI!", "再接再厉！"],
@@ -8766,6 +8854,72 @@ html, body, .shell { touch-action: auto; }
     state.pointer = { active: false, x: 480, y: 270 };
     state.joystick = { active: false, pointerId: null, originX: 0, originY: 0, x: 0, y: 0, vx: 0, vy: 0, moved: false };
 
+
+    const PROGRESS_KEY = 'ifunc_pixel_quiz_progress_v1';
+    const topicIds = Object.keys(topics);
+    const progressModal = document.getElementById('progressModal');
+    let progressStorageOK = true, progressReturnFocus = null, progressPreviousModal = null;
+    function emptyProgress(){return {version:1,topics:{},streak:0,bestStreak:0};}
+    const cleanCount = n => Number.isSafeInteger(n)&&n>=0 ? Math.min(n,1000000000) : 0;
+    function normalizeProgress(raw){
+      const out=emptyProgress();
+      if(!raw||raw.version!==1)return out;
+      for(const id of topicIds){const r=raw.topics?.[id];if(!r||!cleanCount(r.attempts))continue;
+        const attempts=cleanCount(r.attempts);out.topics[id]={attempts,best:Math.min(5,cleanCount(r.best)),wins:Math.min(attempts,cleanCount(r.wins))};}
+      out.streak=cleanCount(raw.streak);out.bestStreak=Math.max(out.streak,cleanCount(raw.bestStreak));return out;
+    }
+    function readProgress(fallback){try {const raw=localStorage.getItem(PROGRESS_KEY);return raw===null?emptyProgress():normalizeProgress(JSON.parse(raw));}catch(_){progressStorageOK=false;return fallback||emptyProgress();}}
+    let progress=readProgress();
+    function progressStats(p){const rows=Object.values(p.topics);return {stars:rows.reduce((a,r)=>a+Math.max(0,r.best-2),0),rounds:rows.reduce((a,r)=>a+r.attempts,0),wins:rows.reduce((a,r)=>a+r.wins,0),perfect:rows.filter(r=>r.best===5).length};}
+    const progressBadges=[
+      {id:'first',name:'First Step',desc:'Complete your first quiz.',icon:'book',test:(p,t)=>t.rounds>=1},
+      {id:'win',name:'First Victory',desc:'Win a quiz with at least 3 correct answers.',icon:'cup',test:(p,t)=>t.wins>=1},
+      {id:'perfect',name:'Perfect Adventurer',desc:'Answer all five questions correctly.',icon:'star',test:(p,t)=>t.perfect>=1},
+      {id:'streak',name:'Winning Streak',desc:'Win three consecutive quizzes.',icon:'flame',test:(p,t)=>p.bestStreak>=3},
+      {id:'collector',name:'Star Collector',desc:'Collect 10 best-score stars across topics.',icon:'gem',test:(p,t)=>t.stars>=10},
+      {id:'champion',name:'Function Champion',desc:'Earn three stars in every topic.',icon:'crown',test:(p,t)=>t.perfect===topicIds.length}
+    ];
+    function earnedBadges(p){const t=progressStats(p);return progressBadges.filter(b=>b.test(p,t)).map(b=>b.id);}
+    function recordProgress(){
+      if(state.progressRecorded)return;
+      state.progressRecorded=true;
+      if(progressStorageOK)progress=readProgress(progress);
+      const before=earnedBadges(progress), old=progress.topics[state.topic];
+      const r=old||{attempts:0,best:0,wins:0};
+      state.newBest=!old||state.quizCorrect>r.best;
+      r.attempts++;r.best=Math.max(r.best,state.quizCorrect);
+      if(state.quizCorrect>=3){r.wins++;progress.streak++;progress.bestStreak=Math.max(progress.bestStreak,progress.streak);}else progress.streak=0;
+      progress.topics[state.topic]=r;
+      state.newBadges=earnedBadges(progress).filter(id=>!before.includes(id));
+      try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress));progressStorageOK=true;}catch(_){progressStorageOK=false;}
+    }
+    function progressStar(on){return `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M16 2H20V7H23V12H34V17H30V21H26V25H28V33H23V30H18V27H14V30H9V33H5V25H8V21H4V17H1V12H13V7H16Z" fill="${on?'#ffd15a':'#34394e'}" stroke="${on?'#89501d':'#8b95b1'}" stroke-width="2" shape-rendering="crispEdges"/></svg>`;}
+    const badgePixels={book:['........','..1221..','.123321.','.123321.','.123321.','.122221.','.111111.','........'],cup:['........','.222222.','22111122','21111112','.211112.','..2222..','...22...','..2222..'],star:['...22...','...22...','22222222','.222222.','..2222..','.222222.','.22..22.','........'],flame:['....2...','...22...','..222.2.','..23222.','.223322.','.233332.','..3333..','...22...'],gem:['........','..2222..','.233332.','22333322','.233332.','..2332..','...22...','........'],crown:['........','22.22.22','22.22.22','22222222','22322322','.222222.','.222222.','........']};
+    function badgeArt(icon,on){const pal=on?['','#b97838','#ffd05c','#fff3b3']:['','#414a60','#78839b','#a6afc0'];return `<svg viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges">${badgePixels[icon].map((row,y)=>[...row].map((c,x)=>c==='.'?'':`<rect x="${x+1}" y="${y+1}" width="1" height="1" fill="${pal[Number(c)]}"/>`).join('')).join('')}</svg>`;}
+    function makeProgressEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+    function renderProgress(){
+      const t=progressStats(progress), max=topicIds.length*3, ids=earnedBadges(progress);
+      document.getElementById('progressTitle').textContent=gameT('TOPIC MASTERY');
+      document.getElementById('progressNote').textContent=gameT(progressStorageOK?'Saved on this browser only. Stars reflect quiz results, not full mastery.':'Storage unavailable. Progress is kept for this session only.');
+      document.getElementById('progressTopicsTitle').textContent=gameT('Topic Records');
+      document.getElementById('progressBadgesTitle').textContent=gameT('ACHIEVEMENTS')+' · '+ids.length+' / '+progressBadges.length;
+      document.getElementById('progressClose').textContent=gameT('BACK');
+      const metrics=document.getElementById('progressMetrics');metrics.replaceChildren();
+      for(const [label,value] of [['Total Stars',t.stars+' / '+max],['Rounds Completed',t.rounds],['Perfect Topics',t.perfect+' / '+topicIds.length]]){const el=makeProgressEl('div','progress-metric');el.append(makeProgressEl('strong','',value),makeProgressEl('span','',gameT(label)));metrics.append(el);}
+      const meter=document.getElementById('progressMeter');meter.setAttribute('aria-label',gameT('Total Stars'));meter.setAttribute('aria-valuemax',max);meter.setAttribute('aria-valuenow',t.stars);meter.firstElementChild.style.width=(100*t.stars/max)+'%';
+      const list=document.getElementById('progressTopics');list.replaceChildren();
+      for(const id of topicIds){const r=progress.topics[id],rank=r?Math.max(0,r.best-2):0;const card=makeProgressEl('div','progress-topic'+(id===state.topic?' current':''));const name=makeProgressEl('div','progress-topic-name',gameT(topics[id].label));if(id===state.topic)name.setAttribute('aria-label',gameT(topics[id].label)+' — '+gameT('Current topic'));const stars=makeProgressEl('div','progress-stars');stars.setAttribute('role','img');stars.setAttribute('aria-label',gameT('Stars earned')+' '+rank+' / 3');stars.innerHTML=[0,1,2].map(i=>progressStar(i<rank)).join('');const meta=makeProgressEl('div','progress-topic-meta',r?gameT('Best Score')+' '+r.best+'/5 · '+gameT('Attempts')+' '+r.attempts:gameT('Not yet attempted'));card.append(name,stars,meta);list.append(card);}
+      const badges=document.getElementById('progressBadges');badges.replaceChildren();
+      for(const b of progressBadges){const on=ids.includes(b.id);const card=makeProgressEl('div','progress-badge'+(on?' unlocked':''));card.innerHTML=badgeArt(b.icon,on);const body=makeProgressEl('div');body.append(makeProgressEl('strong','',gameT(b.name)),makeProgressEl('small','',gameT(b.desc)),makeProgressEl('small','progress-badge-status',gameT(on?'Unlocked':'Locked')));card.append(body);badges.append(card);}
+    }
+    function closeProgress(restoreFocus=true){progressModal.classList.remove('show');if(progressPreviousModal)progressPreviousModal.inert=false;progressPreviousModal=null;if(restoreFocus&&progressReturnFocus?.isConnected)progressReturnFocus.focus({preventScroll:true});progressReturnFocus=null;}
+    function openProgress(e){if(progressModal.classList.contains('show'))return;progressPreviousModal=e.currentTarget.closest('.modal');if(!progressPreviousModal?.classList.contains('show'))return;progressReturnFocus=e.currentTarget;clearGameInput();if(progressStorageOK)progress=readProgress(progress);renderProgress();progressPreviousModal.inert=true;progressModal.classList.add('show');progressModal.querySelector('.panel').scrollTop=0;document.getElementById('progressClose').focus({preventScroll:true});}
+    function renderProgressNote(){const el=document.getElementById('endProgressNote');el.hidden=!state.progressRecorded;if(el.hidden)return;const names=(state.newBadges||[]).map(id=>gameT(progressBadges.find(b=>b.id===id).name));const parts=[state.newBest?gameT('New personal best!'):gameT('Progress updated')];if(names.length)parts.push(gameT('New achievement!')+' '+names.join(' · '));if(!progressStorageOK)parts.push(gameT('Storage unavailable. Progress is kept for this session only.'));el.textContent=parts.join(' — ');}
+    document.querySelectorAll('.progress-open').forEach(b=>b.addEventListener('click',openProgress));
+    document.getElementById('progressClose').addEventListener('click',()=>closeProgress());
+    document.addEventListener('keydown',e=>{if(!progressModal.classList.contains('show'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeProgress();}else if(e.key==='Tab'){e.preventDefault();document.getElementById('progressClose').focus({preventScroll:true});}else if(e.key!=='Enter'&&e.key!==' ')e.stopPropagation();},true);
+    window.addEventListener('storage',e=>{if(e.key===PROGRESS_KEY||e.key===null){progress=readProgress(progress);if(progressModal.classList.contains('show'))renderProgress();}});
+
     function updateGuideLoadingState() {
       if (!ui.startGuideBtn || !ui.guideLoadingText) return;
       if (assetsReady) {
@@ -8828,6 +8982,7 @@ html, body, .shell { touch-action: auto; }
       state.quizCorrect = 0;
       state.quizAnswered = 0;
       state.quizMistakes = [];
+      state.progressRecorded=false;state.newBest=false;state.newBadges=[];
       state.quizOnly = false;
       state.quizReview = null;
       state.analyticsQuizAttempt = null;
@@ -8868,6 +9023,7 @@ html, body, .shell { touch-action: auto; }
     window.beginGame = beginGame;
 
     function hideAllModals() {
+      closeProgress(false);
       ui.guideModal.classList.remove("show");
       ui.guideModal.classList.remove("guide-open");
       ui.chestModal.classList.remove("show");
@@ -9648,6 +9804,7 @@ html, body, .shell { touch-action: auto; }
       stars.setAttribute('aria-label',gameT('Stars earned')+' '+rank+' / 3');
       ui.endSummary.hidden=false;
       updateEndSummary();
+      renderProgressNote();
       ui.playAgainBtn.textContent=gameT('PLAY AGAIN');
       const review=document.getElementById('endReview');
       review.hidden=!state.quizMistakes.length;
@@ -9671,6 +9828,7 @@ html, body, .shell { touch-action: auto; }
       stopMusic();
       if(win) sfxWin(); else sfxWrong();
       if(!completed){showConfirm('lose');return;}
+      recordProgress();
       hideAllModals();
       ui.endModal.classList.add('show');
       ui.endModal.classList.toggle('win-result',win);
@@ -9916,7 +10074,7 @@ html, body, .shell { touch-action: auto; }
 
     function handleGameKey(key, isDown) {
       const normalKey = normalizeGameKey(key);
-      if (!normalKey) return;
+      if (!normalKey || progressModal.classList.contains("show")) return;
       if (!isDown) {
         keys.delete(normalKey);
         return;
@@ -10108,6 +10266,8 @@ html, body, .shell { touch-action: auto; }
           } else setQuizMathText(btn,gameT(btn.dataset.gameOriginal));
         }
       }
+      document.querySelectorAll('.progress-open').forEach(b=>b.textContent=gameT('LEARNING PROGRESS'));
+      if(progressModal.classList.contains('show'))renderProgress();
       if(ui.endModal.classList.contains('show')) refreshEndResult();
     }
     document.addEventListener('ifunc-game-language-change',refreshGameLanguage);
