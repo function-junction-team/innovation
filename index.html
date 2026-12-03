@@ -4993,36 +4993,6 @@
       }
     }
 
-    let desmosApiPromise = null;
-    function loadDesmosApi() {
-      if (window.Desmos) return Promise.resolve(window.Desmos);
-      if (desmosApiPromise) return desmosApiPromise;
-      desmosApiPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://www.desmos.com/api/v1.11/calculator.js?apiKey=desmos";
-        script.async = true;
-        script.onload = () => window.Desmos ? resolve(window.Desmos) : reject(new Error("Desmos did not load"));
-        script.onerror = () => reject(new Error("Desmos API unavailable"));
-        document.head.appendChild(script);
-      });
-      return desmosApiPromise;
-    }
-    function ensureDesmosCalculator(lab) {
-      const holder = lab.querySelector("#desmosCalculator");
-      if (!holder || !window.Desmos) return null;
-      if (!lab._desmosCalculator) {
-        lab._desmosCalculator = window.Desmos.GraphingCalculator(holder, {
-          expressions: false,
-          keypad: false,
-          settingsMenu: false,
-          zoomButtons: true,
-          lockViewport: false,
-          border: false
-        });
-        lab._desmosCalculator.setMathBounds({ left: -7, right: 7, bottom: -7, top: 7 });
-      }
-      return lab._desmosCalculator;
-    }
     function isGraphAdjusterValid(type, a, b, c, d) {
       const eps = 0.0001;
       if (![a, b, c, d].every(Number.isFinite)) return false;
@@ -5086,57 +5056,12 @@
       };
       return simplifyAdjusterLatex(latex[type]);
     }
+    // Use the built-in Canvas renderer only. No external Desmos API request.
     function updateDesmosModel(lab, type, latex, isValid) {
       const canvas = lab.querySelector("#desmosCanvas");
       const holder = lab.querySelector("#desmosCalculator");
-      if (!holder) return;
-      loadDesmosApi().then(() => {
-        const calculator = ensureDesmosCalculator(lab);
-        if (!calculator) return;
-        holder.style.display = "block";
-        canvas.style.display = "none";
-        calculator.removeExpression({ id: "mainGraph" });
-        for (let i = 0; i < 10; i++) calculator.removeExpression({ id: "aux" + i });
-        const isTrig = ["sin", "cos", "tan"].includes(type);
-        if (isTrig) {
-          calculator.setMathBounds({ left: -2 * Math.PI, right: 2 * Math.PI, bottom: -7, top: 7 });
-          try { calculator.updateSettings({ xAxisStep: "π" }); } catch (e) {}
-        } else {
-          calculator.setMathBounds({ left: -8, right: 8, bottom: -8, top: 8 });
-          try { calculator.updateSettings({ xAxisStep: 1 }); } catch (e) {}
-        }
-        if (!isValid) return;
-        calculator.setExpression({ id: "mainGraph", latex, color: "#2077ff", lineWidth: 4 });
-        const aVal = Number(lab.querySelector("#aSlider").value);
-        const bVal = Number(lab.querySelector("#bSlider").value);
-        const cVal = Number(lab.querySelector("#cSlider").value);
-        const dVal = Number(lab.querySelector("#dSlider").value);
-        const dashed = window.Desmos.Styles.DASHED;
-        let aux = 0;
-        if (type === "log") {
-          calculator.setExpression({ id: "aux" + (aux++), latex: "x=" + bVal.toFixed(2), color: "#ff2d78", lineStyle: dashed });
-        } else if (type === "exp") {
-          calculator.setExpression({ id: "aux" + (aux++), latex: "y=" + dVal.toFixed(2), color: "#ff2d78", lineStyle: dashed });
-        } else if (type === "rational") {
-          if (Math.abs(bVal) > 0.0001) calculator.setExpression({ id: "aux" + (aux++), latex: "x=" + (cVal / bVal).toFixed(2), color: "#ff2d78", lineStyle: dashed });
-          calculator.setExpression({ id: "aux" + (aux++), latex: "y=" + dVal.toFixed(2), color: "#ff2d78", lineStyle: dashed });
-        } else if (type === "sqrt") {
-          if (Math.abs(bVal) > 0.0001) calculator.setExpression({ id: "aux" + (aux++), latex: "x=" + (cVal / bVal).toFixed(2), color: "#00b0ff", lineStyle: dashed });
-          calculator.setExpression({ id: "aux" + (aux++), latex: "y=" + dVal.toFixed(2), color: "#00b0ff", lineStyle: dashed });
-        } else if (type === "sin" || type === "cos") {
-          const amp = Math.abs(aVal);
-          calculator.setExpression({ id: "aux" + (aux++), latex: "y=" + (amp + dVal).toFixed(2), color: "#ff9d00", lineStyle: dashed });
-          calculator.setExpression({ id: "aux" + (aux++), latex: "y=" + (-amp + dVal).toFixed(2), color: "#ff9d00", lineStyle: dashed });
-        } else if (type === "tan") {
-          for (let k = -3; k <= 3; k++) {
-            const xa = (Math.PI / 2 + k * Math.PI - cVal) / bVal;
-            if (xa > -2 * Math.PI && xa < 2 * Math.PI) calculator.setExpression({ id: "aux" + (aux++), latex: "x=" + xa.toFixed(2), color: "#ff2d78", lineStyle: dashed });
-          }
-        }
-      }).catch(() => {
-        holder.style.display = "none";
-        canvas.style.display = "block";
-      });
+      if (holder) holder.style.display = "none";
+      if (canvas) canvas.style.display = "block";
     }
 
     // Graph Adjuster notation V1.2: draw real fractions, radicals and superscripts.
